@@ -64,7 +64,6 @@ const img = (src: string, alt: string, caption: string): GalleryItem => ({ src, 
 const CPC = "/work/central-park-challenge";
 const KC = "/work/kevin-carey-legacy-golf-outing";
 const GT = "/work/giving-tuesday";
-const GC = "/work/giving-circle";
 const GD = "/work/graphic-design";
 const PP = "/work/painpal";
 
@@ -304,58 +303,6 @@ export const projects: Project[] = [
     outcomesNote: "Campaign-wide results from a team effort across print and digital.",
     next: [
       "We set out to grow a younger donor base but didn't segment gifts by age or channel this year, so I can't yet say how much of the growth came from new, younger donors. Next time I'd track first-time online donors and gifts made through the page versus the reply card from day one.",
-    ],
-  },
-  {
-    slug: "giving-circle",
-    accent: "#F5A623",
-    group: "Shipped at YAI",
-    type: "Program Launch",
-    eyebrow: "Shipped · YAI · 2026",
-    title: "Giving Circle",
-    summary:
-      "A new monthly giving program building a steady, year-round base of support. Early days, big room to grow.",
-    lede: "Pitching and launching a recurring giving program, and laying the groundwork for it to scale.",
-    link: {
-      href: "https://give.yai.org/campaign/755393/donate",
-      label: "Visit Giving Circle",
-    },
-    meta: [
-      { label: "Role", value: "Program strategy, incentive & merch design, pitch" },
-      { label: "Platform", value: "GoFundMe Pro (Classy)" },
-      { label: "Stage", value: "New initiative, launched Feb 2026" },
-      { label: "Goal", value: "50–100 monthly donors by Feb 2027" },
-    ],
-    image: img(`${GC}/cover-key.jpg`, "Giving Circle, a monthly giving program: a supporter takes a selfie with her dog at a YAI event, framed in an orange circle", "Program key visual"),
-    background: [
-      "The Giving Circle is YAI's new monthly giving program, built to grow the organization's base of recurring donors. Most of YAI's fundraising happens in big moments: a signature event, a year-end appeal. The Giving Circle complements them with something steadier, supporting the more than 20,000 people YAI serves all year round.",
-      "Before launch, only 7 people were giving monthly, contributing $864 a month. Recurring gifts are some of the most valuable support a nonprofit can have. They're predictable, they compound over time, and monthly donors tend to stay connected far longer than one-time givers.",
-    ],
-    challenge: [
-      "Monthly programs often work like subscriptions and memberships: they lean on a \"set and forget\" attitude, counting on people to sign up, stop thinking about it, and keep getting charged. I didn't want the Giving Circle to work that way.",
-      "Revenue mattered, but we saw the program as a bigger opportunity: a way to expand YAI's reach, show more people what we do, and grow our community. That meant giving members reasons to stay engaged rather than reasons to forget, while making a monthly commitment feel easy for people who mostly gave once a year. And it had to be a foundation the organization could keep promoting, not a one-off campaign page.",
-    ],
-    process: [
-      {
-        title: "Tiers & thank-you gifts",
-        note: "Pick a level to see what it unlocks",
-        demo: "gc-tiers",
-      },
-    ],
-    solution: [
-      "The program is organized into five clear tiers, from $10 to $250 a month, and every thank-you keeps members connected to the work: postcards featuring art by YAI artists like Jimmy Tucker, a cap and tote to wear to our events, framed originals like Lauren M.'s Birds of NY, and invitations to donor events where they can see the impact in person. Each level adds one gift, so moving up always feels worthwhile, and each gift was mocked up and costed so the incentives stay sustainable.",
-      "The growth plan ties recruitment to the moments when supporters are already paying attention: the Central Park Challenge and the end-of-year campaign. The giving page links each gift to concrete impact and includes an FAQ covering receipts, privacy, and tax-deductibility, removing friction right at the moment of decision.",
-    ],
-    outcomes: [
-      { value: "+71%", label: "Recurring donors, from 7 at launch to 12" },
-      { value: "+15%", label: "Monthly recurring revenue, from $864 to $993" },
-      { value: "$11.9K", label: "Annual recurring revenue (ARR)" },
-      { value: "$82.78", label: "Average monthly gift" },
-    ],
-    outcomesNote: "Early numbers from a program still in its first year.",
-    next: [
-      "It's early, and 12 donors is a small sample, but one signal is encouraging: the average monthly gift of $82.78 is well above the $10 entry tier, which suggests donors are choosing higher levels rather than the minimum.",
-      "The goal is 50 to 100 monthly donors by February 2027. The next stage is reach: bringing the Giving Circle to the donors who already give through the Central Park Challenge and year-end appeals, and inviting one-time donors to become monthly ones. At the current average gift, every 10 new members adds roughly $10K a year in predictable support.",
     ],
   },
   {
