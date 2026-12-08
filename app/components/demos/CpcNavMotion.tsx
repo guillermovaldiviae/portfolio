@@ -9,8 +9,9 @@ import { useEffect, useRef, useState } from "react";
  * holds every page. Colors, type weight, the tri-color strip and the menu's
  * orange top edge match the live Classy build.
  *
- * Plays on its own when it scrolls into view. Each step can also be picked by hand.
- * With reduced motion it does not autoplay and changes without animating.
+ * Loops on its own while it is on screen, and holds still while hovered or focused
+ * so a step can be read. With reduced motion it does not loop: it shows the
+ * finished mobile state, Explore open.
  */
 
 const C = {
@@ -21,42 +22,42 @@ const C = {
   sky: "#00a1d0",
 };
 
-type Step = { id: string; label: string; wide: boolean; open: "" | "gi" | "explore"; ms: number; say: string };
+type Step = { id: string; wide: boolean; open: "" | "gi" | "explore"; ms: number; say: string };
+
+const LOGO = "/work/central-park-challenge/logo-2027.png";
 
 const STEPS: Step[] = [
-  { id: "desk", label: "Desktop", wide: true, open: "", ms: 1100, say: "Desktop: Donate on the left, then Event Day and Get Involved." },
-  { id: "gi", label: "Get Involved", wide: true, open: "gi", ms: 2200, say: "Get Involved opens four ways to support: Fundraise, Volunteer, Sponsorships, Share CPC." },
-  { id: "rest", label: "", wide: true, open: "", ms: 500, say: "" },
-  { id: "fold", label: "Collapse", wide: false, open: "", ms: 1900, say: "At phone width, Donate stays put. Event Day slides into the menu and Get Involved becomes Explore." },
-  { id: "explore", label: "Explore", wide: false, open: "explore", ms: 3000, say: "Explore holds every page: Event Day first, then the four ways to support." },
-  { id: "rest2", label: "", wide: false, open: "", ms: 500, say: "" },
-  { id: "back", label: "", wide: true, open: "", ms: 1700, say: "Back to desktop." },
+  { id: "desk", wide: true, open: "", ms: 1100, say: "Desktop: Donate on the left, then Event Day and Get Involved." },
+  { id: "gi", wide: true, open: "gi", ms: 2200, say: "Get Involved opens four ways to support: Fundraise, Volunteer, Sponsorships, Share CPC." },
+  { id: "rest", wide: true, open: "", ms: 500, say: "" },
+  { id: "fold", wide: false, open: "", ms: 1900, say: "At phone width, Donate stays put. Event Day slides into the menu and Get Involved becomes Explore." },
+  { id: "explore", wide: false, open: "explore", ms: 3000, say: "Explore holds every page: Event Day first, then the four ways to support." },
+  { id: "rest2", wide: false, open: "", ms: 500, say: "" },
+  { id: "back", wide: true, open: "", ms: 1700, say: "Back to desktop." },
 ];
 
 const GI = ["Fundraise", "Volunteer", "Sponsorships", "Share CPC"];
 
 const prefersReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function CpcNavMotion() {
+export default function CpcNavMotion({ logoSrc = LOGO }: { logoSrc?: string }) {
   const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [held, setHeld] = useState(false);
   const [still, setStill] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
 
-  // Start playing the first time it scrolls into view (unless reduced motion).
+  // Loop only while on screen; with reduced motion, show the finished mobile state.
   useEffect(() => {
-    const r = prefersReduced();
-    setStill(r);
+    if (prefersReduced()) { setStill(true); setI(STEPS.findIndex((x) => x.id === "explore")); return; }
     const el = root.current;
-    if (!el || r) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) { started.current = true; setPlaying(true); }
-    }, { threshold: 0.4 });
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
+  const playing = inView && !held && !still;
   useEffect(() => {
     if (!playing) return;
     const t = setTimeout(() => setI((n) => (n + 1) % STEPS.length), STEPS[i].ms);
@@ -64,19 +65,20 @@ export default function CpcNavMotion() {
   }, [i, playing]);
 
   const s = STEPS[i];
-  const pick = (id: string) => { setPlaying(false); setI(STEPS.findIndex((x) => x.id === id)); };
-  const shown = STEPS.filter((x) => x.label);
-  const active = s.label ? s.id : s.wide ? "desk" : "fold";
+  const hold = () => setHeld(true);
+  const go = () => setHeld(false);
 
   return (
-    <div ref={root} className={`cnm ${still ? "still" : ""}`}>
+    <div ref={root} className={`cnm ${still ? "still" : ""}`} onMouseEnter={hold} onMouseLeave={go} onFocus={hold} onBlur={go} tabIndex={0}
+      role="img" aria-label="Animation: the Central Park Challenge nav at desktop width collapses to phone width. Donate stays pinned, Event Day folds into the menu, and Get Involved becomes Explore, which holds Event Day, Fundraise, Volunteer, Sponsorships and Share CPC.">
       <style>{CSS}</style>
 
       <div className="cnm-stage">
         <div className={`cnm-site ${s.wide ? "wide" : "narrow"}`} aria-hidden="true">
           {/* Classy's own header row */}
           <div className="cnm-head">
-            <div className="cnm-logo"><b>YAI</b><span>Central Park</span><span>Challenge</span></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="cnm-logo" src={logoSrc} alt="" />
             <div className="cnm-tools"><i /><i /><i className="sq" /></div>
           </div>
 
@@ -88,7 +90,7 @@ export default function CpcNavMotion() {
               <span className={`cnm-link gi ${s.open === "gi" ? "on" : ""}`}>
                 <span className="w gi-w">Get Involved</span>
                 <span className="w ex-w">Explore</span>
-                <span className="car">{s.open ? "▴" : "▾"}</span>
+                <span className="car">{s.open ? "\u25b4" : "\u25be"}</span>
               </span>
             </div>
 
@@ -111,19 +113,7 @@ export default function CpcNavMotion() {
         </div>
       </div>
 
-      <div className="cnm-bar">
-        <button type="button" className="cnm-play" onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>
-          {playing ? "Pause" : "Play"}
-        </button>
-        <div className="cnm-steps" role="group" aria-label="Jump to a step">
-          {shown.map((x, k) => (
-            <button key={x.id} type="button" aria-pressed={active === x.id} onClick={() => pick(x.id)}>
-              <small>{k + 1}</small>{x.label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="cnm-say" aria-live="polite">{s.say || STEPS[Math.max(0, i - 1)].say}</p>
+      <p className="cnm-say" aria-hidden="true">{s.say || STEPS[Math.max(0, i - 1)].say}</p>
     </div>
   );
 }
@@ -135,10 +125,8 @@ const CSS = `
 .cnm-site.narrow { max-width: 300px; }
 
 .cnm-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px 10px; }
-.cnm-logo { display: grid; line-height: .95; font-weight: 900; text-transform: uppercase; font-size: 9px; letter-spacing: .02em; }
-.cnm-logo b { font-size: 15px; color: ${C.text}; }
-.cnm-logo span:nth-child(2) { color: ${C.sky}; }
-.cnm-logo span:nth-child(3) { color: ${C.text}; }
+.cnm-logo { display: block; height: 48px; width: auto; transition: height 1.4s var(--ease); }
+.narrow .cnm-logo { height: 38px; }
 .cnm-tools { display: flex; gap: 8px; }
 .cnm-tools i { width: 44px; height: 14px; border-radius: 4px; background: #e9edf1; }
 .cnm-tools i.sq { width: 14px; }
@@ -164,6 +152,8 @@ const CSS = `
 .cnm-link.gi .ex-w { position: absolute; left: 16px; opacity: 0; transform: translateY(10px); transition-delay: .7s; }
 .narrow .cnm-link.gi .gi-w { opacity: 0; transform: translateY(-10px); }
 .narrow .cnm-link.gi .ex-w { opacity: 1; transform: none; }
+.wide .cnm-link.gi .ex-w { transition-delay: 0s; transform: translateY(-10px); }
+.wide .cnm-link.gi .gi-w { transform: none; }
 .cnm-link.gi .gi-w { width: 92px; white-space: nowrap; overflow: hidden; }
 .narrow .cnm-link.gi .gi-w { width: 56px; transition: opacity .35s ease .55s, transform .45s var(--ease) .55s, width .45s var(--ease) .55s; }
 .wide .cnm-link.gi .gi-w { transition: opacity .35s ease .3s, transform .45s var(--ease) .3s, width .5s var(--ease); }
@@ -190,15 +180,8 @@ const CSS = `
 .cnm-card b { height: 10px; width: 60%; border-radius: 3px; background: rgba(255,255,255,.85); }
 .cnm-card b.s { width: 38%; background: rgba(255,255,255,.4); }
 
-/* Controls */
-.cnm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-.cnm-play, .cnm-steps button { font: inherit; font-size: 13px; color: var(--fg, #fff); background: transparent; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: border-color .2s, color .2s; }
-.cnm-play[aria-pressed="true"] { border-color: var(--accent, ${C.sky}); }
-.cnm-steps { display: flex; gap: 6px; flex-wrap: wrap; }
-.cnm-steps button small { opacity: .55; margin-right: 6px; font-variant-numeric: tabular-nums; }
-.cnm-steps button[aria-pressed="true"] { border-color: var(--accent, ${C.sky}); color: var(--accent, ${C.sky}); }
-.cnm-play:focus-visible, .cnm-steps button:focus-visible { outline: 2px solid var(--accent, ${C.sky}); outline-offset: 2px; }
-.cnm-say { margin: 10px 0 0; font-size: 14px; color: var(--muted, #a1a1aa); min-height: 2.6em; }
+.cnm:focus-visible { outline: 2px solid var(--accent, #00a1d0); outline-offset: 6px; border-radius: 14px; }
+.cnm-say { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--muted, #a1a1aa); min-height: 2.6em; }
 
 .cnm.still *, .cnm.still *::before, .cnm.still *::after { transition: none !important; }
 @media (max-width: 640px) {
