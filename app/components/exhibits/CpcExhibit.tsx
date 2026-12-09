@@ -106,7 +106,7 @@ export default function CpcExhibit() {
 
       <Room id="r-goal" n={3} name="Goal" title="Let everyone take part on their own terms"
         intro={<p>From the review diary, six goals for 2027.</p>}>
-        <Goals items={[
+        <Goals palette={["c0", "c2", "c4"]} items={[
           "Give public fundraising pages only to people who choose to fundraise.",
           "Count people YAI supports, volunteers and Junior Racers separately.",
           "Collect as little information about children as possible.",

@@ -25,12 +25,12 @@ function Notes({ groups }: { groups: { title: string; kind: "c" | "s"; items: [n
   );
 }
 
-function Shell({ children, notes, label }: { children: ReactNode; notes: ReactNode; label: string }) {
+function Shell({ children, notes, label, theme }: { children: ReactNode; notes: ReactNode; label: string; theme?: string }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.3);
   const [still, setStill] = useState(false);
   useEffect(() => setStill(reduced()), []);
   return (
-    <figure ref={ref} className={"rc" + (seen || still ? " in" : "")}>
+    <figure ref={ref} className={"rc" + (theme ? " " + theme : "") + (seen || still ? " in" : "")}>
       <div className="rc-stage" role="img" aria-label={label}>{children}</div>
       {notes}
     </figure>
@@ -81,7 +81,7 @@ const ROLES = ["Information Booth", "Park Greeters", "Junior Races", "Refreshmen
 
 export function CpcParty() {
   return (
-    <Shell label="A 2027 Central Park Challenge section rebuilt in code: a tri-color strip and the heading Volunteer Roles, a collage of rounded, overlapping event photos, a grid of volunteer roles, and a navy band with white text and an orange button. Numbered notes explain the photo treatment, color and contrast decisions."
+    <Shell theme="cpc" label="A 2027 Central Park Challenge section rebuilt in code: a tri-color strip and the heading Volunteer Roles, a collage of rounded, overlapping event photos, a grid of volunteer roles, and a navy band with white text and an orange button. Numbered notes explain the photo treatment, color and contrast decisions."
       notes={<Notes groups={[
         { title: "Make it a party", kind: "c", items: [[1, "Rounded, overlapping photos replace the 2026 ring crop"], [2, "More photos per page, pulled from the 2026 event"], [3, "The orange, gold and blue strip ties every section to the event"]] },
         { title: "Keep it readable", kind: "s", items: [[4, "White text only on navy (10:1), never on aqua (3:1)"], [5, "Navy text on the gold and orange buttons"], [6, "Short labels instead of paragraphs"]] },
@@ -91,10 +91,10 @@ export function CpcParty() {
         <h4>Volunteer Roles</h4>
         <p className="cp-sub">Explore volunteer opportunities and discover how you can help.</p>
         <div className="cp-col">
-          <div className="cp-ph a"><img src={`${CH}/cheer.jpg`} alt="" /></div>
-          <div className="cp-ph b"><img src={`${CH}/family.jpg`} alt="" /></div>
-          <div className="cp-ph c"><img src={`${CH}/crowd.jpg`} alt="" /></div>
-          <div className="cp-ph d"><img src={`${CH}/walk.jpg`} alt="" /></div>
+          <div className="cp-ph a"><img src="https://assets.classy.org/38764336/21875114-e1f4-11f1-a1ef-0a58a9feac02.webp" alt="" /></div>
+          <div className="cp-ph b"><img src="https://assets.classy.org/38764336/ca70b32a-e1f3-11f1-9270-0a58a9feac02.webp" alt="" /></div>
+          <div className="cp-ph c"><img src="https://assets.classy.org/38764336/fe9706cc-e1f3-11f1-a22a-0a58a9feac02.webp" alt="" /></div>
+          <div className="cp-ph d"><img src="https://assets.classy.org/38764336/00627e06-e1fd-11f1-902e-0efff224f0d9.webp" alt="" /></div>
           <Pin n={1} k="c" style={{ left: "34%", top: -10 }} />
           <Pin n={2} k="c" style={{ right: -10, bottom: "30%" }} />
         </div>

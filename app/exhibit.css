@@ -787,16 +787,18 @@
 
 @layer components {
 .ex .board { position: relative; border-radius: 14px; border: 1px solid var(--line); background-color: #f4f3ef; background-image: radial-gradient(#c9c6bd 1.1px, transparent 1.2px); background-size: 22px 22px; padding: clamp(18px, 3vw, 36px); overflow: hidden; }
-.ex .stickies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: clamp(14px, 2vw, 24px); }
-.ex .sticky { position: relative; aspect-ratio: 1 / 0.92; padding: 16px 16px 14px; display: grid; align-content: start; gap: 8px; color: #23211c; box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 10px 18px -8px rgba(0,0,0,0.35); transform: rotate(var(--r)) translateY(-16px) scale(0.94); opacity: 0; transition: opacity 400ms ease, transform 600ms cubic-bezier(.2, 1.25, .35, 1); transition-delay: calc(var(--i) * 110ms); }
+.ex .stickies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 240px)); gap: clamp(12px, 1.6vw, 22px); }
+@media (max-width: 1000px) { .ex .stickies { grid-template-columns: repeat(min(var(--n), 3), minmax(0, 1fr)); } }
+.ex .sticky { position: relative; min-height: clamp(150px, 14vw, 190px); padding: 16px 14px 14px; display: grid; align-content: start; gap: 8px; color: #23211c; box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 10px 18px -8px rgba(0,0,0,0.35); transform: rotate(var(--r)) translateY(-16px) scale(0.94); opacity: 0; transition: opacity 400ms ease, transform 600ms cubic-bezier(.2, 1.25, .35, 1); transition-delay: calc(var(--i) * 110ms); }
 .ex .board.in .sticky { opacity: 1; transform: rotate(var(--r)); }
 .ex .sticky::before { content: ""; position: absolute; left: 50%; top: -7px; width: 52px; height: 14px; margin-left: -26px; background: rgba(255,255,255,0.55); box-shadow: 0 1px 2px rgba(0,0,0,0.08); transform: rotate(-3deg); }
 .ex .sticky b { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; opacity: 0.6; }
-.ex .sticky span { font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; }
+.ex .sticky span { font-size: clamp(14px, 1.15vw, 16px); line-height: 1.4; font-weight: 500; letter-spacing: -0.005em; }
 .ex .sticky.c0 { background: #ffe79a; }
 .ex .sticky.c1 { background: #ffc8d6; }
 .ex .sticky.c2 { background: #bfe4ff; }
 .ex .sticky.c3 { background: #c9f0c4; }
+.ex .sticky.c4 { background: #ffc49c; }
 .ex .sticky:hover { transform: rotate(0deg) scale(1.03); z-index: 1; transition-delay: 0ms; }
 @media (max-width: 760px) { .ex .stickies { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (prefers-reduced-motion: reduce) { .ex .sticky { transition: none; opacity: 1; transform: rotate(var(--r)); } }

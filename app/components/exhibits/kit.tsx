@@ -280,13 +280,14 @@ export function Pair({ a, b }: { a: { src: string; alt: string; label: string };
 
 /** Goals as sticky notes on a collaboration board: they land one by one when the board scrolls into view. */
 const TILT = [-2.2, 1.6, -0.8, 2.4, -1.6, 1];
-export function Goals({ items, aside }: { items: string[]; aside?: ReactNode }) {
+export function Goals({ items, aside, palette }: { items: string[]; aside?: ReactNode; palette?: string[] }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.25);
+  const cols = palette ?? ["c0", "c1", "c2", "c3"];
   return (
     <div ref={ref} className={"board" + (seen ? " in" : "")}>
-      <ol className="stickies" style={{ gridTemplateColumns: `repeat(${items.length <= 4 ? items.length : 3}, minmax(0, 240px))` }}>
+      <ol className="stickies" style={{ "--n": items.length } as CSSProperties}>
         {items.map((g, i) => (
-          <li key={g} className={`sticky c${i % 4}`} style={{ "--r": `${TILT[i % TILT.length]}deg`, "--i": i } as CSSProperties}>
+          <li key={g} className={`sticky ${cols[i % cols.length]}`} style={{ "--r": `${TILT[i % TILT.length]}deg`, "--i": i } as CSSProperties}>
             <b className="tab">Goal {i + 1}</b>
             <span>{g}</span>
           </li>
