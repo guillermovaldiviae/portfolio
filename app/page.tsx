@@ -53,8 +53,9 @@ export default function Home() {
               </Words>
             </p>
             <p className="reveal">
-              <Words>{"Today, I’m an Advancement Associate at YAI"}</Words>
-              <Words>{", where I design and build our fundraising websites, campaigns, and donate pages to secure resources for children and adults with intellectual and developmental disabilities."}</Words>
+              <Words>{"Today, I build strategic corporate partnerships that support YAI’s programs and services for people with intellectual and developmental disabilities (I/DD) across "}</Words>
+                <strong><Words>New York</Words></strong>
+              <Words>{"."}</Words>
             </p>
             <p className="reveal">
               <Words>{"In all my projects, I look to craft digital spaces that facilitate discovery and bring people closer together."}</Words>
