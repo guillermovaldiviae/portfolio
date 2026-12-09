@@ -6,7 +6,7 @@ import CpcTemplate from "../demos/CpcTemplate";
 import { CpcContrast, CpcPaths } from "../demos/Cpc2027";
 import { type SitePage } from "../demos/Golf2027";
 import { CpcHero } from "../demos/Heroes2027";
-import { AutoPages, CpcJourney, CypWire, FormWire, HubWire, LandingWire, Morph } from "../demos/Motion2027";
+import { CpcJourney, CypWire, FormWire, HubWire, JourneyLine, LandingWire, Morph } from "../demos/Motion2027";
 import { CpcTour } from "../demos/Tour2027";
 
 const CPC = "/work/central-park-challenge";
@@ -128,6 +128,13 @@ export default function CpcExhibit() {
       </Room>
 
       <Room id="r-process" n={5} name="Process" title="From diary to live site">
+        <JourneyLine steps={[
+          { n: "5.1", title: "Four paths", line: "Sign-up moved onto the landing page, with three short forms." },
+          { n: "5.2", title: "One navigation", line: "Seven campaign pages joined by one nav, with Explore on phones." },
+          { n: "5.3", title: "The message", line: "One short block that frames fundraising as advocacy." },
+          { n: "5.4", title: "The look", line: "More photos, a new crop, and text everyone can read." },
+          { n: "Live", title: "May 22, 2027", line: "The 2027 site, live for the May 22 event." },
+        ]} />
         <div className="process">
           <Step n="5.1" title="Four paths, each with the right tool"
             intro={<>
@@ -181,10 +188,6 @@ export default function CpcExhibit() {
             </Artifact>
           </Step>
 
-          <Step n="5.5" title="Every page, desktop and phone"
-            intro={<p>Each page plays on its own, desktop and phone side by side. Hover to pause, or pick a page.</p>}>
-            <AutoPages pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} url="give.yai.org/event/2027-yai-central-park-challenge" />
-          </Step>
         </div>
       </Room>
 

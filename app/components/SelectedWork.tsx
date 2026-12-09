@@ -74,7 +74,7 @@ export default function SelectedWork() {
           <h2 className="home-lbl reveal">Selected Work</h2>
           <div className="home-main">
             {groups.map((g) => (
-              <div key={g.name} className={"work-group reveal" + (g.name === "More work" ? " more" : "")}>
+              <div key={g.name} className={"work-group reveal" + (g.name === "Other work" ? " more" : "")}>
                 <div className="home-lbl">{g.name}</div>
                 {g.items.map((p) => (
                   <WorkRow key={p.slug} project={p} onPeek={setPeek} />

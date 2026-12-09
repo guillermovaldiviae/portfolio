@@ -808,3 +808,22 @@
 @keyframes pal-rise { from { transform: translateY(120%); } to { transform: none; } }
 .ex .board:has(.board-pal) { padding-bottom: clamp(70px, 9vw, 110px); }
 }
+
+@layer components {
+.ex .ow { display: grid; gap: 14px; max-width: 1240px; margin: 0 auto; width: 100%; }
+.ex .ow-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.ex .ow-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ex .ow-tile { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #141416; border: 1px solid var(--line); outline: none; }
+.ex .ow-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 500ms cubic-bezier(.2, .9, .3, 1), filter 400ms ease; cursor: zoom-in; }
+.ex .ow-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 55%, transparent 100%); display: grid; gap: 2px; pointer-events: none; }
+.ex .ow-cap small { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.ex .ow-cap b { font-weight: 500; font-size: 15px; color: #fff; }
+.ex .ow-cap p { margin: 0; font-size: 13px; line-height: 1.45; color: #d6d6db; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 400ms ease, opacity 300ms ease, margin 300ms ease; }
+.ex .ow-tile:hover img, .ex .ow-tile:focus-within img { transform: scale(1.04); filter: brightness(0.8); }
+.ex .ow-tile:hover .ow-cap p, .ex .ow-tile:focus-within .ow-cap p, .ex .ow-tile:focus .ow-cap p { max-height: 120px; opacity: 1; margin-top: 4px; }
+.ex .ow-tile:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+@media (max-width: 900px) { .ex .ow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (hover: none) { .ex .ow-cap p { max-height: 120px; opacity: 1; margin-top: 4px; } }
+.ex.full .ow { padding: clamp(40px, 6vw, 80px) 0; }
+}
+@layer components { .ex .ow-tile.fit { background: #fff; } .ex .ow-tile.fit img { object-fit: contain; padding: 14% 10% 30%; } }

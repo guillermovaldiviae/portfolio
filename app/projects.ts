@@ -387,11 +387,11 @@ export const projects: Project[] = [
     kind: "collection",
     slug: "print-signage-graphic-design",
     accent: "#F2C230",
-    group: "More work",
+    group: "Other work",
     type: "View Collection",
     eyebrow: "Collection · 2023–2026",
     title: "Print, Signage & Graphic Design",
-    summary: "An I/DD artist's drawing turned into merch worn across Central Park, plus the posters, wayfinding, and on-site digital signage for the events above.",
+    summary: "Merchandise, posters, wayfinding and signage for YAI's events, including a sun drawn by an artist with I/DD and worn across Central Park.",
     lede: "The offline half of the work, led by a hat: a sun drawn by an artist with I/DD, brought to life as merchandise and worn across Central Park.",
     meta: [
       { label: "Role", value: "Design, creative & copy direction" },

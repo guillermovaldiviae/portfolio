@@ -34,7 +34,7 @@ export default function PainPalExhibit() {
           "A simple, accessible design with intuitive navigation.",
           "Personalized tracking that surfaces triggers and tailored insights.",
           "Support for managing pain, like sharing data with care providers and finding help.",
-        ]} aside={<div className="board-pal" aria-hidden="true"><span>Three things to get right</span><LiveMascot size={74} /></div>} />
+        ]} aside={<div className="board-pal" aria-hidden="true"><LiveMascot size={84} /></div>} />
       </Room>
 
       <Room id="r-challenge" n={4} name="Challenge" title="Quick on a bad day, useful to a doctor"
@@ -53,7 +53,7 @@ export default function PainPalExhibit() {
             intro={<p>We built personas from patient forums and literature. Ollie Jones, a 25-year-old student with chronic back pain, became the person we designed for.</p>}>
             <Island id="pp-research" />
           </Step>
-          <Step n="5.2" title="Dozens of ideas, three features" how="Flip the switches, then try each feature"
+          <Step n="5.2" title="Dozens of ideas, three features" how="Each feature plays from explored to final, then try it"
             intro={<p>Crazy 8s and a feasibility-relevance matrix narrowed dozens of ideas to three core features. I built the low-fidelity prototypes and designed the final UI for tracking and insights.</p>}>
             <Island id="pp-features" />
             <Figure src={`${PP}/wireframes.jpg`} alt="Board of low- and mid-fidelity wireframes, pain scale explorations, icon samples, app icons, and body diagrams" caption="Wireframes & prototypes, low to mid fidelity" />

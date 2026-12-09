@@ -3,7 +3,7 @@
 import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
 import { GolfDsp, type SitePage } from "../demos/Golf2027";
 import { GolfHero } from "../demos/Heroes2027";
-import { AutoPages, GolfStructure, TensionMerge } from "../demos/Motion2027";
+import { GolfStructure, JourneyLine, TensionMerge } from "../demos/Motion2027";
 import { GolfTour } from "../demos/Tour2027";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
@@ -94,8 +94,15 @@ export default function GolfExhibit() {
         ]} />
       </Room>
 
-      <Room id="g-process" n={5} name="Process" title="Five steps from review to live site"
+      <Room id="g-process" n={5} name="Process" title="Four steps from review to live site"
         intro={<p>The answer to the tension was a corporate structure filled with the YAI community. The headline says both: “A Day of Golf. A Legacy of Inclusion.”</p>}>
+        <JourneyLine steps={[
+          { n: "5.1", title: "Corporate enough to sell", line: "Prices, a schedule and visible sponsors up front." },
+          { n: "5.2", title: "Community in", line: "Photos of the people YAI supports and the DSPs beside them." },
+          { n: "5.3", title: "DSPs at large", line: "From an honoree grid to a celebration of the profession." },
+          { n: "5.4", title: "Go with green", line: "Deep green from nav to footer, as in past years." },
+          { n: "Live", title: "May 3, 2027", line: "The 2027 site, live for the May 3 outing." },
+        ]} />
         <GolfStructure src={`${P}/landing-desktop.jpg`} />
         <div className="process">
           <Step n="5.1" title="Corporate enough to sell"
@@ -137,10 +144,6 @@ export default function GolfExhibit() {
             </Artifact>
           </Step>
 
-          <Step n="5.5" title="Every page, desktop and phone"
-            intro={<p>Each page plays on its own, desktop and phone side by side. Hover to pause, or pick a page.</p>}>
-            <AutoPages pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} url="give.yai.org/event/2026-yai-golf-outing" />
-          </Step>
         </div>
       </Room>
 

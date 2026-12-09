@@ -341,3 +341,32 @@ export function TensionMerge() {
     </div>
   );
 }
+
+/* ================= The design journey, in one line ================= */
+
+export function JourneyLine({ steps }: { steps: { n: string; title: string; line: string }[] }) {
+  const [ref, on] = useOnScreen<HTMLDivElement>(0.4);
+  const [i, setI] = useState(0);
+  const [still, setStill] = useState(false);
+  useEffect(() => { if (reduced()) { setStill(true); setI(steps.length - 1); } }, [steps.length]);
+  useEffect(() => {
+    if (!on || still) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % steps.length), i === steps.length - 1 ? 3200 : 2300);
+    return () => clearTimeout(t);
+  }, [on, i, still, steps.length]);
+  return (
+    <div ref={ref} className="jl" style={{ "--n": steps.length, "--p": still ? 1 : i / (steps.length - 1) } as CSSProperties}>
+      <i className="jl-track" aria-hidden="true"><i /></i>
+      <ol>
+        {steps.map((s, k) => (
+          <li key={s.n} className={(k === i ? "on " : "") + (k <= i ? "past" : "")}>
+            <i className="jl-dot" aria-hidden="true" />
+            <small className="tab">{s.n}</small>
+            <b>{s.title}</b>
+            <p>{s.line}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

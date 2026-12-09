@@ -3,7 +3,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { reduced, useSeen } from "../exhibits/kit";
-import { Mascot } from "./PainPalPrototype";
+import { PainPalScreens } from "./PainPalHero";
 import "./motion2027.css";
 
 /** Steps through a timeline once the element is in view. With reduced motion it jumps to the end. */
@@ -150,17 +150,8 @@ export function GiveHero() {
   );
 }
 
-/* ============ PainPal: the mascot pops up beside the app ============ */
+/* ============ PainPal: the five screens, rebuilt and moving ============ */
 
 export function PainPalHero() {
-  const [ref, step] = useTimeline([150, 900, 1600, 2200, 2800]);
-  return (
-    <div ref={ref} className={`h-pp s${step}`} role="img" aria-label="Animated: five PainPal app screens rise into view, then the PainPal mascot, a friendly blue robot with a heart and a medic's antenna, pops up beside them, winks, and says Logged in 3 taps!">
-      <img className="h-pp-screens" src="/work/painpal/hero-screens.jpg" alt="" />
-      <div className="h-pp-pal">
-        <div className="h-pp-bubble">Logged in 3 taps!</div>
-        <Mascot size={190} wink={step === 3} bob={step >= 4} />
-      </div>
-    </div>
-  );
+  return <div className="h-pp"><PainPalScreens /></div>;
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function CV() {
-  const work = projects.filter((p) => p.group !== "More work");
+  const work = projects.filter((p) => p.group !== "Other work");
   return (
     <main className="cv">
       <nav className="cv-nav" aria-label="Site">

@@ -419,23 +419,31 @@ const ICON_SHAPES = [
 ];
 
 function Explore({ title, explored, final, why }: { title: string; explored: ReactNode; final: ReactNode; why: [string, string] }) {
+  // Plays on its own: the explored version, then the final one, back and forth while on screen.
+  const [ref, seen] = useInView<HTMLDivElement>(0.4);
   const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setOn(true); return; }
+    if (!seen) return;
+    const id = setInterval(() => setOn((x) => !x), 3400);
+    return () => clearInterval(id);
+  }, [seen]);
   return (
-    <div className="rounded-xl border border-white/10 bg-[#141416] p-4 space-y-3 flex flex-col">
+    <div ref={ref} className="rounded-xl border border-white/10 bg-[#141416] p-4 space-y-3 flex flex-col">
       <div className="flex items-center justify-between gap-3">
         <span className="text-white text-sm">{title}</span>
-        <label className="flex items-center gap-2 text-xs text-[#888890] cursor-pointer select-none">
+        <span className="flex items-center gap-2 text-xs text-[#888890] select-none" aria-hidden="true">
           <span className={on ? "" : "text-white"}>Explored</span>
-          <button type="button" role="switch" aria-checked={on} aria-label={`${title}: show final design`} onClick={() => setOn(!on)} className="relative w-10 h-6 rounded-full transition" style={{ background: on ? "var(--accent)" : "rgba(255,255,255,0.18)" }}>
+          <i className="relative w-10 h-6 rounded-full transition" style={{ background: on ? "var(--accent)" : "rgba(255,255,255,0.18)" }}>
             <i className="absolute top-1 w-4 h-4 rounded-full bg-white transition-all" style={{ left: on ? 20 : 4 }} />
-          </button>
+          </i>
           <span className={on ? "text-white" : ""}>Final</span>
-        </label>
+        </span>
       </div>
       <div className="rounded-lg bg-white p-4 min-h-[190px] flex items-center justify-center" style={font}>
         <div key={on ? "f" : "e"} className="pp-toast w-full">{on ? final : explored}</div>
       </div>
-      <p className="text-sm text-[#b4b4bb] leading-relaxed" aria-live="polite">{on ? why[1] : why[0]}</p>
+      <p className="text-sm text-[#b4b4bb] leading-relaxed">{on ? why[1] : why[0]}</p>
     </div>
   );
 }
