@@ -53,7 +53,7 @@ export default function PainPalExhibit() {
             intro={<p>We built personas from patient forums and literature. Ollie Jones, a 25-year-old student with chronic back pain, became the person we designed for.</p>}>
             <Island id="pp-research" />
           </Step>
-          <Step n="5.2" title="Dozens of ideas, three features" how="Each feature plays from explored to final, then try it"
+          <Step n="5.2" title="Dozens of ideas, three features" how="Each feature changes from what we explored to what we chose"
             intro={<p>Crazy 8s and a feasibility-relevance matrix narrowed dozens of ideas to three core features. I built the low-fidelity prototypes and designed the final UI for tracking and insights.</p>}>
             <Island id="pp-features" />
             <Figure src={`${PP}/wireframes.jpg`} alt="Board of low- and mid-fidelity wireframes, pain scale explorations, icon samples, app icons, and body diagrams" caption="Wireframes & prototypes, low to mid fidelity" />

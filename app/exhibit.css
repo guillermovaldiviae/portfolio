@@ -827,3 +827,17 @@
 .ex.full .ow { padding: clamp(40px, 6vw, 80px) 0; }
 }
 @layer components { .ex .ow-tile.fit { background: #fff; } .ex .ow-tile.fit img { object-fit: contain; padding: 14% 10% 30%; } }
+@layer components {
+.ex .ow-grid { grid-auto-rows: clamp(150px, 15vw, 210px); grid-auto-flow: dense; }
+.ex .ow-tile { aspect-ratio: auto; }
+.ex .ow-tile.tall { grid-row: span 2; }
+.ex .ow-tile.wide { grid-column: span 2; }
+.ex .ow-tile.xwide { grid-column: 1 / -1; }
+.ex .ow-tile.xwide img { object-fit: contain; background: #fff; }
+@media (max-width: 900px) { .ex .ow-tile.wide, .ex .ow-tile.xwide { grid-column: 1 / -1; } }
+}
+@layer components {
+.ex .ow-tile.big { grid-column: span 2; grid-row: span 2; }
+.ex .rc { grid-template-columns: minmax(0, 1fr) minmax(0, 240px); }
+@media (max-width: 900px) { .ex .ow-tile.big { grid-column: 1 / -1; } }
+}

@@ -75,8 +75,20 @@ export function GolfHero() {
     <div ref={ref} className={`h-golf s${step}`} role="img" aria-label="Animated: a green silhouette of a golfer swings, then the swing turns into Kevin Carey's handwritten signature, the Kevin Carey Legacy Golf Outing logo fills in, and a green band rises with the headline A Day of Golf. A Legacy of Inclusion. and three photos from the course.">
       <div className="h-golfer">
         <img className="arc" src={`${GH}/arc.png`} alt="" />
-        <img className="body" src={`${GH}/body.png`} alt="" />
-        <img className="club" src={`${GH}/club.png`} alt="" />
+        <img className="body" src={`${GH}/torso.png`} alt="" />
+        {/* The swing: straight arms from the shoulder, the club hinged at the hands */}
+        <svg className="swing" viewBox="0 0 1152 674" aria-hidden="true">
+          <g className="sw-arms">
+            <line x1="655" y1="232" x2="500" y2="156" stroke="#03431A" strokeWidth="34" strokeLinecap="round" />
+            <g className="sw-club">
+              <line x1="500" y1="156" x2="212" y2="341" stroke="#03431A" strokeWidth="9" strokeLinecap="round" />
+              <path d="M214 330 q-26 6 -30 34 q-2 16 14 16 q20 -2 26 -26 z" fill="#03431A" />
+            </g>
+            <circle cx="500" cy="156" r="20" fill="#03431A" />
+          </g>
+        </svg>
+        <img className="fin" src={`${GH}/arms.png`} alt="" />
+        <img className="fin" src={`${GH}/club.png`} alt="" />
       </div>
       <svg className="h-logo" viewBox="0 0 2000 605" aria-hidden="true">
         <defs>

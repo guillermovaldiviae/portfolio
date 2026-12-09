@@ -1,9 +1,10 @@
 "use client";
 
 import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
-import { GolfDsp, type SitePage } from "../demos/Golf2027";
+import { type SitePage } from "../demos/Golf2027";
+import { GolfTickets } from "../demos/Recreated2027";
 import { GolfHero } from "../demos/Heroes2027";
-import { GolfStructure, JourneyLine, TensionMerge } from "../demos/Motion2027";
+import { TensionMerge } from "../demos/Motion2027";
 import { GolfTour } from "../demos/Tour2027";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
@@ -85,7 +86,7 @@ export default function GolfExhibit() {
         ]} />
       </Room>
 
-      <Room id="g-challenge" n={4} name="Challenge" title="Two true asks, one site">
+      <Room id="g-challenge" n={4} name="Challenge" title="Many asks, one site">
         <Cards items={[
           { label: "Two audiences", text: "Most guests are sponsors and executives. The mission is about people they rarely see at a golf course." },
           { label: "Honoring Kevin", text: "Celebrate his legacy without the site reading like a memorial." },
@@ -94,57 +95,18 @@ export default function GolfExhibit() {
         ]} />
       </Room>
 
-      <Room id="g-process" n={5} name="Process" title="Four steps from review to live site"
-        intro={<p>The answer to the tension was a corporate structure filled with the YAI community. The headline says both: “A Day of Golf. A Legacy of Inclusion.”</p>}>
-        <JourneyLine steps={[
-          { n: "5.1", title: "Corporate enough to sell", line: "Prices, a schedule and visible sponsors up front." },
-          { n: "5.2", title: "Community in", line: "Photos of the people YAI supports and the DSPs beside them." },
-          { n: "5.3", title: "DSPs at large", line: "From an honoree grid to a celebration of the profession." },
-          { n: "5.4", title: "Go with green", line: "Deep green from nav to footer, as in past years." },
-          { n: "Live", title: "May 3, 2027", line: "The 2027 site, live for the May 3 outing." },
+      <Room id="g-process" n={5} name="Process" title="Corporate structure, filled with community"
+        intro={<p>Four decisions balanced the asks. The ticket section, rebuilt below, shows all of them at once.</p>}>
+        <GolfTickets />
+        <Cards items={[
+          { label: "5.1 · Corporate enough to sell", text: "Structure, not tone: the date, time and place up top, a price on every ticket, a full schedule and a presenting-sponsor slot." },
+          { label: "5.2 · Community in", text: "Photos of the people YAI supports and the DSPs beside them, so the site looks like YAI, not just a golf course." },
+          { label: "5.3 · DSPs at large", text: "A first draft read like a list of winners. The shipped section celebrates the whole profession, with “snapshots of their life.”" },
+          { label: "5.4 · Go with green", text: "Advancement asked to keep the green from past years. It now runs from the nav to the footer." },
         ]} />
-        <GolfStructure src={`${P}/landing-desktop.jpg`} />
-        <div className="process">
-          <Step n="5.1" title="Corporate enough to sell"
-            intro={<p>The answer to “more corporate” was structure, not tone: the date, time and place up top, priced ticket cards, a full schedule, a sponsorship section with a direct contact, and a presenting-sponsor slot. Even the presenting sponsor’s story ties back to the mission: a transportation partner that helps people with I/DD get around their communities.</p>}>
-            <Pair
-              a={{ src: `${N}/tickets.jpg`, alt: "Drive, Chip, Putt, and See Beyond Disability: ticket cards for a Foursome at $3,750, a Single Golfer at $950, and the DSP Awards Dinner at $100", label: "Tickets" }}
-              b={{ src: `${N}/presenting-sponsor.jpg`, alt: "Beyond the Course: the presenting sponsor's story beside a photo of a wheelchair user boarding an accessible van", label: "Presenting sponsor" }}
-            />
-            <Artifact title="Three links, three audiences" taught="The 2026 nav (Golf Outing, DSP Awards Dinner, Sponsorships) held up for 2027 unchanged.">
-              <Island id="golf-nav" />
-            </Artifact>
-          </Step>
-
-          <Step n="5.2" title="Bringing the community in"
-            intro={<p>The DSP Awards Dinner is the bridge between the corporate day and YAI’s mission. In 2027 it leads with the people who do the work, and photos across the site show the people YAI supports and the staff beside them.</p>}>
-            <Pair
-              a={{ src: `${KC}/compare/hero-after.jpg`, alt: "2026 hero: a bright collage of golfers in a leaf crop, framed in green", label: "2026 · landing hero" }}
-              b={{ src: `${N}/dsp-hero.jpg`, alt: "2027 DSP Champion Awards Dinner hero: a portrait of a Direct Support Professional, with photos of DSPs and the people they support below", label: "2027 · DSP dinner hero" }}
-            />
-          </Step>
-
-          <Step n="5.3" title="Celebrating DSPs at large"
-            intro={<p>Comms asked me to “find a way to celebrate them.” After the first designs, they pushed further: less like “are these the people who won?” A person we support asked for the human side. The section now honors the profession, with photos of DSPs among the people they support.</p>}>
-            <Voices items={[
-              { who: "Communications", said: "Make it more of a general celebration of DSPs at large and less like “are these the people who won?”" },
-              { who: "A person YAI supports", said: "I want to see snapshots of their life." },
-            ]} />
-            <GolfDsp />
-            <Artifact title="Version 1 to version 2" taught="2026 took the dinner from a line item to its own ticket card. 2027 takes it from a ticket to a celebration.">
-              <Island id="golf-compare" />
-            </Artifact>
-          </Step>
-
-          <Step n="5.4" title="Go with green"
-            intro={<p>Advancement settled the color question early. The 2027 site runs on deep green from the nav to the footer, so returning guests and sponsors know the event at a glance. Kevin’s legacy now has a section of its own on the landing page.</p>}>
-            <Voices items={[{ who: "Advancement", said: "Go with green, we already established a standard with previous years." }]} />
-            <Artifact title="The identity board" taught="Green was chosen in 2026 to stand for life and growth. In 2027 it became the event’s standard.">
-              <Figure src={`${KC}/process-identity.jpg`} alt="Before and after of the event name, the new logo, the leaf-crop image treatment, colors, and web type" caption="Brand rollout & image treatment, 2026" />
-            </Artifact>
-          </Step>
-
-        </div>
+        <Artifact title="Version 1 to version 2" taught="2026 took the dinner from a line item to its own ticket card. 2027 takes it from a ticket to a celebration.">
+          <Island id="golf-compare" />
+        </Artifact>
       </Room>
 
       <Room id="g-impact" n={6} name="Impact" title="What the 2026 site raised"

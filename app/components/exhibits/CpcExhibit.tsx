@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { Artifact, Bars, Cards, Count, Entrance, GoalRing, Goals, Island, NextCard, Pair, Room, Seg, Step, Tile, Voices, useEx } from "./kit";
 import CpcTemplate from "../demos/CpcTemplate";
-import { CpcContrast, CpcPaths } from "../demos/Cpc2027";
+import { CpcPaths } from "../demos/Cpc2027";
 import { type SitePage } from "../demos/Golf2027";
 import { CpcHero } from "../demos/Heroes2027";
-import { CpcJourney, CypWire, FormWire, HubWire, JourneyLine, LandingWire, Morph } from "../demos/Motion2027";
+import { JourneyLine } from "../demos/Motion2027";
+import { CpcParty, CpcPathMap } from "../demos/Recreated2027";
 import { CpcTour } from "../demos/Tour2027";
 
 const CPC = "/work/central-park-challenge";
@@ -141,18 +142,7 @@ export default function CpcExhibit() {
               <p>Classy’s Register stays for walkers and fundraisers. Everyone else gets their own path in “Choose your path,” right below it: FormAssembly for people YAI supports and for volunteers, and Microsoft Forms for Junior Races, which counts medals while collecting the least about children.</p>
               <p>Before this, I considered a Register link in the nav that opened a hub page. It was clean, but it added a click and competed with Classy’s own Register button, so the paths moved onto the landing page instead.</p>
             </>}>
-            <div className="wfs">
-              <figure><HubWire /><figcaption><b>Considered: register hub <span className="tag-x">Not shipped</span></b>A separate page of sign-up options, one click away from the landing page.</figcaption></figure>
-              <figure><LandingWire /><figcaption><b>Shipped: paths on the landing page <span className="tag-x tag-ok">Shipped</span></b>“Choose your path” sits right under Register and Donate.</figcaption></figure>
-              <figure>
-                <div className="forms3"><FormWire tool="FormAssembly" /><FormWire tool="FormAssembly" /><FormWire tool="MS Forms" /></div>
-                <figcaption><b>Three short forms</b>People YAI supports, volunteers, Junior Racers: each asks only what that path needs.</figcaption>
-              </figure>
-            </div>
-            <div className="morph-sm">
-              <Morph wire={<CypWire />} ratio="1600 / 930" from="Wireframe" to="2027 live" src={`${N}/choose-your-path.jpg`} alt="Choose your path: cards for People We Support, Volunteer and Junior Races, each with its own button, above a note sending walkers and fundraisers to the Register button and explaining the $20 t-shirt" />
-            </div>
-            <CpcJourney />
+            <CpcPathMap />
           </Step>
 
           <Step n="5.2" title="Seven campaigns, one navigation"
@@ -178,11 +168,7 @@ export default function CpcExhibit() {
               { who: "Social media", said: "It’s clean but make it more fun. I mean it’s supposed to be a party, no?" },
               { who: "People YAI supports", said: "The white words on the sky blue are hard to read." },
             ]} />
-            <Pair
-              a={{ src: `${CPC}/redesign/activities-2026.jpg`, alt: "2026 accessible activities section with photos in a ring collage", label: "2026 · ring crop" }}
-              b={{ src: `${N}/volunteer-roles.jpg`, alt: "2027 Volunteer Roles section with a collage of rounded photos above a grid of volunteer roles", label: "2027 · rounded, overlapping photos" }}
-            />
-            <CpcContrast />
+            <CpcParty />
             <Artifact title="The shared image library" taught="Built in 2026 to work around the platform. In 2027 it’s how every page gets its photos.">
               <Island id="cpc-gallery" />
             </Artifact>

@@ -430,20 +430,11 @@ function Explore({ title, explored, final, why }: { title: string; explored: Rea
   }, [seen]);
   return (
     <div ref={ref} className="rounded-xl border border-white/10 bg-[#141416] p-4 space-y-3 flex flex-col">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-white text-sm">{title}</span>
-        <span className="flex items-center gap-2 text-xs text-[#888890] select-none" aria-hidden="true">
-          <span className={on ? "" : "text-white"}>Explored</span>
-          <i className="relative w-10 h-6 rounded-full transition" style={{ background: on ? "var(--accent)" : "rgba(255,255,255,0.18)" }}>
-            <i className="absolute top-1 w-4 h-4 rounded-full bg-white transition-all" style={{ left: on ? 20 : 4 }} />
-          </i>
-          <span className={on ? "text-white" : ""}>Final</span>
-        </span>
-      </div>
+      <span className="text-white text-sm">{title}</span>
       <div className="rounded-lg bg-white p-4 min-h-[190px] flex items-center justify-center" style={font}>
         <div key={on ? "f" : "e"} className="pp-toast w-full">{on ? final : explored}</div>
       </div>
-      <p className="text-sm text-[#b4b4bb] leading-relaxed">{on ? why[1] : why[0]}</p>
+      <p key={on ? "pf" : "pe"} className="pp-toast text-sm text-[#b4b4bb] leading-relaxed"><b className="text-white font-medium">{on ? "Final: " : "Explored: "}</b>{on ? why[1] : why[0]}</p>
     </div>
   );
 }
