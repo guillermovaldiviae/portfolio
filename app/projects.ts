@@ -76,7 +76,7 @@ export const projects: Project[] = [
     eyebrow: "Shipped · YAI · 2025–2027",
     title: "Central Park Challenge",
     summary:
-      "Two years redesigning the site for New York City's largest celebration of people with intellectual and developmental disabilities (I/DD), from the 40th anniversary to new registration paths for 2027.",
+      "UX research and redesign of the site for New York City's largest celebration of people with intellectual and developmental disabilities (I/DD). Raised $610K, with new donor revenue up 42.6%.",
     lede: "Redesigning the site for New York's largest I/DD celebration around one question: how do you welcome thousands of people who come for different reasons, without sending them all through the same door?",
     link: {
       href: "https://give.yai.org/event/2027-yai-central-park-challenge/e867781",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
     type: "Website Redesign",
     eyebrow: "Shipped · YAI · 2026–2027",
     title: "Kevin Carey Legacy Golf Outing",
-    summary: "Website redesign for a charity golf outing renamed to honor a beloved CEO, made corporate enough to sell and finally looking like the community it serves.",
+    summary: "Website redesign for a charity golf outing renamed to honor YAI's late CEO: corporate enough to sell, and finally showing the community it serves. Raised $131K against a $125K goal.",
     lede: "Making a corporate golf outing feel like part of YAI's mission: for the people who play, the sponsors who pay, and the Direct Support Professionals the evening honors.",
     link: {
       href: "https://give.yai.org/event/2026-yai-golf-outing/e753946",
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     type: "Campaign & Donate Page",
     eyebrow: "Shipped · YAI · 2025",
     title: "Give 2025",
-    summary: "Campaign direction and donate page design for YAI's end-of-year appeal, which raised $270K.",
+    summary: "Campaign direction and donation page design for YAI's end-of-year appeal across print and digital. Raised $270K, up 7.6%.",
     lede: "Managing YAI's end-of-year appeal across data, creative, print, and web so it told one story everywhere.",
     link: {
       href: "https://give.yai.org/campaign/736849/donate",
@@ -387,7 +387,7 @@ export const projects: Project[] = [
     kind: "collection",
     slug: "print-signage-graphic-design",
     accent: "#F2C230",
-    group: "Beyond the Screen",
+    group: "More work",
     type: "View Collection",
     eyebrow: "Collection · 2023–2026",
     title: "Print, Signage & Graphic Design",

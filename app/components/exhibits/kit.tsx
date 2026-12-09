@@ -35,10 +35,14 @@ export function Reveal({ className = "", children, style }: { className?: string
   return <div ref={ref} className={`rv ${seen ? "in" : ""} ${className}`} style={style}>{children}</div>;
 }
 
-/** A number that counts up when it scrolls into view. */
+/** A number that counts up when it scrolls into view. The real value is in the page's HTML
+ *  (and read by screen readers) from the start; only the visible digits animate. */
 export function Count({ to, prefix = "", suffix = "", dec = 0, className = "num tab" }: { to: number; prefix?: string; suffix?: string; dec?: number; className?: string }) {
   const [ref, seen] = useSeen<HTMLSpanElement>();
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to);
+  const armed = useRef(false);
+  // On the client, start from zero (if motion is allowed) so the count-up can play when it comes into view.
+  useEffect(() => { if (!reduced() && !armed.current) { armed.current = true; setV(0); } }, []);
   useEffect(() => {
     if (!seen) return;
     if (reduced()) { setV(to); return; }
@@ -52,15 +56,21 @@ export function Count({ to, prefix = "", suffix = "", dec = 0, className = "num 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [seen, to]);
-  const n = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US");
-  return <span ref={ref} className={className} style={{ display: "block" }}>{prefix}{n}{suffix}</span>;
+  const fmt = (x: number) => (dec ? x.toFixed(dec) : Math.round(x).toLocaleString("en-US"));
+  return (
+    <span ref={ref} className={className} style={{ display: "block" }}>
+      <span aria-hidden="true">{prefix}{fmt(v)}{suffix}</span>
+      <span className="sr-only">{prefix}{fmt(to)}{suffix}</span>
+    </span>
+  );
 }
 
 /** A ring that fills toward a fundraising goal, with the amount raised beside it. Values in thousands. */
 export function GoalRing({ raised, goal, cap }: { raised: number; goal: number; cap?: string }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const pct = Math.round((raised / goal) * 100);
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(pct);
+  useEffect(() => { if (!reduced()) setV(0); }, []);
   useEffect(() => {
     if (!seen) return;
     if (reduced()) { setV(pct); return; }
@@ -80,7 +90,7 @@ export function GoalRing({ raised, goal, cap }: { raised: number; goal: number; 
       <svg className="ex-ring" viewBox="0 0 150 150" role="img" aria-label={`${pct} percent of the $${goal} thousand dollar goal`}>
         <circle className="trk" cx="75" cy="75" r="62" />
         <circle className="val" cx="75" cy="75" r="62" style={{ strokeDasharray: C, strokeDashoffset: seen ? C * (1 - Math.min(1, pct / 100)) : C }} />
-        <text x="75" y="80" textAnchor="middle" className="tab">{v}%</text>
+        <text x="75" y="80" textAnchor="middle" className="tab" aria-hidden="true">{v}%</text>
         <text x="75" y="98" textAnchor="middle" className="rs">of goal</text>
       </svg>
       <div style={{ display: "grid", gap: 6 }}>
@@ -146,15 +156,16 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
   );
 }
 
-export function Entrance({ eyebrow, title, lede, meta, cover }: { eyebrow: string; title: string; lede: string; meta: [string, string][]; cover?: { src: string; alt: string } }) {
+export function Entrance({ eyebrow, title, lede, meta, result, cover }: { eyebrow: string; title: string; lede: string; meta: [string, string][]; result?: string; cover?: { src: string; alt: string } }) {
   return (
     <>
       <header className="col entrance">
         <div className="eyebrow">{eyebrow}</div>
-        <h2 id="exTitle">{title}</h2>
+        <h1 id="exTitle">{title}</h1>
         <p className="lede">{lede}</p>
         <dl className="meta">
           {meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          {result && <div className="meta-result"><dt>Result</dt><dd>{result}</dd></div>}
         </dl>
       </header>
       {cover && <Reveal className="cover"><Zoom src={cover.src} alt={cover.alt} /></Reveal>}
@@ -264,5 +275,37 @@ export function Pair({ a, b }: { a: { src: string; alt: string; label: string };
         </figure>
       ))}
     </Reveal>
+  );
+}
+
+/** Numbered goals: what success looks like, stated before the process. */
+export function Goals({ items }: { items: string[] }) {
+  return (
+    <ol className="goals">
+      {items.map((g, i) => <li key={g}><b className="tab">{String(i + 1).padStart(2, "0")}</b><span>{g}</span></li>)}
+    </ol>
+  );
+}
+
+/** Small labeled cards, e.g. constraints or lenses. */
+export function Cards({ items }: { items: { label: string; text: string }[] }) {
+  return (
+    <div className="hub-notes">
+      {items.map((c) => <div key={c.label}><div className="lbl">{c.label}</div><p>{c.text}</p></div>)}
+    </div>
+  );
+}
+
+/** One step inside the Process section: a numbered subheading, a short story, then the work. */
+export function Step({ n, title, intro, how, children }: { n: string; title: string; intro?: ReactNode; how?: string; children?: ReactNode }) {
+  return (
+    <div className="pstep">
+      <div className="pstep-head">
+        <h3><span className="tab">{n}</span>{title}</h3>
+        {intro}
+        {how && <div className="how">{how}</div>}
+      </div>
+      {children}
+    </div>
   );
 }

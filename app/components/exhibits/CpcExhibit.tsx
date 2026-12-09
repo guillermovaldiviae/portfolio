@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Artifact, Bars, Count, Entrance, Figure, GoalRing, Island, NextCard, Pair, Room, Seg, Tile, Voices, useEx } from "./kit";
+import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Seg, Step, Tile, Voices, useEx } from "./kit";
 import CpcTemplate from "../demos/CpcTemplate";
 import CpcNavMotion from "../demos/CpcNavMotion";
 import { CpcContrast, CpcHub, CpcPaths } from "../demos/Cpc2027";
@@ -69,28 +69,27 @@ export default function CpcExhibit() {
   return (
     <>
       <Entrance
-        eyebrow="Shipped · YAI · 2025–2027 · Website redesign"
+        eyebrow="Shipped · YAI · 2025–2027 · UX design, website redesign"
         title="Central Park Challenge"
         lede="Redesigning the site for New York's largest I/DD celebration around one question: how do you welcome thousands of people who come for different reasons, without sending them all through the same door?"
-        meta={[["Role", "Website lead: research, IA, design & build"], ["Tools", "GoFundMe Pro (Classy), custom HTML & CSS, FormAssembly, Microsoft Forms"], ["Reviewers", "Senior leadership, Advancement, Communications, people YAI supports"], ["Event", "Saturday, May 22, 2027 · Central Park"]]}
+        meta={[["Role", "UX lead: user research, information architecture, UX/UI design, HTML & CSS build"], ["Tools", "GoFundMe Pro (Classy), HTML, CSS, FormAssembly, Microsoft Forms"], ["Methods", "Stakeholder reviews, accessibility reviews with people YAI supports, wireframing, iteration"], ["Timeline", "2026 redesign for the 40th · 2027 redesign for May 22, 2027"]]}
+        result="2026: $610K raised (98% of goal), new donor revenue up 42.6%, registrations up 12.7%. 2027: one registration became four paths."
         cover={{ src: `${N}/landing-hero.jpg`, alt: "The 2027 Central Park Challenge landing page: a mosaic of photos from the event around a navy title card, a one-sentence introduction, and the date, time and location" }}
       />
 
-      <Room id="r-research" n={1} name="The research" title="Four lenses on one site"
+      <Room id="r-context" n={1} name="Context" title="New York’s largest I/DD celebration, two years running"
         intro={<>
-          <p>The 2026 redesign for the 40th anniversary gave the site a structure that worked. For 2027 I went back to the same kinds of reviewers, each looking at the site through a different lens, and kept a diary of what they said.</p>
-          <p>Their notes rarely agreed. Most of the decisions below came from finding the version that answered two of them at once.</p>
-          <p style={{ fontSize: 15, marginTop: 14 }}><a href="#r-baseline" className="jump" onClick={(e) => { e.preventDefault(); jump("r-baseline"); }}>Jump to where 2027 starts from →</a></p>
+          <p>The Central Park Challenge is YAI’s flagship event: thousands of walkers, families, volunteers, sponsors and people with intellectual and developmental disabilities (I/DD) in Central Park each spring. The website is where nearly all of it starts.</p>
+          <p>I led the 2026 redesign for the event’s 40th anniversary, then the 2027 redesign, from research to the live build in GoFundMe Pro (Classy). For 2027 I reviewed the designs with four groups and kept a diary of what each one said.</p>
+          <p style={{ fontSize: 15, marginTop: 14 }}><a href="#r-impact" className="jump" onClick={(e) => { e.preventDefault(); jump("r-impact"); }}>Skip to the impact →</a></p>
         </>}>
-        <div className="hub-notes">
-          {LENSES.map((l) => <div key={l.who}><div className="lbl">{l.who}</div><p>{l.what}</p></div>)}
-        </div>
+        <Cards items={LENSES.map((l) => ({ label: l.who, text: l.what }))} />
         <Artifact title="What reviewers said about the 2026 site" taught="“Too much to read” was the first lesson. It came back in 2027, this time in the fundraising copy.">
           <Heard />
         </Artifact>
       </Room>
 
-      <Room id="r-door" n={2} name="The problem" title="One door for everyone" how="Flip between one door and four paths"
+      <Room id="r-problem" n={2} name="Problem" title="One door for everyone" how="Flip between one door and four paths"
         intro={<>
           <p>Every past site had one way to register: Classy’s native Register button. It creates a public fundraising page for every person, however they’re taking part.</p>
           <p>That meant children with public pages, volunteers registering twice, and no way to tell who came to fundraise, who came to celebrate, and who came to work.</p>
@@ -100,98 +99,114 @@ export default function CpcExhibit() {
           { who: "Communications, as a parent", said: "Probably people who register their minor children don’t want a fundraising page with their names on the internet.", note: "She signed her own kids up for the Junior Races and found public pages under their names." },
         ]} />
         <CpcPaths />
-        <Artifact title="The platform X-ray" taught="Classy builds every page from fixed blocks. The Register button is one of them: I couldn’t change what it does, only what sits around it.">
+      </Room>
+
+      <Room id="r-goal" n={3} name="Goal" title="Let everyone take part on their own terms"
+        intro={<p>Out of the research, success for 2027 came down to six things.</p>}>
+        <Goals items={[
+          "Register every person the way they’re taking part, and give public fundraising pages only to people who choose to fundraise.",
+          "Count people YAI supports, volunteers and Junior Racers separately, so the team knows who came.",
+          "Collect as little information about children as possible.",
+          "End double registrations, and the extra t-shirts they cost.",
+          "Keep fundraising at the center without making the site feel like a pitch.",
+          "Make every page easy to read for people with I/DD.",
+        ]} />
+      </Room>
+
+      <Room id="r-challenge" n={4} name="Challenge" title="A fixed platform and four sets of priorities"
+        intro={<p>The constraints shaped every decision as much as the research did.</p>}>
+        <Cards items={[
+          { label: "The platform", text: "Classy builds pages from fixed blocks. Its Register button always creates a fundraising page, and I couldn’t change that." },
+          { label: "Seven campaigns", text: "The event lives on separate campaign pages that have to read as one site." },
+          { label: "Competing asks", text: "Advancement wanted fundraising first. Leadership wanted people to join however they’re comfortable. Comms and people YAI supports wanted less copy." },
+          { label: "No web team", text: "I owned research, design and build, against an event date that couldn’t move." },
+        ]} />
+        <Artifact title="The platform X-ray" taught="What Classy provides and what I built in its HTML block. The Register button is one of Classy’s blocks: I could only change what sits around it.">
           <div className="island"><CpcTemplate /></div>
         </Artifact>
       </Room>
 
-      <Room id="r-hub" n={3} name="The scrapped idea" title="A register hub, and why it lost" how="Compare the hub with what shipped"
-        intro={<>
-          <p>My first answer was a Register link in the nav that opened a hub page explaining every way to sign up. It was clean, and it answered questions earlier designs had left open.</p>
-          <p>But it added a click before anyone could register, and it competed with Classy’s own Register button on the page. People bounced between the two. Scrapping it taught me the paths had to sit where people already decide.</p>
-        </>}>
-        <CpcHub />
+      <Room id="r-process" n={5} name="Process" title="Six steps from diary to live site"
+        intro={<p>Each step started from a note in the research diary. One idea was scrapped along the way.</p>}>
+        <div className="process">
+          <Step n="5.1" title="A register hub, and why it lost" how="Compare the hub with what shipped"
+            intro={<>
+              <p>My first answer was a Register link in the nav that opened a hub page explaining every way to sign up. It was clean, and it answered questions earlier designs had left open.</p>
+              <p>But it added a click before anyone could register, and it competed with Classy’s own Register button on the page. People bounced between the two, so I scrapped it.</p>
+            </>}>
+            <CpcHub />
+          </Step>
+
+          <Step n="5.2" title="Four paths, each with the right tool"
+            intro={<p>The shipped design keeps Classy’s Register for walkers and fundraisers, and gives everyone else their own path in a “Choose your path” section right below it. People YAI supports and volunteers register through FormAssembly. Junior Races use Microsoft Forms, enough to count medals for the day while collecting the least about children. Walkers get the t-shirt when they raise or donate $20 or more.</p>}>
+            <Figure src={`${N}/choose-your-path.jpg`} alt="Choose your path: cards for People We Support, Volunteer and Junior Races, each with its own button, above a note sending walkers and fundraisers to the Register button and explaining the $20 t-shirt" caption="Choose your path, on the landing page" />
+          </Step>
+
+          <Step n="5.3" title="Seven campaigns, one navigation"
+            intro={<p>The nav turns the separate campaign pages into one site. Donate stays one tap away, Event Day holds the logistics, and Get Involved opens Fundraise, Volunteer, Sponsorships and Share CPC. On a phone, Event Day folds into the menu and Get Involved becomes Explore. The Sponsorships page is built for recognition, because that is what sponsors pay for.</p>}>
+            <div className="island"><CpcNavMotion /></div>
+            <Voices items={[
+              { who: "Senior Director of Advancement", said: "They sponsor for recognition, so make sure their logo is visible.", note: "And on the landing page: “highlight Waymo, they are our main guys.”" },
+            ]} />
+            <Pair
+              a={{ src: `${N}/sponsorship-waymo.jpg`, alt: "Sponsorships page: Innovation Meets Inclusion, the story of Waymo's partnership with YAI, beside photos of a Waymo vehicle at the event", label: "Sponsorships page" }}
+              b={{ src: `${N}/sponsors-waymo.jpg`, alt: "Thank You to Our Sponsors on the landing page, with Waymo as presenting sponsor", label: "Landing page" }}
+            />
+            <Artifact title="The 2025 to 2026 nav" taught="Grouping links by why people come was the 2026 move. 2027 keeps it and adds the phone menu.">
+              <Island id="cpc-sitemap" />
+            </Artifact>
+          </Step>
+
+          <Step n="5.4" title="A fundraiser that doesn’t feel like one"
+            intro={<>
+              <p>Advancement saw the old “More ways to get involved” block as prime space to push fundraising. Senior leadership wanted people to take part however they’re comfortable, with the people YAI supports behind the message and enough urgency to show why the money matters. Comms found the over-explained figures arbitrary, and people we support found the language patronizing.</p>
+              <p>The answer is a short block, “Fundraise. Advocate. Celebrate.”, that frames fundraising as showing New York that people with I/DD belong. The details moved to the Fundraise page, where the numbers say what the money does.</p>
+            </>}>
+            <Voices vs items={[
+              { who: "Advancement", said: "Main line, it is a fundraiser.", tone: "push" },
+              { who: "Senior leadership", said: "We should encourage people to get involved however they feel comfortable.", note: "With urgency: “feel good” content will not cut it in this economy." },
+              { who: "Communications", said: "Not that I’m questioning data, but it feels arbitrary, not helpful." },
+              { who: "People YAI supports", said: "It feels kind of patronizing." },
+            ]} />
+            <Pair
+              a={{ src: `${N}/fundraise-advocate.jpg`, alt: "Fundraise. Advocate. Celebrate.: a sizzle reel beside two sentences on why fundraising matters, a How fundraising works button, and cards to explore Event Day, Sponsorships and Share CPC", label: "Landing: the short why" }}
+              b={{ src: `${N}/fundraise-impact.jpg`, alt: "Your Support in Action on the Fundraise page: 230+ students in specialized education, 17,950+ people given information and referral services, 2,225+ Direct Support Professionals employed, 800+ residents of supported housing", label: "Fundraise page: what the money does" }}
+            />
+          </Step>
+
+          <Step n="5.5" title="Make it a party, keep it readable"
+            intro={<p>Social media’s verdict on an early Event Day page shaped which photos I picked and how much color each page uses. I pulled 2026 event photos into the image library I built the year before, retired the 2026 ring crop for rounded, overlapping photos, and fixed a contrast problem a person we support caught in the early designs.</p>}>
+            <Voices items={[
+              { who: "Social media", said: "It’s clean but make it more fun. I mean it’s supposed to be a party, no?" },
+              { who: "People YAI supports", said: "The white words on the sky blue are hard to read." },
+            ]} />
+            <Pair
+              a={{ src: `${CPC}/redesign/activities-2026.jpg`, alt: "2026 accessible activities section with photos in a ring collage", label: "2026 · ring crop" }}
+              b={{ src: `${N}/volunteer-roles.jpg`, alt: "2027 Volunteer Roles section with a collage of rounded photos above a grid of volunteer roles", label: "2027 · rounded, overlapping photos" }}
+            />
+            <CpcContrast />
+            <Artifact title="The shared image library" taught="Built in 2026 to work around the platform. In 2027 it’s how every page gets its photos.">
+              <Island id="cpc-gallery" />
+            </Artifact>
+            <Artifact title="The 2026 redesign, section by section" taught="Lo-fi to hi-fi for the 40th, including the ring crop 2027 moved away from.">
+              <Island id="cpc-redesign" />
+            </Artifact>
+          </Step>
+
+          <Step n="5.6" title="Every page, desktop and phone" how="Pick a page, switch devices, scroll inside the frame"
+            intro={<p>Every hero does the same two jobs: show the event for what it is, and introduce YAI to anyone who has never heard of it.</p>}>
+            <PageBrowser pages={PAGES} url="give.yai.org/event/2027-yai-central-park-challenge" />
+          </Step>
+        </div>
       </Room>
 
-      <Room id="r-paths" n={4} name="The solution" title="Four paths, each with the right tool"
-        intro={<>
-          <p>The shipped design keeps Classy’s Register for walkers and fundraisers, and gives everyone else their own path in a “Choose your path” section right below it.</p>
-          <p>Each path uses the tool that fits the information it needs. People YAI supports and volunteers register through FormAssembly. Junior Races use Microsoft Forms, which is enough to count medals for the day and collects the least about children. Clear paths also mean nobody registers twice. That matters for cost: walkers now get the t-shirt when they raise or donate $20 or more.</p>
-        </>}>
-        <Figure src={`${N}/choose-your-path.jpg`} alt="Choose your path: cards for People We Support, Volunteer and Junior Races, each with its own button, above a note sending walkers and fundraisers to the Register button and explaining the $20 t-shirt" caption="Choose your path, on the landing page" />
-      </Room>
-
-      <Room id="r-nav" n={5} name="The structure" title="Seven microsites, one nav"
-        intro={<>
-          <p>The event runs on separate Classy campaign pages, so the nav is what turns them into one site. The logo goes home. Donate stays one tap away. Event Day holds the logistics. Get Involved opens Fundraise, Volunteer, Sponsorships and Share CPC.</p>
-          <p>On a phone, Event Day folds into the menu and Get Involved becomes Explore, so every page sits in one place next to Donate.</p>
-        </>}>
-        <div className="island"><CpcNavMotion /></div>
-        <Voices items={[
-          { who: "Senior Director of Advancement", said: "They sponsor for recognition, so make sure their logo is visible.", note: "And on the landing page: “highlight Waymo, they are our main guys.” Sponsorships became a page about the partner, not the packages." },
-        ]} />
-        <Pair
-          a={{ src: `${N}/sponsorship-waymo.jpg`, alt: "Sponsorships page: Innovation Meets Inclusion, the story of Waymo's partnership with YAI, beside photos of a Waymo vehicle at the event", label: "Sponsorships page" }}
-          b={{ src: `${N}/sponsors-waymo.jpg`, alt: "Thank You to Our Sponsors on the landing page, with Waymo as presenting sponsor", label: "Landing page" }}
-        />
-        <Artifact title="The 2025 to 2026 nav" taught="Grouping links by why people come was the 2026 move. 2027 keeps it and adds the phone menu.">
-          <Island id="cpc-sitemap" />
-        </Artifact>
-      </Room>
-
-      <Room id="r-message" n={6} name="The message" title="A fundraiser that doesn’t feel like one"
-        intro={<>
-          <p>This was the hardest balance. Advancement saw the old “More ways to get involved” block as prime space to push fundraising. Senior leadership wanted people to take part however they’re comfortable, with the people YAI supports behind the message, and enough urgency to show why the money matters.</p>
-          <p>The copy itself was part of the problem. Comms found the over-explained fundraising figures arbitrary, and people we support found the language patronizing.</p>
-        </>}>
-        <Voices vs items={[
-          { who: "Advancement", said: "Main line, it is a fundraiser.", tone: "push" },
-          { who: "Senior leadership", said: "We should encourage people to get involved however they feel comfortable.", note: "With urgency: “feel good” content will not cut it in this economy." },
-          { who: "Communications", said: "Not that I’m questioning data, but it feels arbitrary, not helpful." },
-          { who: "People YAI supports", said: "It feels kind of patronizing." },
-        ]} />
-        <p className="wall-p">The answer is a short block, “Fundraise. Advocate. Celebrate.” It frames fundraising as showing New York that people with I/DD belong in every community, and sends anyone who wants the details to the Fundraise page. There, the numbers say what the money does.</p>
-        <Pair
-          a={{ src: `${N}/fundraise-advocate.jpg`, alt: "Fundraise. Advocate. Celebrate.: a sizzle reel beside two sentences on why fundraising matters, a How fundraising works button, and cards to explore Event Day, Sponsorships and Share CPC", label: "Landing: the short why" }}
-          b={{ src: `${N}/fundraise-impact.jpg`, alt: "Your Support in Action on the Fundraise page: 230+ students in specialized education, 17,950+ people given information and referral services, 2,225+ Direct Support Professionals employed, 800+ residents of supported housing", label: "Fundraise page: what the money does" }}
-        />
-      </Room>
-
-      <Room id="r-look" n={7} name="The look" title="Make it a party, keep it readable"
-        intro={<>
-          <p>Social media’s verdict on an early Event Day page shaped which photos I picked, where they sit, and how much color each page uses. Designing the Volunteer and Fundraise pages showed the site needed far more photos, so I pulled 2026 event photos from Comms’ shared files into the image library I built the year before.</p>
-          <p>I also retired the 2026 ring crop for rounded photos that overlap in pairs, and fixed a contrast problem a person we support caught in the early designs.</p>
-        </>}>
-        <Voices items={[
-          { who: "Social media", said: "It’s clean but make it more fun. I mean it’s supposed to be a party, no?" },
-          { who: "People YAI supports", said: "The white words on the sky blue are hard to read." },
-        ]} />
-        <Pair
-          a={{ src: `${CPC}/redesign/activities-2026.jpg`, alt: "2026 accessible activities section with photos in a ring collage", label: "2026 · ring crop" }}
-          b={{ src: `${N}/volunteer-roles.jpg`, alt: "2027 Volunteer Roles section with a collage of rounded photos above a grid of volunteer roles", label: "2027 · rounded, overlapping photos" }}
-        />
-        <CpcContrast />
-        <Artifact title="The shared image library" taught="Built in 2026 to work around the platform. In 2027 it’s how every page gets its photos.">
-          <Island id="cpc-gallery" />
-        </Artifact>
-        <Artifact title="The 2026 redesign, section by section" taught="Lo-fi to hi-fi for the 40th, including the ring crop 2027 moved away from.">
-          <Island id="cpc-redesign" />
-        </Artifact>
-      </Room>
-
-      <Room id="r-site" n={8} name="The site" title="Every page, desktop and phone" how="Pick a page, switch devices, scroll inside the frame"
-        intro={<p>Every hero does the same two jobs: show the event for what it is, and introduce YAI to anyone who has never heard of it. Photos of real moments, one plain sentence, and the date, time and place.</p>}>
-        <PageBrowser pages={PAGES} url="give.yai.org/event/2027-yai-central-park-challenge" />
-      </Room>
-
-      <Room id="r-baseline" n={9} name="The baseline" title="Where 2027 starts"
-        intro={<p>The 2027 event is Saturday, May 22, so these are the 40th anniversary’s results from 2026: the numbers the new site will be measured against. New this year, the site can also count registrations by path.</p>}>
+      <Room id="r-impact" n={6} name="Impact" title="What the redesigns moved"
+        intro={<p>Results from the 2026 site for the 40th anniversary, compared with 2025. Fundraising totals are a team effort; new donor revenue and page views come from the website. The 2027 site launches for May 22, 2027, and for the first time it will count registrations by path.</p>}>
         <div className="impact">
-          <Tile><GoalRing raised={610} goal={625} cap="Raised in 2026 toward the $625K goal for the 40th" /></Tile>
+          <Tile><GoalRing raised={610} goal={625} cap="Raised in 2026 toward the $625K goal for the 40th, up 7.6% from $567K" /></Tile>
           <Tile>
-            <Count to={7.6} prefix="+" suffix="%" dec={1} />
-            <Bars rows={[{ label: "2025", w: 93, value: "$567K" }, { label: "2026", w: 100, value: "$610K", now: true }]} />
-            <div className="cap">Raised, year over year</div>
+            <Count to={42.6} prefix="+" suffix="%" dec={1} />
+            <div className="cap">New donor revenue, year over year, after the website redesign</div>
           </Tile>
           <Tile>
             <Count to={4424} />
@@ -203,13 +218,25 @@ export default function CpcExhibit() {
             <Bars rows={[{ label: "2025", w: 73, value: "$170K" }, { label: "2026", w: 100, value: "$234K", now: true }]} />
             <div className="cap">In sponsorships, up 38%, with Waymo as the first-ever presenting sponsor</div>
           </Tile>
+          <Tile wide>
+            <div className="cpc-pair">
+              <Count to={25.8} suffix="K" dec={1} />
+              <div className="cap" style={{ alignSelf: "end" }}>Landing page views in 2026</div>
+            </div>
+          </Tile>
         </div>
       </Room>
 
-      <Room id="r-next" n={10} name="What's next" last>
-        <NextCard title="Measure the paths, then test with the people they’re for">
-          <p>After May 22, I’ll compare registrations by path with 2026, check how many people YAI supports came, and see whether double registrations and t-shirt costs went down. Then I’d test the paths with screen-reader users and self-advocates before the 2028 site.</p>
-        </NextCard>
+      <Room id="r-reflection" n={7} name="Reflection" last>
+        <div style={{ display: "grid", gap: 16 }}>
+          <NextCard title="What I learned">
+            <p>Put choices where people already decide. The register hub was tidy, but it moved the decision one page away from the button people were already looking at.</p>
+            <p>Most stakeholder notes pulled against each other. The best answers satisfied two at once: a short “why” on the landing page for leadership and Comms, with the numbers Advancement wanted one click deeper.</p>
+          </NextCard>
+          <NextCard title="What’s next">
+            <p>After May 22, I’ll compare registrations by path with 2026, check how many people YAI supports came, and see whether double registrations and t-shirt costs went down. Then I’d test the paths with screen-reader users and self-advocates before the 2028 site.</p>
+          </NextCard>
+        </div>
       </Room>
     </>
   );

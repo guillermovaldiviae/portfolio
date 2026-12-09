@@ -45,7 +45,7 @@ export default function CaseStudyPage({ project, onBack, onNavigate }: { project
 
   // Size the title so it runs the full width of the screen, like the name on the landing page.
   useEffect(() => {
-    const body = bodyRef.current, h = body?.querySelector<HTMLElement>(".entrance h2");
+    const body = bodyRef.current, h = body?.querySelector<HTMLElement>(".entrance h1");
     if (!body || !h) return;
     // Short titles sit on one line across the screen; long ones wrap at a size where the longest word still fits.
     const fit = () => {

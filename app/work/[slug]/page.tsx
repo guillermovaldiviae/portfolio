@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = `${p.title} — Guillermo Valdivia`;
+  const title = `${p.title}: ${p.type} case study — Guillermo Valdivia, UX / Product Designer`;
   return {
     title,
     description: p.summary,

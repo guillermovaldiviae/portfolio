@@ -71,10 +71,10 @@ export default function SelectedWork() {
     <>
       <section id="projects" className="home-wrap home-sec">
         <div className="home-grid">
-          <div className="home-lbl reveal">Selected Work</div>
+          <h2 className="home-lbl reveal">Selected Work</h2>
           <div className="home-main">
             {groups.map((g) => (
-              <div key={g.name} className="work-group reveal">
+              <div key={g.name} className={"work-group reveal" + (g.name === "More work" ? " more" : "")}>
                 <div className="home-lbl">{g.name}</div>
                 {g.items.map((p) => (
                   <WorkRow key={p.slug} project={p} onPeek={setPeek} />

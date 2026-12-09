@@ -229,3 +229,34 @@ body {
 .hl-frame:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 
 ::selection { background: var(--yellow); color: #0b0b0c; }
+
+/* ---------- Role line, experience, "More work" ---------- */
+.home-role { grid-column: 1 / span 8; display: grid; gap: 10px; }
+.home-sub .home-role p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--muted); max-width: 60ch; }
+.home-sub .home-role .home-role-t { font-size: clamp(20px, 1.9vw, 28px); color: #d1d1d6; letter-spacing: -0.01em; }
+.home-role-t strong { color: #fff; font-weight: 500; }
+
+.home-cv { display: grid; gap: 48px; }
+.cv-jobs { list-style: none; margin: 0; padding: 0; display: grid; }
+.cv-jobs li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.cv-jobs li:first-child { border-top: 1px solid var(--line); }
+.cv-dates { font-size: 13px; color: var(--muted); padding-top: 5px; font-variant-numeric: tabular-nums; }
+.cv-jobs h3 { margin: 0; font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+.cv-org { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.cv-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.cv-h { margin: 0 0 14px; font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.cv-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cv-cols li { display: grid; gap: 3px; }
+.cv-cols b { font-weight: 500; font-size: 15px; color: #ededef; }
+.cv-cols span { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.home-cv > a { justify-self: start; }
+
+.work-group.more .work-row { padding-block: 20px; }
+.work-group.more .work-t { font-size: clamp(22px, 2.2vw, 30px); }
+
+@media (max-width: 760px) {
+  .home-role { grid-column: 1 / -1; }
+  .cv-jobs li { grid-template-columns: 1fr; gap: 4px; }
+  .cv-cols { grid-template-columns: 1fr; }
+}
+h2.home-lbl { margin: 0; font-weight: 400; }

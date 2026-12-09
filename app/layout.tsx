@@ -28,17 +28,34 @@ const motionFlag = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").match
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://guillermovaldivia.com"),
-  title: "Guillermo Valdivia — Design & Digital Fundraising",
+  title: "Guillermo Valdivia — UX / Product Designer",
   description:
-    "Brooklyn-based designer crafting meaningful, accessible digital experiences. Selected work in web design, donor experience, and digital fundraising.",
+    "UX and product designer in Brooklyn, New York (MSc HCI, UCL). Case studies in user research, information architecture, UX/UI design and accessible website redesigns for fundraising websites, campaigns and donation pages.",
   openGraph: {
-    title: "Guillermo Valdivia — Design & Digital Fundraising",
-    description: "Brooklyn-based designer crafting meaningful, accessible digital experiences.",
+    title: "Guillermo Valdivia — UX / Product Designer",
+    description: "UX and product designer (MSc HCI, UCL). Case studies in user research, UX/UI design and accessible website redesigns.",
     url: "https://guillermovaldivia.com",
     siteName: "Guillermo Valdivia",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+};
+
+// Structured data so search engines and screening tools can read who this site is about.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Guillermo Valdivia",
+  jobTitle: "UX / Product Designer",
+  url: "https://guillermovaldivia.com",
+  email: "mailto:guillermodvaldivia@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "University College London" },
+    { "@type": "CollegeOrUniversity", name: "New York University" },
+  ],
+  knowsAbout: ["UX design", "Product design", "User research", "Usability testing", "Information architecture", "Prototyping", "Figma", "Accessibility (WCAG 2.1)", "HTML", "CSS", "Human-computer interaction"],
+  sameAs: ["https://www.linkedin.com/in/guillermovaldiviae"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -50,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
