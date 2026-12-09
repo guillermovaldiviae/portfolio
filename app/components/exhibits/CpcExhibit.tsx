@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Seg, Step, Tile, Voices, useEx } from "./kit";
+import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Seg, Showcase, Step, Tile, Voices, useEx } from "./kit";
 import CpcTemplate from "../demos/CpcTemplate";
 import CpcNavMotion from "../demos/CpcNavMotion";
 import { CpcContrast, CpcHub, CpcPaths } from "../demos/Cpc2027";
 import { PageBrowser, type SitePage } from "../demos/Golf2027";
+import { CpcHero } from "../demos/Heroes2027";
+import { CpcJourney, CypWire, Glance, Morph } from "../demos/Motion2027";
 
 const CPC = "/work/central-park-challenge";
 const N = `${CPC}/2027`;
@@ -75,7 +77,13 @@ export default function CpcExhibit() {
         meta={[["Role", "UX lead: user research, information architecture, UX/UI design, HTML & CSS build"], ["Tools", "GoFundMe Pro (Classy), HTML, CSS, FormAssembly, Microsoft Forms"], ["Methods", "Stakeholder reviews, accessibility reviews with people YAI supports, wireframing, iteration"], ["Timeline", "2026 redesign for the 40th · 2027 redesign for May 22, 2027"]]}
         result="2026: $610K raised (98% of goal), new donor revenue up 42.6%, registrations up 12.7%. 2027: one registration became four paths."
         cover={{ src: `${N}/landing-hero.jpg`, alt: "The 2027 Central Park Challenge landing page: a mosaic of photos from the event around a navy title card, a one-sentence introduction, and the date, time and location" }}
+        hero={<CpcHero />}
       />
+
+      <Showcase label="2027 at a glance" title="Six pages, one event"
+        intro={<p>The 2027 site, page by page, on desktop and then on a phone. Hover to pause.</p>}>
+        <Glance site="Central Park Challenge" pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} />
+      </Showcase>
 
       <Room id="r-context" n={1} name="Context" title="New York’s largest I/DD celebration, two years running"
         intro={<>
@@ -139,7 +147,8 @@ export default function CpcExhibit() {
 
           <Step n="5.2" title="Four paths, each with the right tool"
             intro={<p>The shipped design keeps Classy’s Register for walkers and fundraisers, and gives everyone else their own path in a “Choose your path” section right below it. People YAI supports and volunteers register through FormAssembly. Junior Races use Microsoft Forms, enough to count medals for the day while collecting the least about children. Walkers get the t-shirt when they raise or donate $20 or more.</p>}>
-            <Figure src={`${N}/choose-your-path.jpg`} alt="Choose your path: cards for People We Support, Volunteer and Junior Races, each with its own button, above a note sending walkers and fundraisers to the Register button and explaining the $20 t-shirt" caption="Choose your path, on the landing page" />
+            <Morph wire={<CypWire />} ratio="1600 / 930" from="Wireframe" to="2027 live" src={`${N}/choose-your-path.jpg`} alt="Choose your path: cards for People We Support, Volunteer and Junior Races, each with its own button, above a note sending walkers and fundraisers to the Register button and explaining the $20 t-shirt" />
+            <CpcJourney />
           </Step>
 
           <Step n="5.3" title="Seven campaigns, one navigation"

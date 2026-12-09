@@ -1,7 +1,9 @@
 "use client";
 
-import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
+import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Showcase, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
 import { GolfDsp, PageBrowser, type SitePage } from "../demos/Golf2027";
+import { GolfHero } from "../demos/Heroes2027";
+import { Glance, GolfStructure } from "../demos/Motion2027";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
 const N = `${KC}/2027`;
@@ -44,7 +46,13 @@ export default function GolfExhibit() {
         meta={[["Role", "UX/UI design & build, brand rollout across web, signage & print, sponsorships"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Methods", "Stakeholder reviews with the CEO, leadership, Advancement & Comms, reviews with people YAI supports, wireframing"], ["Timeline", "2026 launch & redesign · 2027 redesign for May 3, 2027"]]}
         result="2026: $131K raised against a $125K goal, 15 of 15 sponsorships secured. 2027: a corporate structure filled with the YAI community."
         cover={{ src: `${N}/landing-hero.jpg`, alt: "The 2027 golf outing hero: A Day of Golf. A Legacy of Inclusion. over a photo of golfers on the course, with the date, time and location below" }}
+        hero={<GolfHero />}
       />
+
+      <Showcase label="2027 at a glance" title="Four pages, three audiences"
+        intro={<p>The 2027 site, page by page, on desktop and then on a phone. Hover to pause.</p>}>
+        <Glance site="Kevin Carey Legacy Golf Outing" pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} />
+      </Showcase>
 
       <Room id="g-context" n={1} name="Context" title="A golf outing renamed for a beloved CEO"
         intro={<>
@@ -90,6 +98,7 @@ export default function GolfExhibit() {
 
       <Room id="g-process" n={5} name="Process" title="Five steps from review to live site"
         intro={<p>The answer to the tension was a corporate structure filled with the YAI community. The headline says both: “A Day of Golf. A Legacy of Inclusion.”</p>}>
+        <GolfStructure src={`${P}/landing-desktop.jpg`} />
         <div className="process">
           <Step n="5.1" title="Corporate enough to sell"
             intro={<p>The answer to “more corporate” was structure, not tone: the date, time and place up top, priced ticket cards, a full schedule, a sponsorship section with a direct contact, and a presenting-sponsor slot. Even the presenting sponsor’s story ties back to the mission: a transportation partner that helps people with I/DD get around their communities.</p>}>

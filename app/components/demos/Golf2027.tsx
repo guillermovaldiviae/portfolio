@@ -1,54 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Seg, Zoom } from "../exhibits/kit";
+import { Seg } from "../exhibits/kit";
+import { DspWire, Morph } from "./Motion2027";
 
 const G = "/work/kevin-carey-legacy-golf-outing/2027";
 
-/** DSP section: the first direction (an honoree list) as a wireframe, next to the shipped celebration. */
+/** DSP section: the first direction (an honoree list) as a wireframe, turning into the shipped celebration. */
 export function GolfDsp() {
-  const [v, setV] = useState<"draft" | "ship">("draft");
-  const draft = v === "draft";
   return (
     <div className="dspw">
-      <div className="paths-top">
-        <Seg label="Version" items={[{ id: "draft", label: "First direction · Honorees" }, { id: "ship", label: "Shipped · A celebration" }]} value={v} onChange={setV} />
-        <span className="paths-hint">{draft ? "Wireframe of the first direction" : "The live DSP section"}</span>
-      </div>
-
-      {draft ? (
-        <div className="browser"><div className="chrome"><i /><i /><i /><span /></div>
-          <div className="dspw-wf">
-            <div className="bar d" style={{ width: "46%", height: 14 }} />
-            <div className="bar m" style={{ width: "30%" }} />
-            <div className="dspw-grid">
-              {Array.from({ length: 6 }).map((_, k) => (
-                <div key={k} className="dspw-card">
-                  <div className="x c" />
-                  <div className="bar d" style={{ width: "70%" }} />
-                  <div className="bar" style={{ width: "50%" }} />
-                  <span className="dspw-badge">Honoree</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="dspw-ship"><Zoom src={`${G}/dsp-section.jpg`} alt="Celebrating Direct Support Professionals: a group photo of DSPs at last year's dinner beside copy honoring the profession, with a Learn More button" /></div>
-      )}
-
+      <Morph wire={<DspWire />} ratio="1600 / 633" from="First direction · Honorees" to="Shipped · A celebration" src={`${G}/dsp-section.jpg`} alt="Celebrating Direct Support Professionals: a group photo of DSPs at last year's dinner beside copy honoring the profession, with a Learn More button" />
       <div className="hub-notes">
-        {draft ? (
-          <>
-            <div><div className="lbl">What it said</div><p>A grid of headshots, names and titles under an honorees heading.</p></div>
-            <div><div className="lbl">How it read</div><p>“Are these the people who won?” It honored a few people and left out the rest of the profession.</p></div>
-          </>
-        ) : (
-          <>
-            <div><div className="lbl">What changed</div><p>Photos of DSPs with the people they support, and copy that honors the profession as a whole.</p></div>
-            <div><div className="lbl">Who asked</div><p>Comms asked for a celebration of DSPs at large. A person we support asked to see “snapshots of their life.”</p></div>
-          </>
-        )}
+        <div><div className="lbl">First direction</div><p>A grid of headshots, names and titles under an honorees heading. It read as “are these the people who won?”</p></div>
+        <div><div className="lbl">Shipped</div><p>Photos of DSPs with the people they support, and copy that honors the profession as a whole.</p></div>
       </div>
     </div>
   );

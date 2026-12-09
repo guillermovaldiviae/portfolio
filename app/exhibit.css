@@ -764,3 +764,15 @@
 .ex .pstep-head p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--body); }
 .ex .process { display: grid; gap: 56px; }
 }
+
+@layer components {
+.ex .showcase { display: grid; gap: 20px; }
+.ex .sc-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.ex .sc-head h2 { margin: 0 0 10px; font-weight: 600; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.05; }
+.ex .sc-head p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 62ch; }
+.ex.full .showcase { grid-template-columns: var(--cols); column-gap: 24px; row-gap: 24px; padding-block: clamp(64px, 8vw, 120px) clamp(24px, 4vw, 56px); }
+.ex.full .showcase > .sc-lbl { grid-column: 1 / span 2; padding-top: 10px; }
+.ex.full .showcase > .sc-head { grid-column: 3 / span 8; }
+.ex.full .showcase > .sc-body { grid-column: 3 / -1; min-width: 0; }
+@media (max-width: 760px) { .ex.full .showcase > * { grid-column: 1 / -1 !important; } .ex.full .showcase { grid-template-columns: minmax(0, 1fr); } }
+}

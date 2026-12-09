@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { GiveHero } from "../demos/Heroes2027";
 import { Bars, Cards, Count, Entrance, Goals, NextCard, Room, Seg, Step, Stepper, Tile, Zoom, reduced, useEx, useSeen, type StepItem } from "./kit";
 
 const GT = "/work/giving-tuesday";
@@ -530,6 +531,7 @@ export default function GiveExhibit() {
         meta={[["Role", "Project manager, creative & copy direction, donation page UX/UI design"], ["Tools", "GoFundMe Pro (Classy), Salesforce, HTML, CSS"], ["Team", "Fundraising & Development, Communications"], ["Timeline", "Aug–Dec 2025 production · Oct 2025–Jan 2026 giving"]]}
         result="$270K raised, up 7.6% from 2024, from 223 gifts. 16.4% of donors were 39 or younger: a first baseline for younger donors."
         cover={{ src: `${GT}/cover-key.jpg`, alt: "YAI Give 2025: Be the power behind possibility, beside circle-framed photos of people YAI supports" }}
+        hero={<GiveHero />}
       />
 
       <Room id="r-context" n={1} name="Context" title="YAI’s end-of-year appeal"

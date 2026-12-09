@@ -156,7 +156,7 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
   );
 }
 
-export function Entrance({ eyebrow, title, lede, meta, result, cover }: { eyebrow: string; title: string; lede: string; meta: [string, string][]; result?: string; cover?: { src: string; alt: string } }) {
+export function Entrance({ eyebrow, title, lede, meta, result, cover, hero }: { eyebrow: string; title: string; lede: string; meta: [string, string][]; result?: string; cover?: { src: string; alt: string }; hero?: ReactNode }) {
   return (
     <>
       <header className="col entrance">
@@ -168,7 +168,7 @@ export function Entrance({ eyebrow, title, lede, meta, result, cover }: { eyebro
           {result && <div className="meta-result"><dt>Result</dt><dd>{result}</dd></div>}
         </dl>
       </header>
-      {cover && <Reveal className="cover"><Zoom src={cover.src} alt={cover.alt} /></Reveal>}
+      {hero ? <div className="cover">{hero}</div> : cover && <Reveal className="cover"><Zoom src={cover.src} alt={cover.alt} /></Reveal>}
     </>
   );
 }
@@ -307,5 +307,16 @@ export function Step({ n, title, intro, how, children }: { n: string; title: str
       </div>
       {children}
     </div>
+  );
+}
+
+/** A visual-first band right under the header: the finished work, before the story. */
+export function Showcase({ label, title, intro, children }: { label: string; title: string; intro?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="showcase" aria-label={title}>
+      <div className="sc-lbl">{label}</div>
+      <div className="sc-head"><h2>{title}</h2>{intro}</div>
+      <div className="sc-body">{children}</div>
+    </section>
   );
 }
