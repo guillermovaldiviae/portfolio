@@ -52,7 +52,7 @@ export default function Home() {
           <ScrollWords className="home-about">
             <p className="reveal">
               <Words>
-                {"I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in Brooklyn, I look to craft digital spaces that facilitate discovery and bring people closer together."}
+                {"I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in New York, I look to craft digital spaces that facilitate discovery and bring people closer together."}
               </Words>
             </p>
           </ScrollWords>
