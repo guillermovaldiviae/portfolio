@@ -51,11 +51,6 @@ export default function Home() {
           <h2 className="home-lbl reveal">About</h2>
           <ScrollWords className="home-about">
             <p className="reveal">
-              <Words>{"I’m a UX and product designer working in nonprofit fundraising. At YAI Network, I own projects end to end: researching what users and stakeholders need, designing and testing the pages, and building them live. Today I also manage corporate partnerships with sponsors like Waymo, Marsh and DailyPay, supporting YAI’s programs for people with I/DD across "}</Words>
-              <strong><Words>New York</Words></strong>
-              <Words>{"."}</Words>
-            </p>
-            <p className="reveal">
               <Words>
                 {"I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL."}
               </Words>
