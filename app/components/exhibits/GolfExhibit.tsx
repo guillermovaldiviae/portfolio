@@ -1,9 +1,10 @@
 "use client";
 
-import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Showcase, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
-import { GolfDsp, PageBrowser, type SitePage } from "../demos/Golf2027";
+import { Artifact, Bars, Cards, Count, Entrance, Figure, GoalRing, Goals, Island, NextCard, Pair, Room, Step, Stepper, Tile, Voices, useEx, useSeen, reduced } from "./kit";
+import { GolfDsp, type SitePage } from "../demos/Golf2027";
 import { GolfHero } from "../demos/Heroes2027";
-import { Glance, GolfStructure } from "../demos/Motion2027";
+import { AutoPages, GolfStructure, TensionMerge } from "../demos/Motion2027";
+import { GolfTour } from "../demos/Tour2027";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
 const N = `${KC}/2027`;
@@ -49,17 +50,14 @@ export default function GolfExhibit() {
         hero={<GolfHero />}
       />
 
-      <Showcase label="2027 at a glance" title="Four pages, three audiences"
-        intro={<p>The 2027 site, page by page, on desktop and then on a phone. Hover to pause.</p>}>
-        <Glance site="Kevin Carey Legacy Golf Outing" pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} />
-      </Showcase>
 
       <Room id="g-context" n={1} name="Context" title="A golf outing renamed for a beloved CEO"
         intro={<>
           <p>In 2026 YAI renamed its annual golf tournament to honor its former CEO, Kevin Carey, who passed away in 2025. The day ends with the DSP Awards Dinner, honoring Direct Support Professionals (DSPs): the frontline staff Kevin championed, who have long gone unnoticed and underpaid.</p>
-          <p>I launched and redesigned the site in 2026 and redesigned it again for 2027, reviewing each version with the CEO, the Chief Administrative Officer and General Counsel, Advancement, Communications, and people YAI supports.</p>
+          <p>I launched and redesigned the site in 2026 and redesigned it again for 2027, reviewing each version with the CEO, leadership, Advancement, Communications and people YAI supports.</p>
           <p style={{ fontSize: 15, marginTop: 14 }}><a href="#g-impact" className="jump" onClick={(e) => { e.preventDefault(); jump("g-impact"); }}>Skip to the impact →</a></p>
         </>}>
+        <GolfTour />
         <Artifact title="The review of version 1" taught="“A legacy, not a memorial” was set here, in 2026. Every 2027 decision still starts from it.">
           <Stepper items={REVIEW} />
         </Artifact>
@@ -67,9 +65,10 @@ export default function GolfExhibit() {
 
       <Room id="g-problem" n={2} name="Problem" title="More than a golf tournament"
         intro={<p>The outing had always felt cut off from YAI’s mission and its other events, with a very different crowd. For 2027 the reviews pulled in two directions: leadership wanted it to feel corporate enough to sell, because many of their own contacts attend, while Comms and the CEO wanted it to finally look like YAI.</p>}>
-        <Voices vs items={[
-          { who: "Chief Administrative Officer & General Counsel", said: "Make it more of a corporate feel.", note: "To help sell the event and bring in sponsors.", tone: "push" },
-          { who: "Communications", said: "Where are the people we support?", note: "Their recurring question in every review." },
+        <TensionMerge />
+        <Voices items={[
+          { who: "Chief Administrative Officer & General Counsel", said: "Make it more of a corporate feel." },
+          { who: "Communications", said: "Where are the people we support?" },
           { who: "CEO", said: "This event has potential to be so much more, let’s make it look as such." },
           { who: "CEO", said: "Where’s the diversity? It’s just a sea of the same people." },
         ]} />
@@ -86,8 +85,7 @@ export default function GolfExhibit() {
         ]} />
       </Room>
 
-      <Room id="g-challenge" n={4} name="Challenge" title="Two true asks, one site"
-        intro={<p>Both directions were right, and they had to live on the same pages.</p>}>
+      <Room id="g-challenge" n={4} name="Challenge" title="Two true asks, one site">
         <Cards items={[
           { label: "Two audiences", text: "Most guests are sponsors and executives. The mission is about people they rarely see at a golf course." },
           { label: "Honoring Kevin", text: "Celebrate his legacy without the site reading like a memorial." },
@@ -106,7 +104,6 @@ export default function GolfExhibit() {
               a={{ src: `${N}/tickets.jpg`, alt: "Drive, Chip, Putt, and See Beyond Disability: ticket cards for a Foursome at $3,750, a Single Golfer at $950, and the DSP Awards Dinner at $100", label: "Tickets" }}
               b={{ src: `${N}/presenting-sponsor.jpg`, alt: "Beyond the Course: the presenting sponsor's story beside a photo of a wheelchair user boarding an accessible van", label: "Presenting sponsor" }}
             />
-            <Figure src={`${N}/schedule.jpg`} alt="Schedule for Monday, May 3, 2027, from registration and brunch at 9 AM to the end of the outing at 7 PM" caption="The day, hour by hour" />
             <Artifact title="Three links, three audiences" taught="The 2026 nav (Golf Outing, DSP Awards Dinner, Sponsorships) held up for 2027 unchanged.">
               <Island id="golf-nav" />
             </Artifact>
@@ -120,37 +117,29 @@ export default function GolfExhibit() {
             />
           </Step>
 
-          <Step n="5.3" title="Celebrating DSPs at large" how="Compare the first direction with what shipped"
+          <Step n="5.3" title="Celebrating DSPs at large"
             intro={<p>Comms asked me to “find a way to celebrate them.” After the first designs, they pushed further: less like “are these the people who won?” A person we support asked for the human side. The section now honors the profession, with photos of DSPs among the people they support.</p>}>
             <Voices items={[
               { who: "Communications", said: "Make it more of a general celebration of DSPs at large and less like “are these the people who won?”" },
               { who: "A person YAI supports", said: "I want to see snapshots of their life." },
             ]} />
             <GolfDsp />
-            <Pair
-              a={{ src: `${N}/dsp-tickets.jpg`, alt: "DSP Champion Awards Dinner ticket card at $100 beside a group photo of DSPs at last year's dinner", label: "DSP Awards Dinner page" }}
-              b={{ src: `${N}/dsp-excellence.jpg`, alt: "Celebrating DSP Excellence: two DSPs working together at a laptop", label: "Golf Outing page" }}
-            />
             <Artifact title="Version 1 to version 2" taught="2026 took the dinner from a line item to its own ticket card. 2027 takes it from a ticket to a celebration.">
               <Island id="golf-compare" />
             </Artifact>
           </Step>
 
           <Step n="5.4" title="Go with green"
-            intro={<p>Advancement settled the color question early. The 2027 site runs on deep green from the nav to the footer, so returning guests and sponsors know the event at a glance. Kevin’s legacy now has a section of its own.</p>}>
+            intro={<p>Advancement settled the color question early. The 2027 site runs on deep green from the nav to the footer, so returning guests and sponsors know the event at a glance. Kevin’s legacy now has a section of its own on the landing page.</p>}>
             <Voices items={[{ who: "Advancement", said: "Go with green, we already established a standard with previous years." }]} />
-            <Pair
-              a={{ src: `${N}/legacy.jpg`, alt: "A Legacy That Continues to Inspire: a tribute to Kevin Carey beside his portrait", label: "Kevin’s legacy, in its own section" }}
-              b={{ src: `${N}/sponsorship-cta.jpg`, alt: "Sponsorship Opportunities: a photo of two golfers beside copy and an Explore Sponsorships button", label: "Sponsorship opportunities" }}
-            />
             <Artifact title="The identity board" taught="Green was chosen in 2026 to stand for life and growth. In 2027 it became the event’s standard.">
               <Figure src={`${KC}/process-identity.jpg`} alt="Before and after of the event name, the new logo, the leaf-crop image treatment, colors, and web type" caption="Brand rollout & image treatment, 2026" />
             </Artifact>
           </Step>
 
-          <Step n="5.5" title="Every page, desktop and phone" how="Pick a page, switch devices, scroll inside the frame"
-            intro={<p>Each hero shows the event for what it is and introduces YAI to guests who may only know it through a colleague. On a phone, the three links fold into one Get Involved menu.</p>}>
-            <PageBrowser pages={PAGES} url="give.yai.org/event/2026-yai-golf-outing" />
+          <Step n="5.5" title="Every page, desktop and phone"
+            intro={<p>Each page plays on its own, desktop and phone side by side. Hover to pause, or pick a page.</p>}>
+            <AutoPages pages={PAGES.map((p) => ({ label: p.label, desktop: p.desktop, mobile: p.mobile }))} url="give.yai.org/event/2026-yai-golf-outing" />
           </Step>
         </div>
       </Room>

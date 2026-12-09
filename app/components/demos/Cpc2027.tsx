@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Seg } from "../exhibits/kit";
 
 /* ==================================================================
@@ -40,46 +40,53 @@ const PEOPLE: Who[] = [
   },
 ];
 
-/** 2026 vs 2027: who goes through which door, and what they end up with. */
+/** Before vs 2027, as motion: one Register door splits into four paths, and the outcomes turn from problems to fits. */
 export function CpcPaths() {
-  const [y, setY] = useState<"one" | "four">("one");
-  const one = y === "one";
+  const [split, setSplit] = useState(false);
+  const [on, setOn] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [still, setStill] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStill(true); setSplit(true); return; }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on || held || still) return;
+    const t = setTimeout(() => setSplit((x) => !x), split ? 5200 : 4200);
+    return () => clearTimeout(t);
+  }, [on, held, split, still]);
   return (
-    <div className="paths">
-      <div className="paths-top">
-        <Seg label="Registration" items={[{ id: "one", label: "Before · One door" }, { id: "four", label: "2027 · Four paths" }]} value={y} onChange={setY} />
-        <span className="paths-hint">{one ? "Everyone goes through the same Register button." : "Each person gets the tool that fits what they came for."}</span>
+    <div ref={ref} className={"paths" + (split ? " split" : "")} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+      <div className="paths-top" aria-hidden="true">
+        <div className="paths-phase"><span className={split ? "" : "on"}>Before · One door</span><i>→</i><span className={split ? "on" : ""}>2027 · Four paths</span></div>
       </div>
-      <div className={"paths-grid " + (one ? "one" : "four")}>
+      <div className="paths-grid">
         <div className="pth">Who’s registering</div>
-        <div className="pth">{one ? "The only way in" : "Their way in"}</div>
+        <div className="pth">Their way in</div>
         <div className="pth">What they end up with</div>
-        {one && (
-          <div className="door" style={{ gridRow: "2 / span 4" }}>
-            <b>Classy Register</b>
-            <span>Creates a public fundraising page for every person</span>
-          </div>
-        )}
-        {PEOPLE.map((p, i) => {
-          const ok = one ? p.before.ok : true;
-          return (
-            <div key={p.id} className="prow">
-              <div style={{ gridRow: i + 2 }} className="who">
-                <b>{p.who}</b><span>{p.why}</span>
-              </div>
-              {!one && <div key="t" className="tool" style={{ gridRow: i + 2, animationDelay: `${i * 80}ms` }}><b>{p.after.tool}</b></div>}
-              <div key={y} className={"out " + (ok ? "ok" : "bad")} style={{ gridRow: i + 2, animationDelay: `${i * 80}ms` }}>
-                <i aria-hidden="true">{ok ? "✓" : "!"}</i>
-                <span>{one ? p.before.out : p.after.out}</span>
-              </div>
+        <div className="door" style={{ gridRow: "2 / span 4" }}>
+          <b>Classy Register</b>
+          <span>Creates a public fundraising page for every person</span>
+        </div>
+        {PEOPLE.map((p, i) => (
+          <div key={p.id} className="prow">
+            <div style={{ gridRow: i + 2 }} className="who"><b>{p.who}</b><span>{p.why}</span></div>
+            <div className="tool" style={{ gridRow: i + 2, ["--o" as string]: 1.5 - i, transitionDelay: split ? `${250 + i * 90}ms` : "0ms" }}><b>{p.after.tool}</b></div>
+            <div className="out" style={{ gridRow: i + 2 }}>
+              <div className={"o-before " + (p.before.ok ? "ok" : "bad")} style={{ transitionDelay: split ? "0ms" : `${i * 90}ms` }}><i aria-hidden="true">{p.before.ok ? "✓" : "!"}</i><span>{p.before.out}</span></div>
+              <div className="o-after ok" style={{ transitionDelay: split ? `${450 + i * 90}ms` : "0ms" }}><i aria-hidden="true">✓</i><span>{p.after.out}</span></div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
-      <p className="paths-sum" aria-live="polite">
-        {one
-          ? "Three of four people end up with something they didn’t want. And nobody can tell who came to fundraise, who came to celebrate, or who came to work."
-          : "Every person is counted the way they took part, and only people who choose to fundraise get a public page."}
+      <p className="paths-sum">
+        <span className="o-before">Before: three of four people ended up with something they didn’t want, and nobody could tell who came to fundraise, celebrate or work.</span>
+        <span className="o-after">2027: every person is counted the way they took part, and only people who choose to fundraise get a public page.</span>
       </p>
     </div>
   );

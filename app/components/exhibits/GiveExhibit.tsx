@@ -23,12 +23,34 @@ const JOURNEYS: Record<"long" | "young", StepItem[]> = {
   ],
 };
 
+/** Two donors' weeks, played side by side: both end on the same page. */
 function Journey() {
-  const [donor, setDonor] = useState<"long" | "young">("long");
+  const [ref, seen] = useSeen<HTMLDivElement>(0.35);
+  const [k, setK] = useState(0);
+  const [still, setStill] = useState(false);
+  useEffect(() => { if (reduced()) { setStill(true); setK(3); } }, []);
+  useEffect(() => {
+    if (!seen || still) return;
+    const t = setTimeout(() => setK((x) => (x + 1) % 4), k === 3 ? 3400 : 2200);
+    return () => clearTimeout(t);
+  }, [seen, k, still]);
+  const lanes: { id: "long" | "young"; name: string }[] = [{ id: "long", name: "Longtime donor, holding the mailer" }, { id: "young", name: "Younger donor, on their phone" }];
   return (
-    <div className="journey">
-      <Seg label="Choose a donor" value={donor} onChange={setDonor} items={[{ id: "long", label: "Longtime donor, holding the mailer" }, { id: "young", label: "Younger donor, on their phone" }]} />
-      <Stepper items={JOURNEYS[donor]} />
+    <div ref={ref} className={"dj" + (k === 3 ? " meet" : "")}>
+      {lanes.map((l) => (
+        <div key={l.id} className="dj-lane">
+          <div className="lbl">{l.name}</div>
+          <ol>
+            {JOURNEYS[l.id].map((s, n) => (
+              <li key={s.what} className={n < k ? "done" : n === k ? "on" : ""}>
+                <Zoom src={s.img!} alt={s.alt ?? ""} />
+                <div><small>{s.when}</small><b>{s.what}</b><span>{s.why}</span></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <div className="dj-meet"><span>Both end on the same donation page</span></div>
     </div>
   );
 }
@@ -542,16 +564,15 @@ export default function GiveExhibit() {
         </>}>
       </Room>
 
-      <Room id="r-problem" n={2} name="Problem" title="One appeal, two very different donors" how="Switch donors"
+      <Room id="r-problem" n={2} name="Problem" title="One appeal, two very different donors"
         intro={<>
           <p>The appeal had always leaned on an older donor base, so the printed mailer took the front seat. In 2025, growing a younger donor base became a goal, which meant digital could no longer be an afterthought.</p>
-          <p>A younger donor expects a modern page and a quick way to give. A longtime donor holding the mailer should recognize the same campaign when they scan the QR code. Pick a donor, then step through their week.</p>
+          <p>A younger donor expects a modern page and a quick way to give. A longtime donor holding the mailer should recognize the same campaign when they scan the QR code.</p>
         </>}>
         <Journey />
       </Room>
 
-      <Room id="r-goal" n={3} name="Goal" title="One story, two ways in"
-        intro={<p>Success meant four things.</p>}>
+      <Room id="r-goal" n={3} name="Goal" title="One story, two ways in">
         <Goals items={[
           "Reach younger donors online without leaving loyal print donors behind.",
           "Tell one story across the mailer, the digital appeal and the page, so every piece is recognizably the same campaign.",
@@ -560,8 +581,7 @@ export default function GiveExhibit() {
         ]} />
       </Room>
 
-      <Room id="r-challenge" n={4} name="Challenge" title="Many channels, one deadline"
-        intro={<p>Year-end appeals arrive through several channels at once, and this one had to come together on a fixed seasonal schedule.</p>}>
+      <Room id="r-challenge" n={4} name="Challenge" title="Many channels, one deadline">
         <Cards items={[
           { label: "Channels", text: "A donor might get the letter, see a digital appeal and visit the page in the same week." },
           { label: "Data", text: "Donor segments lived in GoFundMe Pro and Salesforce, across fundraising and development teams." },
@@ -570,8 +590,7 @@ export default function GiveExhibit() {
         ]} />
       </Room>
 
-      <Room id="r-process" n={5} name="Process" title="From donor data to one place to give"
-        intro={<p>Four steps, from the data to the page.</p>}>
+      <Room id="r-process" n={5} name="Process" title="From donor data to one place to give">
         <div className="process">
           <Step n="5.1" title="One story, every channel" how="Open each step · pick a channel to follow it"
             intro={<p>I shaped donor data into one story and turned it into direction a creative team could act on. Every channel then pointed to a single place to give.</p>}>

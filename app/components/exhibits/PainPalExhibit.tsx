@@ -1,6 +1,8 @@
 "use client";
 
 import { Cards, Entrance, Figure, Goals, Island, NextCard, Room, Step } from "./kit";
+import { PainPalHero } from "../demos/Heroes2027";
+import { LiveMascot } from "../demos/PainPalPrototype";
 
 const PP = "/work/painpal";
 
@@ -14,6 +16,7 @@ export default function PainPalExhibit() {
         meta={[["Role", "Pain tracking & personalized insights: low-fi prototypes, final UI"], ["Type", "Academic team project"], ["Methods", "Literature review, personas, Crazy 8s, think-aloud usability testing, GP review"], ["Platform", "iOS mobile app"]]}
         result="A tested prototype for tracking pain, spotting triggers and sharing records with a doctor. A GP reviewer saw potential for earlier intervention."
         cover={{ src: `${PP}/hero-screens.jpg`, alt: "Five PainPal screens: body map, pain diary, home dashboard, describe your pain, and chats" }}
+        hero={<PainPalHero />}
       />
 
       <Room id="r-context" n={1} name="Context" title="One in five people live with chronic pain"
@@ -31,7 +34,7 @@ export default function PainPalExhibit() {
           "A simple, accessible design with intuitive navigation.",
           "Personalized tracking that surfaces triggers and tailored insights.",
           "Support for managing pain, like sharing data with care providers and finding help.",
-        ]} />
+        ]} aside={<div className="board-pal" aria-hidden="true"><span>Three things to get right</span><LiveMascot size={74} /></div>} />
       </Room>
 
       <Room id="r-challenge" n={4} name="Challenge" title="Quick on a bad day, useful to a doctor"

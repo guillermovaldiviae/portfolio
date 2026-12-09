@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { reduced, useSeen } from "../exhibits/kit";
+import { Mascot } from "./PainPalPrototype";
 import "./motion2027.css";
 
 /** Steps through a timeline once the element is in view. With reduced motion it jumps to the end. */
@@ -106,35 +107,59 @@ export function GolfHero() {
   );
 }
 
-/* ============ Give 2025: rings draw around Suzy, Connor and Leon ============ */
+/* ============ Give 2025: the campaign's circle graphic, drawn around Suzy, Connor and Leon ============ */
 
 const GV = "/work/giving-tuesday/hero";
+// Each person: the thin gold ring hugs the photo; a small orange ring and a small blue ring sit on it.
 const PEOPLE = [
-  { k: "suzy", ring: "#E8743B", small: "#1A4472", a: 40 },
-  { k: "connor", ring: "#1A4472", small: "#48A0CA", a: 200 },
-  { k: "leon", ring: "#E8743B", small: "#48A0CA", a: 300 },
+  { k: "suzy", name: "Suzy", o: 215, b: 40 },
+  { k: "connor", name: "Connor", o: 300, b: 120 },
+  { k: "leon", name: "Leon", o: 225, b: 50 },
 ];
+const pt = (deg: number, r = 46) => ({ x: 50 + r * Math.sin((deg * Math.PI) / 180), y: 50 - r * Math.cos((deg * Math.PI) / 180) });
 
 export function GiveHero() {
-  const [ref, step] = useTimeline([150, 900, 1900]);
+  const [ref, step] = useTimeline([150, 900, 2000]);
   return (
-    <div ref={ref} className={`h-give s${step}`} role="img" aria-label="Animated: circle-cropped photos of Suzy, Connor and Leon appear, orange and navy rings draw around them and keep turning slowly, and the line Be the power behind possibility fades in.">
+    <div ref={ref} className={`h-give s${step}`} role="img" aria-label="Animated: photos of Suzy, Connor and Leon appear in circles; a thin gold ring draws around each one, then a small orange ring and a small blue ring land on it and drift slowly around it, and the line Be the power behind possibility fades in.">
       <div className="h-give-t">
         <span>Be the</span>
         <b>power</b>
         <span>behind possibility</span>
       </div>
       <div className="h-give-row">
-        {PEOPLE.map((p, i) => (
-          <div key={p.k} className="h-person" style={{ transitionDelay: `${i * 160}ms` }}>
-            <img src={`${GV}/${p.k}.jpg`} alt="" />
-            <svg viewBox="0 0 200 200" className="rings" style={{ ["--a" as string]: `${p.a}deg`, animationDelay: `${i * -4}s` }}>
-              <circle className="r1" cx="100" cy="100" r="96" stroke={p.ring} pathLength={1} style={{ transitionDelay: `${200 + i * 180}ms` }} />
-              <circle className="r2" cx="176" cy="40" r="17" stroke={p.small} pathLength={1} style={{ transitionDelay: `${600 + i * 180}ms` }} />
-              <circle className="r3" cx="28" cy="168" r="11" stroke={p.ring} pathLength={1} style={{ transitionDelay: `${800 + i * 180}ms` }} />
-            </svg>
-          </div>
-        ))}
+        {PEOPLE.map((p, i) => {
+          const o = pt(p.o), b = pt(p.b);
+          return (
+            <div key={p.k} className="h-person" style={{ transitionDelay: `${i * 160}ms` }}>
+              <img src={`${GV}/${p.k}.jpg`} alt="" />
+              <svg viewBox="0 0 100 100" className="rings" aria-hidden="true">
+                <circle className="r1" cx="50" cy="50" r="46" pathLength={1} style={{ transitionDelay: `${i * 180}ms` }} />
+                <g className="orb o" style={{ animationDelay: `${i * -3}s` }}>
+                  <circle className="r2" cx={o.x} cy={o.y} r="7" pathLength={1} style={{ transitionDelay: `${500 + i * 180}ms` }} />
+                </g>
+                <g className="orb b" style={{ animationDelay: `${i * -5}s` }}>
+                  <circle className="r3" cx={b.x} cy={b.y} r="4.4" pathLength={1} style={{ transitionDelay: `${700 + i * 180}ms` }} />
+                </g>
+              </svg>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ============ PainPal: the mascot pops up beside the app ============ */
+
+export function PainPalHero() {
+  const [ref, step] = useTimeline([150, 900, 1600, 2200, 2800]);
+  return (
+    <div ref={ref} className={`h-pp s${step}`} role="img" aria-label="Animated: five PainPal app screens rise into view, then the PainPal mascot, a friendly blue robot with a heart and a medic's antenna, pops up beside them, winks, and says Logged in 3 taps!">
+      <img className="h-pp-screens" src="/work/painpal/hero-screens.jpg" alt="" />
+      <div className="h-pp-pal">
+        <div className="h-pp-bubble">Logged in 3 taps!</div>
+        <Mascot size={190} wink={step === 3} bob={step >= 4} />
       </div>
     </div>
   );

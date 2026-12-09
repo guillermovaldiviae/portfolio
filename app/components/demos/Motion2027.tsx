@@ -224,3 +224,120 @@ export function GolfStructure({ src }: { src: string }) {
     </div>
   );
 }
+
+/* ================= More wireframes for CPC 5.1 ================= */
+
+/** The register hub that was considered, drawn from the early 2026 design. */
+export function HubWire() {
+  return (
+    <div className="wf2" aria-hidden="true">
+      <div className="wf2-nav"><i className="pill gold" /><i className="pill navy" /><span /><i className="bar s" /><i className="bar s" /></div>
+      <i className="bar t c" />
+      <div className="wf2-two">
+        {[0, 1].map((k) => <div key={k} className="wf2-card"><i className="x" /><i className="bar h" /><i className="bar" /><i className="bar m" /><div className="wf2-row"><i className={"pill " + (k ? "orange" : "navy")} /><i className="bar s" /></div></div>)}
+      </div>
+      <i className="bar t c sm" />
+      <div className="wf2-two">
+        {[0, 1].map((k) => <div key={k} className="wf2-card flat"><i className="bar h" /><i className="bar" /><i className={"pill " + (k ? "sky" : "orange")} /></div>)}
+      </div>
+    </div>
+  );
+}
+
+/** Where the paths sit on the shipped landing page. */
+export function LandingWire() {
+  return (
+    <div className="wf2" aria-hidden="true">
+      <div className="wf2-nav"><i className="pill gold" /><span /><i className="bar s" /><i className="bar s" /></div>
+      <div className="wf2-mosaic"><i className="x a" /><i className="x b" /><i className="x c" /><i className="x d" /><i className="card" /><i className="x e" /></div>
+      <i className="bar info" />
+      <div className="wf2-give"><i className="ring" /><div><i className="bar h" /><i className="bar" /><div className="wf2-row"><i className="pill navy" /><i className="pill gold" /></div></div></div>
+      <div className="wf2-hl">
+        <i className="bar h" />
+        <div className="wf2-three">{[0, 1, 2].map((k) => <div key={k} className="wf2-card"><i className="x" /><i className="bar" /><i className={"pill " + (k ? "line" : "navy")} /></div>)}</div>
+      </div>
+    </div>
+  );
+}
+
+/** A short form on a phone, one per tool. */
+export function FormWire({ tool }: { tool: string }) {
+  return (
+    <div className="wf2-phone" aria-hidden="true">
+      <i className="bar t" />
+      <small>{tool}</small>
+      {[0, 1, 2].map((k) => <div key={k} className="wf2-field"><i className="bar s" /><i className="box" /></div>)}
+      <i className="pill navy wide" />
+    </div>
+  );
+}
+
+/* ================= Every page, played automatically ================= */
+
+export type AutoPage = { label: string; desktop: string; mobile: string };
+
+export function AutoPages({ pages, url }: { pages: AutoPage[]; url: string }) {
+  const [ref, on] = useOnScreen<HTMLDivElement>(0.35);
+  const [held, setHeld] = useState(false);
+  const [i, setI] = useState(0);
+  const [still, setStill] = useState(false);
+  useEffect(() => setStill(reduced()), []);
+  useEffect(() => {
+    if (!on || held || still) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % pages.length), 6500);
+    return () => clearTimeout(t);
+  }, [on, held, i, still, pages.length]);
+  const p = pages[i];
+  return (
+    <div ref={ref} className={"ap" + (held ? " held" : "")} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+      <div className="ap-tabs" role="group" aria-label="Pages">
+        {pages.map((x, k) => (
+          <button key={x.label} type="button" aria-pressed={k === i} onClick={() => setI(k)}>
+            <i style={{ animationPlayState: on && !held && !still ? "running" : "paused" }} key={k === i ? `on-${i}` : "off"} />{x.label}
+          </button>
+        ))}
+      </div>
+      <div className="ap-stage">
+        <div className="ap-desk">
+          <div className="pb-chrome"><i /><i /><i /><span>{url}</span></div>
+          <div className="ap-view"><img key={`d${i}-${on}`} className={still || !on ? "" : "go"} src={p.desktop} alt={`${p.label} page on desktop`} /></div>
+        </div>
+        <div className="ap-phone">
+          <div className="ap-view"><img key={`m${i}-${on}`} className={still || !on ? "" : "go"} src={p.mobile} alt={`${p.label} page on a phone`} /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= Golf: two asks merge into one headline ================= */
+
+const CORP = ["Clear ticket prices", "A full schedule", "Visible sponsors", "A presenting-sponsor slot"];
+const COMM = ["People YAI supports", "DSPs and the people they support", "A diverse crowd", "YAI’s mission"];
+
+export function TensionMerge() {
+  const [ref, on] = useOnScreen<HTMLDivElement>(0.4);
+  const [merged, setMerged] = useState(false);
+  const [still, setStill] = useState(false);
+  useEffect(() => { if (reduced()) { setStill(true); setMerged(true); } }, []);
+  useEffect(() => {
+    if (!on || still) return;
+    const t = setTimeout(() => setMerged((m) => !m), merged ? 4200 : 2600);
+    return () => clearTimeout(t);
+  }, [on, merged, still]);
+  return (
+    <div ref={ref} className={"tm" + (merged ? " merged" : "")} role="img" aria-label="Animated: leadership's asks (clear ticket prices, a full schedule, visible sponsors, a presenting-sponsor slot) and Comms and the CEO's asks (people YAI supports, DSPs, a diverse crowd, YAI's mission) slide together into one headline: A Day of Golf. A Legacy of Inclusion.">
+      <div className="tm-col l">
+        <div className="lbl">Leadership: corporate</div>
+        {CORP.map((c, k) => <span key={c} style={{ "--k": k } as CSSProperties}>{c}</span>)}
+      </div>
+      <div className="tm-mid">
+        <div className="tm-card"><b>A Day of Golf.</b><b className="lt">A Legacy of Inclusion.</b><small>Corporate structure, filled with community</small></div>
+      </div>
+      <div className="tm-col r">
+        <div className="lbl">Comms & CEO: community</div>
+        {COMM.map((c, k) => <span key={c} style={{ "--k": k } as CSSProperties}>{c}</span>)}
+      </div>
+    </div>
+  );
+}

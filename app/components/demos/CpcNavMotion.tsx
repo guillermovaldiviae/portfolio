@@ -71,7 +71,7 @@ export default function CpcNavMotion({ logoSrc = LOGO }: { logoSrc?: string }) {
   return (
     <div ref={root} className={`cnm ${still ? "still" : ""}`} onMouseEnter={hold} onMouseLeave={go} onFocus={hold} onBlur={go} tabIndex={0}
       role="img" aria-label="Animation: the Central Park Challenge nav at desktop width collapses to phone width. Donate stays pinned, Event Day folds into the menu, and Get Involved becomes Explore, which holds Event Day, Fundraise, Volunteer, Sponsorships and Share CPC.">
-      <style>{CSS}</style>
+      <style>{CNM_CSS}</style>
 
       <div className="cnm-stage">
         <div className={`cnm-site ${s.wide ? "wide" : "narrow"}`} aria-hidden="true">
@@ -118,7 +118,7 @@ export default function CpcNavMotion({ logoSrc = LOGO }: { logoSrc?: string }) {
   );
 }
 
-const CSS = `
+export const CNM_CSS = `
 .cnm { --ease: cubic-bezier(.65,0,.35,1); --font: Mulish, var(--font-open-sans), "Open Sans", system-ui, sans-serif; }
 .cnm-stage { background: #141416; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 22px; display: flex; justify-content: center; overflow: hidden; }
 .cnm-site { background: #fff; border-radius: 10px; overflow: visible; font-family: var(--font); color: ${C.deep}; width: 100%; max-width: 860px; transition: max-width 1.4s var(--ease); box-shadow: 0 20px 50px rgba(0,0,0,.45); position: relative; }

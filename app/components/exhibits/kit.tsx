@@ -278,12 +278,22 @@ export function Pair({ a, b }: { a: { src: string; alt: string; label: string };
   );
 }
 
-/** Numbered goals: what success looks like, stated before the process. */
-export function Goals({ items }: { items: string[] }) {
+/** Goals as sticky notes on a collaboration board: they land one by one when the board scrolls into view. */
+const TILT = [-2.2, 1.6, -0.8, 2.4, -1.6, 1];
+export function Goals({ items, aside }: { items: string[]; aside?: ReactNode }) {
+  const [ref, seen] = useSeen<HTMLDivElement>(0.25);
   return (
-    <ol className="goals">
-      {items.map((g, i) => <li key={g}><b className="tab">{String(i + 1).padStart(2, "0")}</b><span>{g}</span></li>)}
-    </ol>
+    <div ref={ref} className={"board" + (seen ? " in" : "")}>
+      <ol className="stickies" style={{ gridTemplateColumns: `repeat(${items.length <= 4 ? items.length : 3}, minmax(0, 240px))` }}>
+        {items.map((g, i) => (
+          <li key={g} className={`sticky c${i % 4}`} style={{ "--r": `${TILT[i % TILT.length]}deg`, "--i": i } as CSSProperties}>
+            <b className="tab">Goal {i + 1}</b>
+            <span>{g}</span>
+          </li>
+        ))}
+      </ol>
+      {aside}
+    </div>
   );
 }
 
