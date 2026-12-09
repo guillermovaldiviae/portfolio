@@ -1,6 +1,5 @@
 /* Motion pieces for the 2027 case studies (header animations, reels, journeys, morphs).
    Every piece settles on its finished state; with reduced motion it starts there. */
-@property --sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 /* ---------- Central Park Challenge header ---------- */
 .ex .cover .h-cpc { background: #fff; padding: clamp(16px, 3vw, 40px) clamp(16px, 6vw, 120px) clamp(20px, 3vw, 44px); font-family: Mulish, var(--yai); color: #004575; }
@@ -27,57 +26,33 @@
 .ex .cover .h-cpc.s3 .h-bar { opacity: 1; transform: none; }
 .ex .cover .h-cpc.s3 .h-bar .tri { transform: none; }
 
-/* ---------- Golf header ---------- */
-.ex .cover .h-golf { position: relative; background: #fff; aspect-ratio: 16 / 9; overflow: hidden; }
-.ex .cover .h-golfer { position: absolute; left: 50%; top: 4%; height: 88%; aspect-ratio: 1152 / 674; transform: translateX(-50%); transition: transform 900ms cubic-bezier(.5, 0, .2, 1), opacity 700ms ease; }
-.ex .cover .h-golfer img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ex .cover .h-golfer .body { opacity: 0; transition: opacity 400ms ease; }
-.ex .cover .h-golfer .swing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; }
-.ex .cover .h-golfer .sw-arms { transform-box: view-box; transform-origin: 655px 232px; transform: rotate(-252deg); }
-.ex .cover .h-golfer .sw-club { transform-box: view-box; transform-origin: 500px 156px; transform: rotate(-30deg); }
-.ex .cover .h-golfer .fin { opacity: 0; }
-.ex .cover .h-golfer .arc { -webkit-mask-image: conic-gradient(from 150deg at 43.4% 23%, #000 var(--sw), transparent var(--sw)); mask-image: conic-gradient(from 150deg at 43.4% 23%, #000 var(--sw), transparent var(--sw)); }
-.ex .cover .h-golf:not(.s0) .h-golfer .body { opacity: 1; }
-.ex .cover .h-golf:not(.s0) .h-golfer .swing { animation: h-show 1500ms linear forwards; }
-.ex .cover .h-golf:not(.s0) .h-golfer .sw-arms { animation: h-arms 1500ms forwards; }
-.ex .cover .h-golf:not(.s0) .h-golfer .sw-club { animation: h-wrist 1500ms forwards; }
-.ex .cover .h-golf:not(.s0) .h-golfer .fin { animation: h-fin 200ms ease 1420ms forwards; }
-.ex .cover .h-golf:not(.s0) .h-golfer .arc { animation: h-trail 900ms cubic-bezier(.3, .6, .4, 1) 900ms forwards; }
-@keyframes h-show { 0% { opacity: 1; } 94% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes h-fin { to { opacity: 1; } }
-@keyframes h-arms {
-  0% { transform: rotate(-252deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  36% { transform: rotate(-246deg); animation-timing-function: cubic-bezier(.7, 0, .9, .5); }
-  62% { transform: rotate(-117deg); animation-timing-function: cubic-bezier(.1, .55, .3, 1); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes h-wrist {
-  0% { transform: rotate(-30deg); }
-  36% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.7, 0, .9, .5); }
-  62% { transform: rotate(60deg); animation-timing-function: cubic-bezier(.1, .55, .3, 1); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes h-trail { to { --sw: 150deg; } }
-.ex .cover .h-golf.s2 .h-golfer, .ex .cover .h-golf.s3 .h-golfer, .ex .cover .h-golf.s4 .h-golfer, .ex .cover .h-golf.s5 .h-golfer { transform: translateX(-50%) translateX(-8%) scale(0.92); opacity: 0; }
-
-.ex .cover .h-logo { position: absolute; left: 50%; top: 14%; width: min(62%, 860px); transform: translateX(-50%); overflow: visible; transition: top 900ms cubic-bezier(.5, 0, .2, 1), width 900ms cubic-bezier(.5, 0, .2, 1); }
+/* ---------- Golf header: logo writes itself, then the 2027 landing hero builds ---------- */
+.ex .cover .h-golf { position: relative; background: #fff; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; font-family: Mulish, var(--yai); }
+.ex .cover .h-logo { position: absolute; left: 50%; top: 50%; width: min(62%, 860px); transform: translate(-50%, -50%); overflow: visible; z-index: 3; transition: opacity 600ms ease, transform 800ms cubic-bezier(.5, 0, .2, 1); }
 .ex .cover .h-logo .sig-pen { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.ex .cover .h-golf.s3 .h-logo .sig-pen, .ex .cover .h-golf.s4 .h-logo .sig-pen, .ex .cover .h-golf.s5 .h-logo .sig-pen { transition: stroke-dashoffset 1800ms cubic-bezier(.45, .05, .4, 1); stroke-dashoffset: 0; }
+.ex .cover .h-golf:not(.s0) .h-logo .sig-pen { transition: stroke-dashoffset 1800ms cubic-bezier(.45, .05, .4, 1); stroke-dashoffset: 0; }
 .ex .cover .h-logo .wm { opacity: 0; transform: translateX(-24px); transition: opacity 500ms ease, transform 600ms cubic-bezier(.2, .9, .3, 1); }
-.ex .cover .h-golf.s4 .h-logo .wm, .ex .cover .h-golf.s5 .h-logo .wm { opacity: 1; transform: none; }
-.ex .cover .h-golf.s5 .h-logo { top: 7%; width: min(48%, 680px); }
-
-.ex .cover .h-band { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: #1A431D; display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 4%; padding: 0 6%; transform: translateY(101%); transition: transform 900ms cubic-bezier(.2, .9, .3, 1); }
-.ex .cover .h-putt { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: #68A64E; transform-origin: left; transform: scaleX(0); transition: transform 1100ms cubic-bezier(.5, 0, .2, 1) 500ms; }
-.ex .cover .h-band-t { display: grid; font-family: Mulish, var(--yai); font-weight: 900; font-size: clamp(20px, 3.6vw, 54px); line-height: 1.02; letter-spacing: -0.015em; color: #fff; }
-.ex .cover .h-band-t .lt { color: #68A64E; }
-.ex .cover .h-band-t b { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease 350ms, transform 600ms cubic-bezier(.2, .9, .3, 1) 350ms; }
-.ex .cover .h-band-t b.lt { transition-delay: 550ms; }
-.ex .cover .h-band-p { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; }
-.ex .cover .h-band-p img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block; border: 3px solid #fff; opacity: 0; transform: translateY(30px); transition: opacity 500ms ease, transform 700ms cubic-bezier(.2, .9, .3, 1); }
-.ex .cover .h-golf.s5 .h-band { transform: none; }
-.ex .cover .h-golf.s5 .h-putt { transform: none; }
-.ex .cover .h-golf.s5 .h-band-t b, .ex .cover .h-golf.s5 .h-band-p img { opacity: 1; transform: none; }
+.ex .cover .h-golf.s2 .h-logo .wm, .ex .cover .h-golf.s3 .h-logo .wm, .ex .cover .h-golf.s4 .h-logo .wm, .ex .cover .h-golf.s5 .h-logo .wm { opacity: 1; transform: none; }
+.ex .cover .h-golf.s3 .h-logo, .ex .cover .h-golf.s4 .h-logo, .ex .cover .h-golf.s5 .h-logo { opacity: 0; transform: translate(-50%, -90%) scale(0.85); }
+.ex .cover .hg-top { position: absolute; left: 0; right: 0; top: 0; height: 2%; background: #03431A; border-bottom: 0.35cqw solid #4fa045; transform-origin: left; transform: scaleX(0); transition: transform 900ms cubic-bezier(.5, 0, .2, 1); }
+.ex .cover .hg-panel { position: absolute; left: 9.9%; right: 9.8%; top: 5.7%; bottom: 23%; border-radius: 0.5cqw; overflow: hidden; clip-path: inset(50% 50% 50% 50% round 1cqw); transition: clip-path 1000ms cubic-bezier(.6, 0, .2, 1); }
+.ex .cover .hg-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2600ms cubic-bezier(.2, .8, .3, 1); }
+.ex .cover .hg-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3,67,26,0.95) 0%, rgba(3,67,26,0.82) 38%, rgba(3,67,26,0) 70%); }
+.ex .cover .hg-copy { position: absolute; z-index: 1; left: 4.1%; top: 11%; width: 50%; display: grid; color: #fff; }
+.ex .cover .hg-copy b { font-weight: 900; font-size: 5.3cqw; line-height: 1.02; letter-spacing: -0.02em; opacity: 0; transform: translateY(1.4cqw); transition: opacity 500ms ease, transform 650ms cubic-bezier(.2, .9, .3, 1); }
+.ex .cover .hg-copy b.lt { color: #8fd27a; }
+.ex .cover .hg-copy b:nth-child(2) { transition-delay: 140ms; } .ex .cover .hg-copy b:nth-child(3) { transition-delay: 280ms; }
+.ex .cover .hg-copy p { margin: 2.2cqw 0 0; max-width: 40ch; font-size: 1.25cqw; line-height: 1.6; color: #eef5ee; opacity: 0; transition: opacity 600ms ease 450ms; }
+.ex .cover .hg-info { position: absolute; z-index: 2; left: 11.7%; width: 37.5%; bottom: 13%; height: 18%; margin: 0; padding: 0 1.8cqw; background: #03431A; border-radius: 0.3cqw; display: grid; grid-template-columns: 1.1fr 0.9fr 1.1fr; align-items: center; color: #fff; opacity: 0; transform: translateY(40%); transition: opacity 500ms ease, transform 700ms cubic-bezier(.2, .9, .3, 1); }
+.ex .cover .hg-info dt { font-size: 0.9cqw; font-weight: 700; color: #8fd27a; margin-bottom: 0.4cqw; }
+.ex .cover .hg-info dd { margin: 0; font-size: 1.15cqw; font-weight: 800; line-height: 1.3; }
+.ex .cover .hg-ph { position: absolute; z-index: 2; bottom: 13%; height: 18%; width: 18.7%; object-fit: cover; border: 0.35cqw solid #fff; box-shadow: 0 1cqw 2cqw -1cqw rgba(0,0,0,0.35); opacity: 0; transform: translateY(40%); transition: opacity 500ms ease, transform 700ms cubic-bezier(.2, 1.2, .35, 1); }
+.ex .cover .hg-ph.a { left: 50%; transition-delay: 160ms; } .ex .cover .hg-ph.b { left: 69.6%; transition-delay: 300ms; }
+.ex .cover .h-golf.s3 .hg-top, .ex .cover .h-golf.s4 .hg-top, .ex .cover .h-golf.s5 .hg-top { transform: none; }
+.ex .cover .h-golf.s3 .hg-panel, .ex .cover .h-golf.s4 .hg-panel, .ex .cover .h-golf.s5 .hg-panel { clip-path: inset(0 0 0 0 round 0.5cqw); }
+.ex .cover .h-golf.s3 .hg-panel img, .ex .cover .h-golf.s4 .hg-panel img, .ex .cover .h-golf.s5 .hg-panel img { transform: none; }
+.ex .cover .h-golf.s4 .hg-copy b, .ex .cover .h-golf.s5 .hg-copy b, .ex .cover .h-golf.s4 .hg-copy p, .ex .cover .h-golf.s5 .hg-copy p { opacity: 1; transform: none; }
+.ex .cover .h-golf.s5 .hg-info, .ex .cover .h-golf.s5 .hg-ph { opacity: 1; transform: none; }
 
 /* ---------- Give 2025 header ---------- */
 .ex .cover .h-give { background: #fff; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px); display: grid; grid-template-columns: minmax(200px, 0.7fr) 2.3fr; gap: clamp(20px, 3vw, 44px); align-items: center; font-family: Mulish, var(--yai); }
@@ -104,17 +79,16 @@
 
 @media (max-width: 760px) {
   .ex .cover .h-bar { grid-template-columns: 1fr; }
-  .ex .cover .h-golf { aspect-ratio: 4 / 5; }
-  .ex .cover .h-golfer { height: 60%; top: 8%; }
-  .ex .cover .h-logo { width: 84%; top: 18%; }
-  .ex .cover .h-golf.s5 .h-logo { width: 74%; top: 6%; }
-  .ex .cover .h-band { height: 62%; grid-template-columns: 1fr; align-content: center; padding: 6%; }
+  .ex .cover .h-golf { aspect-ratio: 4 / 3; }
+  .ex .cover .h-logo { width: 84%; }
+  .ex .cover .hg-panel { left: 3%; right: 3%; bottom: 30%; }
+  .ex .cover .hg-copy { width: 80%; } .ex .cover .hg-copy b { font-size: 7.5cqw; } .ex .cover .hg-copy p { display: none; }
+  .ex .cover .hg-info { left: 3%; width: 94%; bottom: 3%; height: 24%; } .ex .cover .hg-info dt { font-size: 2.4cqw; } .ex .cover .hg-info dd { font-size: 3cqw; }
+  .ex .cover .hg-ph { display: none; }
   .ex .cover .h-give { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ex .cover .h-cpc *, .ex .cover .h-golf *, .ex .cover .h-give * { transition: none !important; animation: none !important; }
-  .ex .cover .h-golf .h-golfer .arc { --sw: 150deg; }
-  .ex .cover .h-golf .h-golfer .fin { opacity: 1; }
 }
 
 /* ---------- 2027 at a glance ---------- */

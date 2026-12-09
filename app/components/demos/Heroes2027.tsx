@@ -68,28 +68,11 @@ const LINES = [
 ];
 
 export function GolfHero() {
-  // 1 swing · 2 golfer steps back · 3 signature · 4 wordmark · 5 green band
-  const [ref, step] = useTimeline([150, 1750, 2100, 3900, 5000]);
+  // 1 signature writes · 2 wordmark fills · 3 logo lifts away, the hero photo opens · 4 headline · 5 details bar and photos
+  const [ref, step] = useTimeline([150, 2000, 3300, 3800, 4500]);
   const id = useId().replace(/:/g, "");
   return (
-    <div ref={ref} className={`h-golf s${step}`} role="img" aria-label="Animated: a green silhouette of a golfer swings, then the swing turns into Kevin Carey's handwritten signature, the Kevin Carey Legacy Golf Outing logo fills in, and a green band rises with the headline A Day of Golf. A Legacy of Inclusion. and three photos from the course.">
-      <div className="h-golfer">
-        <img className="arc" src={`${GH}/arc.png`} alt="" />
-        <img className="body" src={`${GH}/torso.png`} alt="" />
-        {/* The swing: straight arms from the shoulder, the club hinged at the hands */}
-        <svg className="swing" viewBox="0 0 1152 674" aria-hidden="true">
-          <g className="sw-arms">
-            <line x1="655" y1="232" x2="500" y2="156" stroke="#03431A" strokeWidth="34" strokeLinecap="round" />
-            <g className="sw-club">
-              <line x1="500" y1="156" x2="212" y2="341" stroke="#03431A" strokeWidth="9" strokeLinecap="round" />
-              <path d="M214 330 q-26 6 -30 34 q-2 16 14 16 q20 -2 26 -26 z" fill="#03431A" />
-            </g>
-            <circle cx="500" cy="156" r="20" fill="#03431A" />
-          </g>
-        </svg>
-        <img className="fin" src={`${GH}/arms.png`} alt="" />
-        <img className="fin" src={`${GH}/club.png`} alt="" />
-      </div>
+    <div ref={ref} className={`h-golf s${step}`} role="img" aria-label="Animated: Kevin Carey's handwritten signature writes itself and the Kevin Carey Legacy Golf Outing logo fills in. The logo lifts away and the 2027 landing page hero builds: a photo of golfers on the driving range under a dark green gradient, the headline A Day of Golf. A Legacy of Inclusion., a green bar with the date Monday, May 3, 2027, 9:00 AM to 7:00 PM at North Shore Country Club, and two photos from the course.">
       <svg className="h-logo" viewBox="0 0 2000 605" aria-hidden="true">
         <defs>
           <mask id={`sig-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="605">
@@ -105,16 +88,23 @@ export function GolfHero() {
           </g>
         ))}
       </svg>
-      <div className="h-band">
-        <i className="h-putt" />
-        <div className="h-band-t">
+      <i className="hg-top" />
+      <div className="hg-panel">
+        <img src={`${GH}/green.jpg`} alt="" />
+        <div className="hg-copy">
           <b>A Day of Golf.</b>
-          <b className="lt">A Legacy of Inclusion.</b>
-        </div>
-        <div className="h-band-p">
-          {["golfer", "green", "carts"].map((p, i) => <img key={p} src={`${GH}/${p}.jpg`} alt="" style={{ transitionDelay: `${300 + i * 150}ms` }} />)}
+          <b className="lt">A Legacy of</b>
+          <b className="lt">Inclusion.</b>
+          <p>The YAI Kevin Carey Legacy Golf Outing brings together supporters, partners, and friends for a day of golf, connection, and purpose.</p>
         </div>
       </div>
+      <dl className="hg-info">
+        <div><dt>Date</dt><dd>Monday,<br />May 3, 2027</dd></div>
+        <div><dt>Time</dt><dd>9:00 AM –<br />7:00 PM</dd></div>
+        <div><dt>Location</dt><dd>North Shore<br />Country Club</dd></div>
+      </dl>
+      <img className="hg-ph a" src={`${GH}/golfer.jpg`} alt="" />
+      <img className="hg-ph b" src={`${GH}/carts.jpg`} alt="" />
     </div>
   );
 }
