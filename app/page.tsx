@@ -86,7 +86,7 @@ export default function Home() {
             <div className="cv-cols">
               <div>
                 <h3 className="cv-h">Education</h3>
-                <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b><span>{e.school} · {e.dates}</span></li>)}</ul>
+                <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b><span>{e.school}</span></li>)}</ul>
               </div>
               <div>
                 <h3 className="cv-h">Skills</h3>
@@ -129,7 +129,7 @@ export default function Home() {
         </div>
         <div className="home-fine">
           <p>hecho con cariño</p>
-          <p>Brooklyn, New York City · 2026</p>
+          <p>New York City · 2026</p>
         </div>
       </footer>
     </main>

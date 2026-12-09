@@ -56,8 +56,8 @@ export const EXPERIENCE: Job[] = [
 ];
 
 export const EDUCATION = [
-  { degree: "MSc, Human-Computer Interaction", school: "University College London (UCL)", dates: "Dec 2024" },
-  { degree: "BA, Psychology, Minor in Digital Art & Design", school: "New York University (NYU)", dates: "May 2023" },
+  { degree: "MSc, Human-Computer Interaction", school: "University College London (UCL)" },
+  { degree: "BA, Psychology, Minor in Digital Art & Design", school: "New York University (NYU)" },
 ];
 
 export const SKILLS: { group: string; items: string[] }[] = [

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://guillermovaldivia.com"),
   title: "Guillermo Valdivia — UX / Product Designer",
   description:
-    "UX and product designer in Brooklyn, New York (MSc HCI, UCL). Case studies in user research, information architecture, UX/UI design and accessible website redesigns for fundraising websites, campaigns and donation pages.",
+    "UX and product designer in New York City (MSc HCI, UCL). Case studies in user research, information architecture, UX/UI design and accessible website redesigns for fundraising websites, campaigns and donation pages.",
   openGraph: {
     title: "Guillermo Valdivia — UX / Product Designer",
     description: "UX and product designer (MSc HCI, UCL). Case studies in user research, UX/UI design and accessible website redesigns.",
@@ -49,7 +49,7 @@ const person = {
   jobTitle: "UX / Product Designer",
   url: "https://guillermovaldivia.com",
   email: "mailto:guillermodvaldivia@gmail.com",
-  address: { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
+  address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University College London" },
     { "@type": "CollegeOrUniversity", name: "New York University" },

@@ -25,7 +25,7 @@ export default function CV() {
         <h1>Guillermo Valdivia</h1>
         <p className="cv-role">{ROLE}</p>
         <p className="cv-contact">
-          Brooklyn, New York · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={LINKEDIN}>linkedin.com/in/guillermovaldiviae</a> · <a href="https://guillermovaldivia.com">guillermovaldivia.com</a>
+          New York City · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={LINKEDIN}>linkedin.com/in/guillermovaldiviae</a> · <a href="https://guillermovaldivia.com">guillermovaldivia.com</a>
         </p>
       </header>
 
@@ -56,7 +56,7 @@ export default function CV() {
 
       <section>
         <h2>Education</h2>
-        <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b>, {e.school}, {e.dates}</li>)}</ul>
+        <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b>, {e.school}</li>)}</ul>
       </section>
 
       <section>
