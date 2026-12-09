@@ -217,3 +217,52 @@ export function NextCard({ title, children }: { title: string; children: ReactNo
     </div>
   );
 }
+
+/* ------------------------------------------------------------------
+   2027 additions
+   ------------------------------------------------------------------ */
+
+/** A piece of earlier work, folded away: the label says what it taught, opening it shows the piece. */
+export function Artifact({ year = "2026", title, taught, children }: { year?: string; title: string; taught: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="artifact" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary>
+        <span className="art-tag">Artifact · {year}</span>
+        <span className="art-txt"><b>{title}</b><span>{taught}</span></span>
+        <span className="art-open" aria-hidden="true">{open ? "Close" : "Open"}</span>
+      </summary>
+      {open && <div className="art-body">{children}</div>}
+    </details>
+  );
+}
+
+/** Reviewer quotes from the research, each tagged with who said it. */
+export type Voice = { who: string; said: string; note?: string; tone?: "push" | "pull" };
+export function Voices({ items, vs }: { items: Voice[]; vs?: boolean }) {
+  return (
+    <div className={"voices" + (vs ? " vs" : "")}>
+      {items.map((v) => (
+        <Reveal key={v.said} className={"voice " + (v.tone ?? "")}>
+          <div className="lbl">{v.who}</div>
+          <p>“{v.said}”</p>
+          {v.note && <div className="v-note">{v.note}</div>}
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/** Two images side by side, each with a small label above it. */
+export function Pair({ a, b }: { a: { src: string; alt: string; label: string }; b: { src: string; alt: string; label: string } }) {
+  return (
+    <Reveal className="pair2x">
+      {[a, b].map((x) => (
+        <figure key={x.src} className="clean">
+          <div className="lbl">{x.label}</div>
+          <Zoom src={x.src} alt={x.alt} />
+        </figure>
+      ))}
+    </Reveal>
+  );
+}

@@ -161,7 +161,7 @@ export default function CpcTemplate() {
         </div>
       </div>
 
-      <p className="cpt-foot">The same layers carried into every custom section on all seven campaign pages, from the hero to the sponsor wall, so the built-in features and my sections read as one page. <b>04</b> shows how each section changed for the people using it. <b>05</b> shows how I got photos into custom sections when the platform couldn&apos;t style them.</p>
+      <p className="cpt-foot">The same layers carried into every custom section on all seven campaign pages, from the hero to the sponsor wall, so the built-in features and my sections read as one page. The same approach carries every 2027 page.</p>
     </div>
   );
 }
