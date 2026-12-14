@@ -55,9 +55,9 @@
 .ex .cover .h-golf.s5 .hg-info, .ex .cover .h-golf.s5 .hg-ph { opacity: 1; transform: none; }
 
 /* ---------- Give 2025 header ---------- */
-.ex .cover .h-give { background: #fff; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px); display: grid; grid-template-columns: minmax(200px, 0.7fr) 2.3fr; gap: clamp(20px, 3vw, 44px); align-items: center; font-family: Mulish, var(--yai); }
-.ex .cover .h-give-t { display: grid; line-height: 0.95; color: #1A4472; font-weight: 800; font-size: clamp(26px, 4vw, 58px); letter-spacing: -0.02em; }
-.ex .cover .h-give-t b { color: #E8743B; font-weight: 900; font-size: 1.45em; }
+.ex .cover .h-give { background: #1A4472; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px); display: grid; grid-template-columns: minmax(200px, 0.7fr) 2.3fr; gap: clamp(20px, 3vw, 44px); align-items: center; font-family: Mulish, var(--yai); }
+.ex .cover .h-give-t { display: grid; line-height: 1.1; color: #fff; font-weight: 800; font-size: clamp(26px, 4vw, 58px); letter-spacing: -0.02em; }
+.ex .cover .h-give-t b { color: #E8743B; font-weight: inherit; }
 .ex .cover .h-give-t > * { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease, transform 600ms cubic-bezier(.2, .9, .3, 1); }
 .ex .cover .h-give-t b { transition-delay: 150ms; }
 .ex .cover .h-give-t span:last-child { transition-delay: 300ms; }
