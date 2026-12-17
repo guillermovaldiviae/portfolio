@@ -4,7 +4,7 @@ import { Artifact, Cards, Entrance, Goals, Island, NextCard, Room, useEx } from 
 import { GolfTickets } from "../demos/Recreated2027";
 import { GolfHero } from "../demos/Heroes2027";
 import { TensionMerge } from "../demos/Motion2027";
-import KclgoSite from "../demos/KclgoSite";
+import GolfReel from "../demos/GolfReel";
 import KclgoWires from "../demos/KclgoWires";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
@@ -75,9 +75,9 @@ export default function GolfExhibit() {
         </Artifact>
       </Room>
 
-      <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Use the site's nav · switch to Phone"
-        intro={<p>The four microsites, rebuilt here from their live page sources with the same markup and CSS. The motion is added for this case study. Move between the four pages with the custom nav, the way a guest would, and switch to a phone to see the Get Involved menu.</p>}>
-        <KclgoSite />
+      <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Plays on its own · hover to pause"
+        intro={<p>The finished site in six short scenes, rebuilt from the live page sources: the landing hero, the tickets, one nav across four GoFundMe Pro pages, the schedule, the dinner’s own page, and the sponsors.</p>}>
+        <GolfReel />
       </Room>
 
       <Room id="g-reflection" n={7} name="Reflection" last>

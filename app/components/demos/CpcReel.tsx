@@ -13,7 +13,7 @@ const A = "https://assets.classy.org/38764336/";
 const L = "/work/central-park-challenge/";
 
 /** The live image, with a local copy if the live one can't load. */
-function Pic({ src, fb, className, style }: { src: string; fb: string; className?: string; style?: CSSProperties }) {
+export function Pic({ src, fb, className, style }: { src: string; fb: string; className?: string; style?: CSSProperties }) {
   const [s, setS] = useState(src);
   const ref = useRef<HTMLImageElement>(null);
   const fail = useCallback(() => setS((c) => (c === fb ? c : fb)), [fb]);
@@ -166,7 +166,7 @@ function Faq() {
   );
 }
 
-const SCENES: { id: string; url: string; title: string; line: string; Body: () => ReactNode }[] = [
+const SCENES: ReelScene[] = [
   { id: "hero", url: "cpc-27/e867781", title: "A landing page that looks like the day", line: "A mosaic of real event photos, then the essentials: free to join, date, time and place.", Body: Hero },
   { id: "paths", url: "cpc-27/e867781", title: "Choose your path", line: "Right after the intro: one card per kind of guest, and a pointer to the Walk or Fundraise button.", Body: Paths },
   { id: "nav", url: "cpc-27-event-day/e867782", title: "Seven pages, one navigation", line: "Event Day and Get Involved on desktop; on a phone, everything folds into Explore, next to Donate.", Body: Nav },
@@ -176,7 +176,10 @@ const SCENES: { id: string; url: string; title: string; line: string; Body: () =
 ];
 const DUR = 5600;
 
-export default function CpcReel() {
+export type ReelScene = { id: string; url: string; title: string; line: string; Body: () => ReactNode };
+
+/** The frame, captions and progress dots shared by the case study reels. */
+export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
   const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
   const [held, setHeld] = useState(false);
@@ -193,28 +196,32 @@ export default function CpcReel() {
   const playing = on && !held && !still;
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % SCENES.length), DUR);
+    const t = setTimeout(() => setI((n) => (n + 1) % scenes.length), dur);
     return () => clearTimeout(t);
-  }, [playing, i]);
-  const S = SCENES[i];
+  }, [playing, i, dur, scenes.length]);
+  const S = scenes[i];
   return (
-    <div className={"cr" + (still ? " still" : "")} ref={ref} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+    <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "")} ref={ref} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
       <div className="cr-frame">
         <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/event/{S.url}</span></div>
-        <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${SCENES.length}: ${S.title}. ${S.line}`}>
+        <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${scenes.length}: ${S.title}. ${S.line}`}>
           {on && <div key={i} className="cr-scene"><S.Body /></div>}
         </div>
       </div>
       <div className="cr-foot">
         <div className="cr-cap" aria-live="polite"><b>{S.title}</b><span>{S.line}</span></div>
         <div className="cr-dots" role="group" aria-label="Scenes">
-          {SCENES.map((s, k) => (
+          {scenes.map((s, k) => (
             <button key={s.id} type="button" aria-label={s.title} aria-pressed={k === i} onClick={() => setI(k)}>
-              {k === i && playing && <i key={`${i}-run`} style={{ animationDuration: `${DUR}ms` }} />}
+              {k === i && playing && <i key={`${i}-run`} style={{ animationDuration: `${dur}ms` }} />}
             </button>
           ))}
         </div>
       </div>
     </div>
   );
+}
+
+export default function CpcReel() {
+  return <Reel scenes={SCENES} />;
 }
