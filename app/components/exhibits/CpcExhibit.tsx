@@ -3,7 +3,7 @@
 import { Bars, Count, Entrance, Goals, NextCard, Room, Step, Tile, useEx } from "./kit";
 import { CpcHero } from "../demos/Heroes2027";
 import { CpcParty, CpcPathMap } from "../demos/Recreated2027";
-import { CpcTour } from "../demos/Tour2027";
+import CpcReel from "../demos/CpcReel";
 
 const CPC = "/work/central-park-challenge";
 const N = `${CPC}/2027`;
@@ -69,9 +69,9 @@ export default function CpcExhibit() {
         </div>
       </Room>
 
-      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one site" how="Watch the tour · hover to pause"
-        intro={<p>One navigation turns the separate campaign pages into one site, with Event Day in the bar and Get Involved opening the ways to take part. On phones everything folds into Explore. Sponsorships became a page about the partners, because recognition is what they pay for.</p>}>
-        <CpcTour />
+      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one site" how="Plays on its own · hover to pause"
+        intro={<p>The finished site in six short scenes, rebuilt from the live page sources: the landing page, Choose your path, one navigation across seven campaign pages, Event Day, the sponsor page, and the FAQ that compliance and legal reviewed.</p>}>
+        <CpcReel />
       </Room>
 
       <Room id="r-impact" n={7} name="Impact" title="What the site moved"
