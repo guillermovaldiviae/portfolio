@@ -182,9 +182,11 @@ export type ReelScene = { id: string; url: string; title: string; line: string; 
 export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
   const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
-  const [held, setHeld] = useState(false);
   const [still, setStill] = useState(false);
+  const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const left = useRef(dur);
+  const lastI = useRef(0);
   useEffect(() => {
     setStill(reduced());
     const el = ref.current;
@@ -193,27 +195,36 @@ export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; d
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const playing = on && !held && !still;
+  const playing = on && !paused && !still;
   useEffect(() => {
+    // the timer resumes where it stopped, so a pause doesn't restart the scene's clock
+    if (lastI.current !== i) { lastI.current = i; left.current = dur; }
     if (!playing) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % scenes.length), dur);
-    return () => clearTimeout(t);
+    const start = Date.now();
+    const t = setTimeout(() => setI((n) => (n + 1) % scenes.length), left.current);
+    return () => { clearTimeout(t); left.current = Math.max(0, left.current - (Date.now() - start)); };
   }, [playing, i, dur, scenes.length]);
+  const pick = (k: number) => { left.current = dur; lastI.current = k; setI(k); setPaused(false); };
   const S = scenes[i];
   return (
-    <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "")} ref={ref} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+    <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "") + (paused ? " paused" : "")} ref={ref}>
       <div className="cr-frame">
         <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/event/{S.url}</span></div>
         <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${scenes.length}: ${S.title}. ${S.line}`}>
           {on && <div key={i} className="cr-scene"><S.Body /></div>}
+          {!still && (
+            <button type="button" className="cr-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+              {paused ? "▶ Play" : "❚❚ Pause"}
+            </button>
+          )}
         </div>
       </div>
       <div className="cr-foot">
         <div className="cr-cap" aria-live="polite"><b>{S.title}</b><span>{S.line}</span></div>
         <div className="cr-dots" role="group" aria-label="Scenes">
           {scenes.map((s, k) => (
-            <button key={s.id} type="button" aria-label={s.title} aria-pressed={k === i} onClick={() => setI(k)}>
-              {k === i && playing && <i key={`${i}-run`} style={{ animationDuration: `${dur}ms` }} />}
+            <button key={s.id} type="button" aria-label={s.title} aria-pressed={k === i} onClick={() => pick(k)}>
+              {k === i && on && !still && <i key={`${i}-run`} style={{ animationDuration: `${dur}ms`, animationPlayState: playing ? "running" : "paused" }} />}
             </button>
           ))}
         </div>
