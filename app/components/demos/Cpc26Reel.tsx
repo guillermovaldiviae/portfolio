@@ -15,7 +15,7 @@ const L = "/work/central-park-challenge/";
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
 /** Counts up to n once, for the 40th. */
-function CountTo({ n, delay = 600 }: { n: number; delay?: number }) {
+function CountTo({ n, delay = 300 }: { n: number; delay?: number }) {
   const [x, setX] = useState(n);
   useEffect(() => {
     if (reduced()) return;
@@ -163,7 +163,7 @@ const SCENES: ReelScene[] = [
 ];
 
 export default function Cpc26Reel() {
-  return <Reel scenes={SCENES} theme="c26" />;
+  return <Reel scenes={SCENES} theme="c26" dur={3800} />;
 }
 
 /** The opening of the case study: the 40th anniversary intro, as a still-moving cover. */
