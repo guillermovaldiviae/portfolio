@@ -221,7 +221,7 @@ function Color() {
       ))}
       <span className="t in-fade" style={{ left: "4%", top: "95%", fontSize: "1.1cqw", "--d": 9 } as CSSProperties}>So light green only draws rules, borders and underlines, never words.</span>
 
-      <T l={52} t={4} d={9}>Earlier 2027 build</T>
+      <T l={52} t={4} d={9}>Earlier build</T>
       <span className="hl in-up" style={{ ...st(52, 10, 44, 25), "--d": 10 } as CSSProperties}><span>A Day of Golf.</span><span className="lg">A Legacy of Inclusion.</span></span>
       <span className="pbtn in-up" style={{ ...st(52, 38, 13, 7), background: "#51A83F", color: "#fff", "--d": 11 } as CSSProperties}>Get Tickets</span>
       <span className="verdict in-pop" style={{ left: "67%", top: "39.5%", "--d": 12 } as CSSProperties}><i className="no">3.0:1</i>white on light green</span>
