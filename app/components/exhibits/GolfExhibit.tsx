@@ -65,7 +65,10 @@ export default function GolfExhibit() {
       </Room>
 
       <Room id="g-problem" n={2} name="Problem" title="More than a golf tournament"
-        intro={<p>The outing had always felt cut off from YAI’s mission and its other events, with a very different crowd. For 2027 the reviews pulled in two directions: leadership wanted it to feel corporate enough to sell, because many of their own contacts attend, while Comms and the CEO wanted it to finally look like YAI.</p>}>
+        intro={<>
+          <p>Before I came onto the project, the event’s pages had been built piece by piece, and it showed. Layouts were fragile or broken, sections read as walls of text, and there were accessibility gaps. Every section looked like a different page, the site lacked polish, and on phones some content disappeared entirely because of the broken styles.</p>
+          <p>The outing had also always felt cut off from YAI’s mission and its other events, with a very different crowd. For 2027 the reviews pulled in two directions: leadership wanted it to feel corporate enough to sell, because many of their own contacts attend, while Comms and the CEO wanted it to finally look like YAI.</p>
+        </>}>
         <TensionMerge />
         <Voices items={[
           { who: "Chief Administrative Officer & General Counsel", said: "Make it more of a corporate feel." },
@@ -76,34 +79,44 @@ export default function GolfExhibit() {
       </Room>
 
       <Room id="g-goal" n={3} name="Goal" title="Corporate in structure, YAI at heart"
-        intro={<p>Out of the reviews, success for 2027 came down to five things.</p>}>
+        intro={<p>The redesign set out to give the event one cohesive, more confident visual identity, so its many microsites work as one productive site. Out of the reviews, success for 2027 came down to six things.</p>}>
         <Goals items={[
-          "Feel polished enough to sell tickets and sponsorships to the executives who attend.",
+          "Make the microsites feel like one site, with one confident visual identity.",
+          "Build professional credibility for sponsorship and corporate asks, through decisions that add up.",
+          "Honor Kevin’s legacy with care. The site is the event’s main digital presence.",
           "Show the YAI community, including the people YAI supports, across the site.",
           "Celebrate DSPs as a profession, not only the year’s honorees.",
-          "Keep the event recognizable to returning guests and sponsors.",
           "Give golfers, dinner guests and sponsors each a clear path.",
         ]} />
       </Room>
 
       <Room id="g-challenge" n={4} name="Challenge" title="Many asks, one site">
         <Cards items={[
-          { label: "Two audiences", text: "Most guests are sponsors and executives. The mission is about people they rarely see at a golf course." },
-          { label: "Honoring Kevin", text: "Celebrate his legacy without the site reading like a memorial." },
-          { label: "The platform", text: "GoFundMe Pro’s fixed page blocks, no site builder, and no web team: anything beyond the stock layout, I designed and built." },
-          { label: "Three paths", text: "Golf, the DSP dinner and sponsorships each needed their own page and call to action." },
+          { label: "Many microsites, one site", text: "The event lives on separate GoFundMe Pro pages for golf, the DSP dinner and sponsorships, with fixed page blocks, no site builder and no web team. Working within those pages, I had to make them feel like one site, with smooth navigation and transitions between them." },
+          { label: "Desktop and mobile", text: "Setting a design direction that holds up on both, after earlier editions lost content on phones." },
+          { label: "Accessibility with a narrow palette", text: "Closing accessibility gaps with the colors available: mostly dark green and white, with the lighter green used sparingly." },
+          { label: "An event still being invented", text: "The DSP Awards Dinner was a new addition, conceived in real time. I designed its style and layout while the event itself was taking shape, going beyond the briefs to imagine what it could feel like, so guests would get excited about something they had never seen before." },
+          { label: "Two audiences, one legacy", text: "Most guests are sponsors and executives, and the mission is about people they rarely see at a golf course. All of it had to honor Kevin without reading like a memorial." },
         ]} />
       </Room>
 
       <Room id="g-process" n={5} name="Process" title="Corporate structure, filled with community"
-        intro={<p>Four decisions balanced the asks. The ticket section, rebuilt below, shows all of them at once.</p>}>
+        intro={<>
+          <p>I replaced the patchwork with one system, built bottom up: a small set of section patterns, styled once in CSS and reused across every section, microsite and page. In each section, the goal was the same: an attractive headline, with the key details standing out.</p>
+          <p>Seven decisions balanced the asks. The ticket section, rebuilt below, shows most of them at once.</p>
+        </>}>
         <GolfTickets />
         <Cards items={[
           { label: "5.1 · Corporate enough to sell", text: "Structure, not tone: the date, time and place up top, a price on every ticket, a full schedule and a presenting-sponsor slot." },
           { label: "5.2 · Community in", text: "Photos of the people YAI supports and the DSPs beside them, so the site looks like YAI, not just a golf course." },
           { label: "5.3 · DSPs at large", text: "A first draft read like a list of winners. The shipped section celebrates the whole profession, with “snapshots of their life.”" },
-          { label: "5.4 · Go with green", text: "Advancement asked to keep the green from past years. It now runs from the nav to the footer." },
+          { label: "5.4 · Lead with dark green", text: "Advancement asked to keep the green from past years. The system leads with the dark green, from the nav to the footer, for a clean corporate presentation that companies want to put their logo next to." },
         ]} />
+        <div style={{ marginTop: 10 }}><Cards items={[
+          { label: "5.5 · Bolder headlines", text: "Every section opens with a bold headline and puts the key details where they stand out, instead of a wall of text." },
+          { label: "5.6 · A rhythm for the scroll", text: "Alternating backgrounds make cards stand out without breaking the page’s order, and give the page a rhythm as you scroll down." },
+          { label: "5.7 · One accent, one set of styles", text: "One accent and the same CSS patterns in every section of every microsite, so the whole event reads as one site." },
+        ]} /></div>
         <Artifact title="Version 1 to version 2" taught="2026 took the dinner from a line item to its own ticket card. 2027 takes it from a ticket to a celebration.">
           <Island id="golf-compare" />
         </Artifact>
