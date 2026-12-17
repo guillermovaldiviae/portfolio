@@ -76,7 +76,7 @@ export const projects: Project[] = [
     eyebrow: "Shipped · YAI · 2025–2027",
     title: "Central Park Challenge",
     summary:
-      "UX research and redesign of the site for New York City's largest celebration of people with intellectual and developmental disabilities (I/DD). Raised $610K, with new donor revenue up 42.6%.",
+      "UX research and redesign of the 2027 site for New York City's largest celebration of people with intellectual and developmental disabilities (I/DD), built around a way in for every kind of guest.",
     lede: "Redesigning the site for New York's largest I/DD celebration around one question: how do you welcome thousands of people who come for different reasons, without sending them all through the same door?",
     link: {
       href: "https://give.yai.org/event/2027-yai-central-park-challenge/e867781",
@@ -139,6 +139,30 @@ export const projects: Project[] = [
     outcomesNote: "Event-wide results from a team effort. The website is where registration, giving, and volunteering happened.",
     next: [
       "With more time, I'd test the site with screen-reader users and self-advocates, add page-by-page analytics to see which paths lead to registration and gifts, and turn the in-code styles into a documented template so next year's site starts from a base instead of from scratch.",
+    ],
+  },
+  {
+    slug: "central-park-challenge-40th",
+    accent: "#F26322",
+    group: "Shipped at YAI",
+    type: "Website Redesign",
+    eyebrow: "Shipped · YAI · 2026",
+    title: "Central Park Challenge at 40",
+    summary: "The 40th anniversary site for New York City's largest I/DD celebration: seven campaign pages redesigned to read as one event. Raised $610K, with new donor revenue up 42.6%.",
+    lede: "Redesigning the 40th anniversary site for New York's largest I/DD celebration: seven campaign pages that had to read as one event, for everyone from sponsors to the people YAI supports.",
+    link: {
+      href: "https://give.yai.org/event/2026-yai-central-park-challenge/e725682",
+      label: "Visit the 2026 Central Park Challenge",
+    },
+    meta: [
+      { label: "Role", value: "Website lead: reviews, content, IA, design & build; sponsorship deck" },
+      { label: "Platform", value: "GoFundMe Pro (Classy), custom HTML & CSS" },
+      { label: "Reviewers", value: "People YAI supports, MarComms, executive leadership" },
+      { label: "Year", value: "2025–2026" },
+    ],
+    image: img(`${CPC}/redesign/hero-2026.jpg`, "The 2026 Central Park Challenge hero: circle-cropped event photos and rings beside a card that reads Celebrating 40 Years of Impact", "2026 landing page"),
+    background: [
+      "The Central Park Challenge is YAI's flagship event, and in 2026 it turned 40. I led the 40th anniversary site redesign end to end.",
     ],
   },
   {
