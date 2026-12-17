@@ -63,8 +63,8 @@
 .ex .col { max-width: 712px; margin: 0 auto; width: 100%; }
 .ex .entrance { display: grid; gap: 18px; }
 .ex .entrance .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.ex .entrance h1 { margin: 0; font-weight: 600; font-size: clamp(44px, 8vw, 84px); letter-spacing: -0.04em; line-height: 0.95; }
-.ex .entrance .lede { margin: 0; font-size: 20px; line-height: 1.5; color: var(--body); max-width: 40ch; text-wrap: pretty; }
+.ex .entrance h1 { margin: 0; font-weight: 600; font-size: clamp(36px, 6vw, 64px); letter-spacing: -0.04em; line-height: 0.95; }
+.ex .entrance .lede { margin: 0; font-size: 20px; line-height: 1.5; color: var(--body); max-width: 56ch; text-wrap: pretty; }
 .ex .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
 .ex .meta dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
 .ex .meta dd { margin: 0; color: var(--body); line-height: 1.45; }
@@ -76,8 +76,8 @@
 .ex .wall { display: grid; grid-template-columns: 120px 1fr; gap: 32px; align-items: start; }
 .ex .wall-no { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 2px; display: grid; gap: 2px; }
 .ex .wall-no b { color: var(--accent); font-weight: 600; font-size: 28px; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.ex .wall h3 { margin: 0 0 12px; font-weight: 600; font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
-.ex .wall p { margin: 0 0 14px; font-size: 18px; line-height: 1.65; color: var(--body); max-width: 60ch; }
+.ex .wall h3 { margin: 0 0 12px; font-weight: 600; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+.ex .wall p { margin: 0 0 14px; font-size: 18px; line-height: 1.65; color: var(--body); max-width: 76ch; }
 .ex .wall p:last-child { margin-bottom: 0; }
 .ex .jump { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
 .ex .jump:hover { border-bottom-color: var(--accent); }
@@ -482,8 +482,8 @@
 /* Opening: a title as wide as the screen, then the key visual edge to edge */
 .ex.full .entrance { max-width: none; margin: 0; display: grid; grid-template-columns: var(--cols); column-gap: 24px; row-gap: 0; padding-top: clamp(48px, 7vw, 104px); }
 .ex.full .entrance .eyebrow { grid-column: 1 / -1; margin-bottom: clamp(16px, 2vw, 28px); }
-.ex.full .entrance h1 { grid-column: 1 / -1; justify-self: start; white-space: nowrap; font-size: clamp(64px, 17vw, 320px); line-height: 0.84; letter-spacing: -0.055em; margin-left: -0.05em; }
-.ex.full .entrance .lede { grid-column: 1 / span 6; margin-top: clamp(32px, 4vw, 56px); font-size: clamp(20px, 2vw, 30px); line-height: 1.35; letter-spacing: -0.01em; max-width: 26ch; }
+.ex.full .entrance h1 { grid-column: 1 / -1; justify-self: start; font-size: clamp(40px, 5.6vw, 96px); line-height: 0.95; letter-spacing: -0.045em; margin-left: -0.03em; text-wrap: balance; }
+.ex.full .entrance .lede { grid-column: 1 / span 7; margin-top: clamp(28px, 3vw, 44px); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; letter-spacing: -0.01em; max-width: 46ch; }
 .ex.full .meta { grid-column: 8 / span 5; align-self: start; margin-top: clamp(36px, 4.4vw, 62px); grid-template-columns: 1fr 1fr; gap: 22px 24px; font-size: 14px; }
 .ex.full .cover { margin: clamp(48px, 6vw, 96px) calc(-1 * var(--gut)) 0; border: 0; border-radius: 0; }
 
@@ -494,13 +494,13 @@
 .ex.full .room > .wall { display: contents; }
 .ex.full .room > .wall > .wall-no { grid-column: 1 / span 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 92px; gap: 10px; padding-top: 6px; }
 .ex.full .wall-no b { font-size: clamp(44px, 5vw, 84px); letter-spacing: -0.05em; }
-.ex.full .room > .wall > :not(.wall-no) { grid-column: 3 / span 8; grid-row: 1; }
+.ex.full .room > .wall > :not(.wall-no) { grid-column: 3 / -1; grid-row: 1; }
 .ex.full .room > :not(.wall) { grid-column: 3 / -1; min-width: 0; } /* auto rows: several pieces stack instead of overlapping */
-.ex.full .wall h3 { font-size: clamp(36px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.04em; margin-bottom: 24px; max-width: 16ch; }
-.ex.full .wall p { font-size: clamp(17px, 1.35vw, 20px); max-width: 62ch; }
+.ex.full .wall h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px; }
+.ex.full .wall p { font-size: clamp(17px, 1.3vw, 19px); max-width: 78ch; }
 .ex.full .next-card { padding: 32px; }
 .ex.full .next-card b { font-size: 22px; letter-spacing: -0.02em; }
-.ex.full .next-card p { font-size: 17px; max-width: 62ch; }
+.ex.full .next-card p { font-size: 17px; max-width: 78ch; }
 
 /* Give 2025 pieces, scaled up for the extra room */
 .ex.full .jx { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 24px; }
@@ -541,7 +541,7 @@
 /* The collection (no numbered steps): same grid, labels in columns 1–2 */
 .ex.full .ex-body > .wall.col { max-width: none; margin: 0; display: grid; grid-template-columns: var(--cols); column-gap: 24px; padding-top: clamp(72px, 8vw, 128px); }
 .ex.full .ex-body > .wall.col > .wall-no { grid-column: 1 / span 2; }
-.ex.full .ex-body > .wall.col > :not(.wall-no) { grid-column: 3 / span 8; }
+.ex.full .ex-body > .wall.col > :not(.wall-no) { grid-column: 3 / -1; }
 .ex.full .gd-pieces { grid-template-columns: var(--cols); column-gap: 24px; row-gap: clamp(64px, 7vw, 112px); padding-block: clamp(72px, 8vw, 128px) clamp(88px, 10vw, 160px); }
 .ex.full .gd-pieces > * { grid-column: 3 / -1; min-width: 0; }
 .ex.full .gd-pieces > .gd-head { grid-column: 1 / -1; max-width: none; margin: 0; grid-template-columns: var(--cols); column-gap: 24px; }
@@ -560,16 +560,16 @@
 .ex.full .cs-next { border-top: 1px solid var(--line); padding: clamp(80px, 10vw, 160px) var(--gut) 32px; }
 .ex.full .cs-next > button { display: grid; gap: 18px; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: var(--fg); }
 .ex.full .cs-next-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.ex.full .cs-next-t { font-weight: 600; font-size: clamp(48px, 9vw, 168px); letter-spacing: -0.05em; line-height: 0.9; transition: color 200ms ease; }
+.ex.full .cs-next-t { font-weight: 600; font-size: clamp(36px, 5.6vw, 96px); letter-spacing: -0.05em; line-height: 0.9; transition: color 200ms ease; }
 .ex.full .cs-next-t i { font-style: normal; display: inline-block; transition: transform 250ms cubic-bezier(.2,.8,.2,1); }
 .ex.full .cs-next > button:hover .cs-next-t { color: var(--next); }
 .ex.full .cs-next > button:hover .cs-next-t i { transform: translateX(0.12em); }
-.ex.full .cs-next-s { font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 56ch; }
+.ex.full .cs-next-s { font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 72ch; }
 .ex.full .cs-fine { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: clamp(72px, 9vw, 140px); padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .ex.full .cs-fine .back { font-size: 12px; padding: 0; }
 
 @media (max-width: 1100px) {
-  .ex.full .entrance .lede { grid-column: 1 / -1; max-width: 34ch; }
+  .ex.full .entrance .lede { grid-column: 1 / -1; max-width: 52ch; }
   .ex.full .meta { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
   .ex.full .room > .wall > :not(.wall-no) { grid-column: 3 / -1; }
   .ex.full .bp { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; }
@@ -749,11 +749,11 @@
 }
 }
 @layer components {
-.ex .wall-p { margin: 0; padding-left: 152px; font-size: 18px; line-height: 1.65; color: var(--body); max-width: calc(60ch + 152px); }
+.ex .wall-p { margin: 0; padding-left: 152px; font-size: 18px; line-height: 1.65; color: var(--body); max-width: calc(76ch + 152px); }
 @media (max-width: 760px) { .ex .wall-p { padding-left: 0; } }
 }
 @layer components {
-.ex.full .wall-p { padding-left: 0; font-size: clamp(17px, 1.35vw, 20px); max-width: 62ch; }
+.ex.full .wall-p { padding-left: 0; font-size: clamp(17px, 1.3vw, 19px); max-width: 78ch; }
 }
 
 @layer components {
@@ -766,7 +766,7 @@
 .ex .goals span { font-size: 16px; line-height: 1.55; color: var(--fg); }
 .ex .pstep { display: grid; gap: 22px; padding-top: 40px; border-top: 1px dashed var(--line); }
 .ex .pstep:first-of-type { padding-top: 0; border-top: 0; }
-.ex .pstep-head { display: grid; gap: 12px; max-width: 68ch; }
+.ex .pstep-head { display: grid; gap: 12px; max-width: 80ch; }
 .ex .pstep-head h3 { margin: 0; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.025em; line-height: 1.15; display: flex; gap: 14px; align-items: baseline; }
 .ex .pstep-head h3 span { color: var(--accent); font-size: 0.7em; }
 .ex .pstep-head p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--body); }
@@ -777,7 +777,7 @@
 .ex .showcase { display: grid; gap: 20px; }
 .ex .sc-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
 .ex .sc-head h2 { margin: 0 0 10px; font-weight: 600; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.05; }
-.ex .sc-head p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 62ch; }
+.ex .sc-head p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 78ch; }
 .ex.full .showcase { grid-template-columns: var(--cols); column-gap: 24px; row-gap: 24px; padding-block: clamp(64px, 8vw, 120px) clamp(24px, 4vw, 56px); }
 .ex.full .showcase > .sc-lbl { grid-column: 1 / span 2; padding-top: 10px; }
 .ex.full .showcase > .sc-head { grid-column: 3 / span 8; }
