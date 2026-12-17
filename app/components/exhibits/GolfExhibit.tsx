@@ -15,19 +15,19 @@ export default function GolfExhibit() {
   return (
     <>
       <Entrance
-        eyebrow="Shipped · YAI · 2026–2027 · UX design, website redesign"
+        eyebrow="Shipped · YAI · 2026 · UX design, website redesign"
         title="Kevin Carey Legacy Golf Outing"
         lede="Making a corporate golf outing feel like part of YAI’s mission: for the people who play, the sponsors who pay, and the Direct Support Professionals the evening honors."
-        meta={[["Role", "UX/UI design & build, brand rollout across web, signage & print, sponsorships"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Methods", "Stakeholder reviews with the CEO, leadership, Advancement & Comms, reviews with people YAI supports, wireframing"], ["Timeline", "2026 launch & redesign · 2027 redesign for May 3, 2027"]]}
-        result="Four GoFundMe Pro microsites rebuilt as one site for May 3, 2027. In 2026 the site carried every ticket, dinner seat and sponsorship for an outing that beat its $125K goal."
-        cover={{ src: `${N}/landing-hero.jpg`, alt: "The 2027 golf outing hero: A Day of Golf. A Legacy of Inclusion. over a photo of golfers on the course, with the date, time and location below" }}
+        meta={[["Role", "UX/UI design & build, brand rollout across web, signage & print, sponsorships"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Methods", "Stakeholder reviews with the CEO, leadership, Advancement & Comms, reviews with people YAI supports, wireframing"], ["Timeline", "2026: launch, redesign and a second, full redesign"]]}
+        result="Four GoFundMe Pro microsites rebuilt as one site. The site carried every ticket, dinner seat and sponsorship for an outing that beat its $125K goal."
+        cover={{ src: `${N}/landing-hero.jpg`, alt: "The golf outing hero: A Day of Golf. A Legacy of Inclusion. over a photo of golfers on the course, with the date, time and location below" }}
         hero={<GolfHero />}
       />
 
 
       <Room id="g-context" n={1} name="Context" title="A golf outing renamed for a beloved CEO"
         intro={<>
-          <p>YAI renamed its annual golf outing for its former CEO, Kevin Carey, who passed away in 2025. The day ends with the DSP Awards Dinner, honoring the Direct Support Professionals Kevin championed. I designed and built the site in 2026, then redesigned it for 2027.</p>
+          <p>YAI renamed its annual golf outing for its former CEO, Kevin Carey, who passed away in 2025. The day ends with the DSP Awards Dinner, honoring the Direct Support Professionals Kevin championed. I designed, built and redesigned the site in 2026. Rain pushed the outing to May 3, 2027, which is the date you’ll see on the pages.</p>
           <p style={{ fontSize: 15, marginTop: 14 }}><a href="#g-process" className="jump" onClick={(e) => { e.preventDefault(); jump("g-process"); }}>Skip to the wireframes and the rebuilt site →</a></p>
         </>} />
 
@@ -70,13 +70,13 @@ export default function GolfExhibit() {
           { label: "5.6 · A rhythm for the scroll", text: "Alternating backgrounds make cards stand out without breaking the page’s order, and give the page a rhythm as you scroll down." },
           { label: "5.7 · One accent, one set of styles", text: "One accent and the same CSS patterns in every section of every microsite, so the whole event reads as one site." },
         ]} /></div>
-        <Artifact title="Version 1 to version 2" taught="2026 took the dinner from a line item to its own ticket card. 2027 takes it from a ticket to a celebration.">
+        <Artifact title="Version 1 to version 2" taught="The first redesign took the dinner from a line item to its own ticket card. The second takes it from a ticket to a celebration.">
           <Island id="golf-compare" />
         </Artifact>
       </Room>
 
       <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Use the site's nav · switch to Phone"
-        intro={<p>The 2027 microsites, rebuilt here from their live page sources with the same markup and CSS. The motion is added for this case study. Move between the four pages with the custom nav, the way a guest would, and switch to a phone to see the Get Involved menu.</p>}>
+        intro={<p>The four microsites, rebuilt here from their live page sources with the same markup and CSS. The motion is added for this case study. Move between the four pages with the custom nav, the way a guest would, and switch to a phone to see the Get Involved menu.</p>}>
         <KclgoSite />
       </Room>
 
@@ -86,7 +86,7 @@ export default function GolfExhibit() {
             <p>When two stakeholders want opposite things, look for what each one is really asking for. “More corporate” meant clear prices, a schedule and visible sponsors, not a colder tone, which left room for the community Comms and the CEO wanted to see.</p>
           </NextCard>
           <NextCard title="What’s next">
-            <p>After May 3, I’ll compare dinner attendance and sponsorships with 2026. Next I’d give each year’s DSP honorees a lasting page beyond the event, and find ways for the people YAI supports to take part in the day itself, not only appear in its photos.</p>
+            <p>After the outing, I’ll compare dinner attendance and sponsorships with last year’s. Next I’d give each year’s DSP honorees a lasting page beyond the event, and find ways for the people YAI supports to take part in the day itself, not only appear in its photos.</p>
           </NextCard>
         </div>
       </Room>

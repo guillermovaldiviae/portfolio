@@ -48,7 +48,7 @@ const TICKETS = [
 
 export function GolfTickets() {
   return (
-    <Shell label="The 2027 golf outing ticket section, rebuilt: the headline Drive, Chip, Putt, and See Beyond Disability above three equal cards with photos and prices (Foursome $3,750, Single Golfer $950, DSP Awards Dinner $100), then Get Tickets and Donate buttons. Numbered notes mark which parts give corporate structure and which bring in the YAI community."
+    <Shell label="The golf outing ticket section, rebuilt: the headline Drive, Chip, Putt, and See Beyond Disability above three equal cards with photos and prices (Foursome $3,750, Single Golfer $950, DSP Awards Dinner $100), then Get Tickets and Donate buttons. Numbered notes mark which parts give corporate structure and which bring in the YAI community."
       notes={<Notes groups={[
         { title: "Corporate structure", kind: "s", items: [[1, "A price on every card, so a sponsor can decide in one look"], [2, "Three equal cards: every audience gets the same weight"], [3, "Two clear actions, nothing else to click"]] },
         { title: "YAI community", kind: "c", items: [[4, "A headline about disability, not only golf"], [5, "The DSP Awards Dinner in the same row as the golf"], [6, "Photos of DSPs and real guests, not stock"]] },

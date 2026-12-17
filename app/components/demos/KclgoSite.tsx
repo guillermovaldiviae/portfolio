@@ -9,7 +9,7 @@ import { Seg, reduced } from "../exhibits/kit";
 import "./kclgo-site.css";
 import "./kclgo.css";
 
-/* The four 2027 Kevin Carey Legacy Golf Outing microsites, rebuilt from their page sources.
+/* The four Kevin Carey Legacy Golf Outing microsites, rebuilt from their page sources.
    Markup and CSS follow the live GoFundMe Pro custom blocks (kclgo-site.css is generated from them);
    the motion is added for the case study and switches off with reduced motion. */
 

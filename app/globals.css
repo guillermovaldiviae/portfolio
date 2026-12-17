@@ -123,7 +123,7 @@ body {
 .home-sub p { grid-column: 1 / span 8; margin: 0; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); }
 
 .home-sec { padding-top: clamp(72px, 10vw, 140px); }
-.home-about { grid-column: 3 / span 8; display: grid; gap: 22px; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.45; letter-spacing: -0.01em; color: #d1d1d6; }
+.home-about { grid-column: 3 / span 10; display: grid; gap: 22px; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.45; letter-spacing: -0.01em; color: #d1d1d6; }
 .home-about strong { color: #fff; font-weight: 500; }
 
 .home-foot { padding-block: clamp(96px, 12vw, 180px) 32px; }
@@ -152,8 +152,8 @@ body {
 .work-group > .home-lbl { padding: 0 0 14px; border-bottom: 1px solid var(--line); }
 .work-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 12px; align-items: start; width: 100%; padding-block: 30px; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; }
 .work-row:focus-visible { outline: 1px solid rgb(255 255 255 / 0.4); outline-offset: 4px; border-radius: 2px; }
-.work-t { grid-column: 1; grid-row: 1; font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; color: #fff; transition: color 180ms; }
-.work-s { grid-column: 1; grid-row: 2; max-width: 62ch; margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); transition: color 180ms; }
+.work-t { grid-column: 1; grid-row: 1; font-size: clamp(26px, 2.8vw, 44px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; color: #fff; transition: color 180ms; }
+.work-s { grid-column: 1; grid-row: 2; max-width: 80ch; margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); transition: color 180ms; }
 .work-k { grid-column: 2; grid-row: 1; padding-top: 0.6em; font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; transition: color 180ms; }
 .work-k i { font-style: normal; display: inline-block; transition: transform 200ms; }
 .work-row:hover .work-t, .work-row:hover .work-k { color: var(--accent); }
@@ -231,8 +231,8 @@ body {
 ::selection { background: var(--yellow); color: #0b0b0c; }
 
 /* ---------- Role line, experience, "More work" ---------- */
-.home-role { grid-column: 1 / span 8; display: grid; gap: 10px; }
-.home-sub .home-role p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--muted); max-width: 60ch; }
+.home-role { grid-column: 1 / span 10; display: grid; gap: 10px; }
+.home-sub .home-role p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--muted); max-width: 80ch; }
 .home-sub .home-role .home-role-t { font-size: clamp(20px, 1.9vw, 28px); color: #d1d1d6; letter-spacing: -0.01em; }
 .home-role-t strong { color: #fff; font-weight: 500; }
 
