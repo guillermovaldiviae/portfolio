@@ -6,6 +6,8 @@ import { GolfTickets } from "../demos/Recreated2027";
 import { GolfHero } from "../demos/Heroes2027";
 import { TensionMerge } from "../demos/Motion2027";
 import { GolfTour } from "../demos/Tour2027";
+import KclgoSite from "../demos/KclgoSite";
+import KclgoWires from "../demos/KclgoWires";
 
 const KC = "/work/kevin-carey-legacy-golf-outing";
 const N = `${KC}/2027`;
@@ -103,8 +105,10 @@ export default function GolfExhibit() {
       <Room id="g-process" n={5} name="Process" title="Corporate structure, filled with community"
         intro={<>
           <p>I replaced the patchwork with one system, built bottom up: a small set of section patterns, styled once in CSS and reused across every section, microsite and page. In each section, the goal was the same: an attractive headline, with the key details standing out.</p>
-          <p>Seven decisions balanced the asks. The ticket section, rebuilt below, shows most of them at once.</p>
+          <p>The wireframes follow that process, from the site I inherited to the system that replaced it.</p>
         </>}>
+        <KclgoWires />
+        <p className="ks-intro">Seven decisions balanced the asks. The ticket section, rebuilt below, shows most of them at once.</p>
         <GolfTickets />
         <Cards items={[
           { label: "5.1 · Corporate enough to sell", text: "Structure, not tone: the date, time and place up top, a price on every ticket, a full schedule and a presenting-sponsor slot." },
@@ -122,7 +126,12 @@ export default function GolfExhibit() {
         </Artifact>
       </Room>
 
-      <Room id="g-impact" n={6} name="Impact" title="What the 2026 site raised"
+      <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Use the site's nav · switch to Phone"
+        intro={<p>The 2027 microsites, rebuilt here from their live page sources with the same markup and CSS. The motion is added for this case study. Move between the four pages with the custom nav, the way a guest would, and switch to a phone to see the Get Involved menu.</p>}>
+        <KclgoSite />
+      </Room>
+
+      <Room id="g-impact" n={7} name="Impact" title="What the 2026 site raised"
         intro={<p>Results from 2026, a team effort. I secured all 15 sponsorships and managed logistics with the golf course and internal teams. The 2027 site launches for Monday, May 3, 2027.</p>}>
         <div className="impact">
           <Tile><GoalRing raised={131} goal={125} cap="Raised Jul–Sep 2026, beating the $125K goal" /></Tile>
@@ -136,7 +145,7 @@ export default function GolfExhibit() {
         </div>
       </Room>
 
-      <Room id="g-reflection" n={7} name="Reflection" last>
+      <Room id="g-reflection" n={8} name="Reflection" last>
         <div style={{ display: "grid", gap: 16 }}>
           <NextCard title="What I learned">
             <p>When two stakeholders want opposite things, look for what each one is really asking for. “More corporate” meant clear prices, a schedule and visible sponsors, not a colder tone, which left room for the community Comms and the CEO wanted to see.</p>
