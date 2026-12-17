@@ -182,7 +182,6 @@ export type ReelScene = { id: string; url: string; title: string; line: string; 
 export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
   const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
-  const [held, setHeld] = useState(false);
   const [still, setStill] = useState(false);
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -196,9 +195,9 @@ export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; d
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const playing = on && !held && !paused && !still;
+  const playing = on && !paused && !still;
   useEffect(() => {
-    // the timer resumes where it stopped, so a pause or hover doesn't restart the scene's clock
+    // the timer resumes where it stopped, so a pause doesn't restart the scene's clock
     if (lastI.current !== i) { lastI.current = i; left.current = dur; }
     if (!playing) return;
     const start = Date.now();
@@ -208,7 +207,7 @@ export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; d
   const pick = (k: number) => { left.current = dur; lastI.current = k; setI(k); setPaused(false); };
   const S = scenes[i];
   return (
-    <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "") + (paused ? " paused" : "")} ref={ref} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+    <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "") + (paused ? " paused" : "")} ref={ref}>
       <div className="cr-frame">
         <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/event/{S.url}</span></div>
         <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${scenes.length}: ${S.title}. ${S.line}`}>
