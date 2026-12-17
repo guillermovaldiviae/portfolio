@@ -28,12 +28,12 @@ const motionFlag = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").match
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://guillermovaldivia.com"),
-  title: "Guillermo Valdivia — UX / Product Designer",
+  title: "Guillermo Valdivia — Designer",
   description:
-    "UX and product designer in New York City (MSc HCI, UCL). Case studies in user research, information architecture, UX/UI design and accessible website redesigns for fundraising websites, campaigns and donation pages.",
+    "Designer in New York City (MSc HCI, UCL). Case studies in user research, information architecture, UX/UI design and accessible website redesigns for fundraising websites, campaigns and donation pages.",
   openGraph: {
-    title: "Guillermo Valdivia — UX / Product Designer",
-    description: "UX and product designer (MSc HCI, UCL). Case studies in user research, UX/UI design and accessible website redesigns.",
+    title: "Guillermo Valdivia — Designer",
+    description: "Designer (MSc HCI, UCL). Case studies in user research, UX/UI design and accessible website redesigns.",
     url: "https://guillermovaldivia.com",
     siteName: "Guillermo Valdivia",
     type: "website",
@@ -46,7 +46,7 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Guillermo Valdivia",
-  jobTitle: "UX / Product Designer",
+  jobTitle: "Designer",
   url: "https://guillermovaldivia.com",
   email: "mailto:guillermodvaldivia@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" },
