@@ -3,57 +3,10 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { GiveHero } from "../demos/Heroes2027";
-import { Bars, Cards, Count, Entrance, Goals, NextCard, Room, Seg, Step, Stepper, Tile, Zoom, reduced, useEx, useSeen, type StepItem } from "./kit";
+import { Artifact, Bars, Count, Entrance, Goals, NextCard, Room, Seg, Step, Tile, Zoom, reduced, useEx, useSeen } from "./kit";
 
 const GT = "/work/giving-tuesday";
 const P = `${GT}/print`;
-
-/* ================= 01 · Two donors ================= */
-
-const JOURNEYS: Record<"long" | "young", StepItem[]> = {
-  long: [
-    { when: "Monday", what: "The letter arrives", why: "Connor on the cover, the line “Be the power behind possibility,” and the navy-and-orange rings.", img: `${P}/cover.jpg`, alt: "Cover of the printed appeal: Be the power behind possibility, with Connor holding his iPad at a grocery store" },
-    { when: "Wednesday", what: "They scan the QR code", why: "The back panel asks “Be a part of the change” and sends them to yai.org/give2025.", img: `${P}/back.jpg`, alt: "Back panel of the printed appeal: Be a part of the change, make a gift today, with the yai.org/give2025 link and QR code" },
-    { when: "Same day", what: "They recognize the page", why: "The same person, circle crop, rings and colors greet them online, so the page feels like the letter in their hand.", img: `${GT}/final-story-connor.jpg`, alt: "Connor’s story module on the donate page, with the same circle crop and orange ring as the mailer" },
-  ],
-  young: [
-    { when: "Tuesday", what: "A digital appeal finds them", why: "Online outreach carries the same key visual and line as the mailer.", img: `${GT}/cover-key.jpg`, alt: "Give 2025 digital key visual: Be the power behind possibility, beside circle-framed photos" },
-    { when: "A tap later", what: "The form is right there", why: "The donation card sits above the stories, with preset amounts and a monthly option. Giving takes seconds.", img: `${GT}/final-donation-form.jpg`, alt: "Donation card with give once and monthly options and preset amounts" },
-    { when: "At the bottom", what: "A second chance to give", why: "After the stories, a closing ask with its own form means nobody has to scroll back up.", img: `${GT}/final-closing-ask.jpg`, alt: "Closing ask with a second donation form" },
-  ],
-};
-
-/** Two donors' weeks, played side by side: both end on the same page. */
-function Journey() {
-  const [ref, seen] = useSeen<HTMLDivElement>(0.35);
-  const [k, setK] = useState(0);
-  const [still, setStill] = useState(false);
-  useEffect(() => { if (reduced()) { setStill(true); setK(3); } }, []);
-  useEffect(() => {
-    if (!seen || still) return;
-    const t = setTimeout(() => setK((x) => (x + 1) % 4), k === 3 ? 3400 : 2200);
-    return () => clearTimeout(t);
-  }, [seen, k, still]);
-  const lanes: { id: "long" | "young"; name: string }[] = [{ id: "long", name: "Longtime donor, holding the mailer" }, { id: "young", name: "Younger donor, on their phone" }];
-  return (
-    <div ref={ref} className={"dj" + (k === 3 ? " meet" : "")}>
-      {lanes.map((l) => (
-        <div key={l.id} className="dj-lane">
-          <div className="lbl">{l.name}</div>
-          <ol>
-            {JOURNEYS[l.id].map((s, n) => (
-              <li key={s.what} className={n < k ? "done" : n === k ? "on" : ""}>
-                <Zoom src={s.img!} alt={s.alt ?? ""} />
-                <div><small>{s.when}</small><b>{s.what}</b><span>{s.why}</span></div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
-      <div className="dj-meet"><span>Both end on the same donation page</span></div>
-    </div>
-  );
-}
 
 /* ================= 02 · The plan ================= */
 
@@ -472,69 +425,40 @@ function Mailer() {
 
 function Impact() {
   const [ref, seen] = useSeen<HTMLDivElement>();
-  const [pct, setPct] = useState(90);
-  const [gifts, setGifts] = useState(223);
   const [young, setYoung] = useState(100);
   // The finished numbers are in the HTML; on the client they reset to zero so they can count up in view.
-  useEffect(() => { if (!reduced()) { setPct(0); setGifts(0); setYoung(0); } }, []);
+  useEffect(() => { if (!reduced()) setYoung(0); }, []);
   useEffect(() => {
     if (!seen) return;
-    if (reduced()) { setPct(90); setGifts(223); setYoung(100); return; }
+    if (reduced()) { setYoung(100); return; }
     let raf = 0, t0 = 0;
     const step = (t: number) => {
       if (!t0) t0 = t;
-      const p = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
-      setPct(Math.round(90 * e));
-      setGifts(Math.min(223, Math.floor((t - t0) / 22) * 6));
       setYoung(Math.min(100, Math.floor(((t - t0) - 300) / 18)));
-      if (p < 1 || (t - t0) < 2200) raf = requestAnimationFrame(step);
+      if ((t - t0) < 2200) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [seen]);
-  const C = 2 * Math.PI * 62;
   return (
     <div ref={ref} className="impact" id="impact">
-      <Tile>
-        <div className="ex-ringwrap">
-          <svg className="ex-ring" viewBox="0 0 150 150" role="img" aria-label="90 percent of the 300 thousand dollar goal">
-            <circle className="trk" cx="75" cy="75" r="62" />
-            <circle className="val" cx="75" cy="75" r="62" style={{ strokeDasharray: C, strokeDashoffset: seen ? C * 0.1 : C }} />
-            <text x="75" y="80" textAnchor="middle" className="tab" aria-hidden="true">{pct}%</text>
-            <text x="75" y="98" textAnchor="middle" className="rs">of goal</text>
-          </svg>
-          <div style={{ display: "grid", gap: 6 }}>
-            <Count to={270} prefix="$" suffix="K" />
-            <div className="cap">Raised toward a $300K goal</div>
-          </div>
-        </div>
-      </Tile>
-      <Tile>
-        <Count to={7.6} prefix="+" suffix="%" dec={1} />
+      <Tile wide>
+        <Count to={270} prefix="$" suffix="K" />
         <Bars rows={[{ label: "2024", w: 93, value: "$251K" }, { label: "2025", w: 100, value: "$270K", now: true }]} />
-        <div className="cap">Year over year</div>
+        <div className="cap">Raised, up 7.6% on 2024, toward a $300K goal</div>
       </Tile>
       <Tile wide>
         <div className="young-top">
           <div style={{ display: "grid", gap: 6 }}>
-            <div className="lbl" style={{ color: "var(--accent)" }}>Back to 02 · younger donors</div>
+            <div className="lbl" style={{ color: "var(--accent)" }}>Goal 1 · younger donors</div>
             <Count to={16.4} suffix="%" dec={1} />
           </div>
-          <p className="young-text">16.4% of donors were young donors, in the 30–39 age bracket or younger. There&apos;s still a ways to go in reaching younger donors, but it&apos;s a first baseline to build from.</p>
+          <p className="young-text">16.4% of donors were 39 or younger. There&apos;s still a way to go in reaching younger donors, but it&apos;s a first baseline to build from.</p>
         </div>
         <div className="dots young-dots" aria-hidden="true">
           {Array.from({ length: 100 }).map((_, i) => <i key={i} className={i >= young ? "" : i < 16 ? "y" : i === 16 ? "yp" : "on"} />)}
         </div>
         <div className="cap"><span className="key"><i />39 or younger</span><span className="key"><i className="o" />40 and older</span> · each square is 1% of donors</div>
-      </Tile>
-      <Tile wide>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
-          <Count to={223} />
-          <div className="cap">Gifts across print and digital. Each dot is one gift.</div>
-        </div>
-        <div className="dots" aria-hidden="true">
-          {Array.from({ length: 223 }).map((_, i) => <i key={i} className={i < gifts ? "on" : ""} />)}
-        </div>
       </Tile>
     </div>
   );
@@ -558,21 +482,15 @@ export default function GiveExhibit() {
 
       <Room id="r-context" n={1} name="Context" title="YAI’s end-of-year appeal"
         intro={<>
-          <p>Give 2025 was YAI’s year-end appeal, running through the most important fundraising window of the year. It told the story of assistive technology, like smart glasses, visual communication apps and medication devices, through three people YAI supports: Suzy, Connor and Leon.</p>
-          <p>As project manager, I pulled donor data from GoFundMe Pro and Salesforce with the development team, wrote the creative brief, directed copy and design with Communications, and designed the donation page.</p>
-          <p style={{ fontSize: 15, marginTop: 14 }}><a href="#r-impact" className="jump" onClick={(e) => { e.preventDefault(); jump("r-impact"); }}>Skip to the impact →</a></p>
-        </>}>
-      </Room>
+          <p>Give 2025 was YAI’s year-end appeal, telling the story of assistive technology through three people YAI supports: Suzy, Connor and Leon. As project manager I ran it from donor data to creative brief, directed copy and design, and designed the donation page.</p>
+          <p style={{ fontSize: 15, marginTop: 14 }}><a href="#r-process" className="jump" onClick={(e) => { e.preventDefault(); jump("r-process"); }}>Skip to the wireframe and the color system →</a></p>
+        </>} />
 
       <Room id="r-problem" n={2} name="Problem" title="One appeal, two very different donors"
-        intro={<>
-          <p>The appeal had always leaned on an older donor base, so the printed mailer took the front seat. In 2025, growing a younger donor base became a goal, which meant digital could no longer be an afterthought.</p>
-          <p>A younger donor expects a modern page and a quick way to give. A longtime donor holding the mailer should recognize the same campaign when they scan the QR code.</p>
-        </>}>
-        <Journey />
-      </Room>
+        intro={<p>The appeal had always leaned on older donors, so the printed mailer came first. In 2025 YAI also set out to grow a younger donor base, so digital couldn’t be an afterthought: younger donors expect a modern page and a fast way to give, while longtime donors holding the mailer had to recognize the same campaign when they scanned the QR code.</p>} />
 
-      <Room id="r-goal" n={3} name="Goal" title="One story, two ways in">
+      <Room id="r-goal" n={3} name="Goal" title="One story, two ways in"
+        intro={<p>Success came down to four things.</p>}>
         <Goals items={[
           "Reach younger donors online without leaving loyal print donors behind.",
           "Tell one story across the mailer, the digital appeal and the page, so every piece is recognizably the same campaign.",
@@ -581,42 +499,37 @@ export default function GiveExhibit() {
         ]} />
       </Room>
 
-      <Room id="r-challenge" n={4} name="Challenge" title="Many channels, one deadline">
-        <Cards items={[
-          { label: "Channels", text: "A donor might get the letter, see a digital appeal and visit the page in the same week." },
-          { label: "Data", text: "Donor segments lived in GoFundMe Pro and Salesforce, across fundraising and development teams." },
-          { label: "Teams", text: "Data, creative, copy, print and web all had to point the same way, with me coordinating." },
-          { label: "Deadline", text: "Production ran August to December for an appeal that couldn’t move." },
-        ]} />
-      </Room>
+      <Room id="r-challenge" n={4} name="Challenge" title="Many channels, one deadline"
+        intro={<p>A donor might get the letter, see a digital appeal and visit the page in the same week. Donor segments lived in two systems, GoFundMe Pro and Salesforce, across two teams. Data, creative, copy, print and web all had to point the same way, with me coordinating, on an August-to-December schedule for an appeal that couldn’t move.</p>} />
 
-      <Room id="r-process" n={5} name="Process" title="From donor data to one place to give">
+      <Room id="r-process" n={5} name="Process" title="Designing the page everything pointed to"
+        intro={<p>Every channel sent donors to one donation page, so that’s where the design work went: a wireframe that gave each section one job, and a palette where each color had one job too.</p>}>
         <div className="process">
-          <Step n="5.1" title="One story, every channel" how="Open each step · pick a channel to follow it"
-            intro={<p>I shaped donor data into one story and turned it into direction a creative team could act on. Every channel then pointed to a single place to give.</p>}>
-            <Plan />
-          </Step>
-          <Step n="5.2" title="A long page with two chances to give" how="Press any number"
+          <Step n="5.1" title="A long page with two chances to give" how="Press any number"
             intro={<p>This is the wireframe I planned the donation page from. Each numbered section had a job: the form above the stories so giving takes seconds, and a second ask at the end so nobody scrolls back up.</p>}>
             <Blueprint />
           </Step>
-          <Step n="5.3" title="Every color has one job" how="Pick a color to see where it works"
+          <Step n="5.2" title="Every color has one job" how="Pick a color to see where it works"
             intro={<p>The same palette ran through the mailer and the page. Navy anchors trust, orange carries emphasis, and black is saved for the donate button so it always stands out.</p>}>
             <System />
           </Step>
-          <Step n="5.4" title="Print to screen" how="Unfold it"
-            intro={<p>For longtime donors, the printed trifold was the front door. Same people, same circle crops, same rings and the same line online, so each piece reinforces the last.</p>}>
-            <Mailer />
-          </Step>
         </div>
+        <Artifact year="2025" title="The plan: one story, every channel" taught="Donor data shaped one story, and every channel pointed to the same page.">
+          <Plan />
+        </Artifact>
       </Room>
 
-      <Room id="r-impact" n={6} name="Impact" title="What the appeal raised"
-        intro={<p>Campaign-wide results from a team effort across print and digital, October 2025 to January 2026, plus a first look at who gave.</p>}>
+      <Room id="r-solution" n={6} name="Solution" title="One story, print to screen" how="Unfold it · pick a pair"
+        intro={<p>For longtime donors, the printed trifold was the front door. Same people, same circle crops, same rings and the same line online, so a donor could move from paper to phone without wondering if they were in the right place.</p>}>
+        <Mailer />
+      </Room>
+
+      <Room id="r-impact" n={7} name="Impact" title="What the appeal raised"
+        intro={<p>Campaign-wide results from a team effort across print and digital, October 2025 to January 2026.</p>}>
         <Impact />
       </Room>
 
-      <Room id="r-reflection" n={7} name="Reflection" last>
+      <Room id="r-reflection" n={8} name="Reflection" last>
         <div style={{ display: "grid", gap: 16 }}>
           <NextCard title="What I learned">
             <p>Consistency across channels is a design decision, not a style guide. Keeping the same people, crops and line on the mailer and the page meant a donor could move from paper to phone without wondering if they were in the right place.</p>
