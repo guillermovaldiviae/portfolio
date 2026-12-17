@@ -1,10 +1,10 @@
 // Career facts shared by the About section on the landing page and the résumé page (/cv).
 // Keep this in step with your CV and LinkedIn.
 
-export const ROLE = "UX / Product Designer";
+export const ROLE = "Designer";
 
 export const SUMMARY =
-  "UX and product designer in nonprofit development, designing fundraising websites, campaigns and donation pages. I own projects end to end, from user research and stakeholder reviews to the live build, and work across teams with senior leadership, communications and partnerships.";
+  "Designer in nonprofit development, designing fundraising websites, campaigns and donation pages. I own projects end to end, from user research and stakeholder reviews to the live build, and work across teams with senior leadership, communications and partnerships.";
 
 export type Job = { title: string; org: string; place: string; dates: string; points: string[] };
 
