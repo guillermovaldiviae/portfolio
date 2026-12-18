@@ -5,7 +5,7 @@ import SunHat from "./components/demos/SunHat";
 // The sixth card on the landing page. It has no case study: clicking it opens `exhibit` full size.
 const GD = "/work/graphic-design";
 
-export const SIGNAGE_CARD = { title: "Print & Digital Signage", year: "2026" };
+export const SIGNAGE_CARD = { title: "Print & Digital Signage", year: "2025–Present" };
 
 const poster: CollagePhoto = { src: `${GD}/poster-2026.jpg`, width: 1400, height: 1811, caption: "40th anniversary poster", alt: "2026 Central Park Challenge 40th anniversary poster: Walk. Play. Dance." };
 
