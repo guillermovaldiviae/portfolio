@@ -28,7 +28,7 @@ export default function Cpc2026Exhibit() {
       <Room id="r-problem" n={2} name="Problem" title="A site that worked but didn’t inspire"
         intro={<p>I inherited a 2025 site with a washed-out hero, seven equal links, a wall-of-text list of accessible activities and generic boilerplate. I reviewed it with people YAI supports, MarComms and executive leadership, and each group saw it differently, but the first reaction was the same: there was simply too much information. The people YAI supports found it hard to navigate, MarComms called the pages inaccessible walls of text, and leadership wanted more prominent sponsor visibility.</p>} />
 
-      <Room id="r-goal" n={3} name="Goal" title="One celebration, many ways in"
+      <Room id="r-goal" n={3} name="Goal" title="A clear way in for everyone"
         intro={<p>Five things for the 40th.</p>}>
         <Goals items={[
           "Hold one look across seven separate campaign pages.",

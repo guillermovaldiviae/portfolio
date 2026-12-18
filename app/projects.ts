@@ -150,7 +150,7 @@ export const projects: Project[] = [
     type: "Website Redesign",
     eyebrow: "Shipped · YAI · 2026",
     title: "40th Central Park Challenge",
-    summary: "The 40th anniversary site for New York City's largest I/DD celebration: seven campaign pages redesigned to read as one event. Raised $610K, with new donor revenue up 42.6%.",
+    summary: "The 40th anniversary site for New York City's largest I/DD celebration: multiple microsites redesigned to read as one event. Raised $610K, with new donor revenue up 42.6%.",
     lede: "Redesigning the 40th anniversary site for New York's largest I/DD celebration: multiple microsites that had to read as one event, for everyone from sponsors to the people YAI supports.",
     link: {
       href: "https://give.yai.org/event/2026-yai-central-park-challenge/e725682",
