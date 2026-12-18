@@ -77,6 +77,24 @@ export default function Cpc2026Exhibit() {
             <Bars rows={[{ label: "2025", w: 89, value: "3,924" }, { label: "2026", w: 100, value: "4,424", now: true }]} />
             <div className="cap">Registrations through the site, up 12.7%</div>
           </Tile>
+          <Tile>
+            <div className="lbl" style={{ color: "var(--accent)" }}>Fundraising teams</div>
+            <Count to={29.6} prefix="+" suffix="%" dec={1} />
+            <Bars rows={[{ label: "2025", w: 77, value: "135" }, { label: "2026", w: 100, value: "175", now: true }]} />
+            <div className="cap">More teams formed to fundraise together</div>
+          </Tile>
+          <Tile>
+            <div className="lbl" style={{ color: "var(--accent)" }}>Average team size</div>
+            <Count to={31.8} prefix="+" suffix="%" dec={1} />
+            <Bars rows={[{ label: "2025", w: 76, value: "10.7" }, { label: "2026", w: 100, value: "14.1", now: true }]} />
+            <div className="cap">More people on each team</div>
+          </Tile>
+          <Tile wide>
+            <div className="lbl" style={{ color: "var(--accent)" }}>Fundraising pages</div>
+            <Count to={20.7} prefix="+" suffix="%" dec={1} />
+            <Bars rows={[{ label: "2025", w: 83, value: "3,727" }, { label: "2026", w: 100, value: "4,498", now: true }]} />
+            <div className="cap">More supporters with their own page to raise money for the event</div>
+          </Tile>
           <Tile wide>
             <Count to={234} prefix="$" suffix="K" />
             <Bars rows={[{ label: "2025", w: 73, value: "$170K" }, { label: "2026", w: 100, value: "$234K", now: true }]} />
