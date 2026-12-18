@@ -28,7 +28,7 @@ Save a file and the browser updates automatically.
 | Name and its hover colors | `app/components/NameLockup.tsx` |
 | Scroll fade-in | `app/components/ScrollEffects.tsx`, `app/globals.css` |
 | Project previews | `app/components/SelectedWork.tsx` |
-| Poster & screens card (the sixth one) | `app/screens.ts` |
+| Print & Digital Signage card (the sixth one) and what opens from it | `app/screens.ts` |
 | What each moving preview plays | `app/components/WorkPreview.tsx` |
 | Interactive demos (sliders, nav demos, PainPal prototype) | `app/components/demos/` |
 | Footer time & weather | `app/components/LocalInfo.tsx` |

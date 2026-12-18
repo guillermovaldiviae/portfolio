@@ -3,11 +3,11 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import type { CollagePhoto } from "../collage";
+import type { ExhibitItem } from "../screens";
 
-// Full-screen image viewer, used by the About photos and the poster & screens card.
+// Full-screen image viewer, used by the About photos and the signage card. An item is a photo or a component.
 // Arrow keys move between images, Escape closes it.
-export default function Lightbox({ photos, index, onIndex, onClose }: { photos: CollagePhoto[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+export default function Lightbox({ photos, index, onIndex, onClose }: { photos: ExhibitItem[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const n = photos.length;
   const photo = photos[index];
@@ -35,7 +35,7 @@ export default function Lightbox({ photos, index, onIndex, onClose }: { photos: 
         <button ref={closeRef} type="button" onClick={onClose}>Close ✕</button>
       </div>
       <div className="collage-lb-body" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-        <img src={photo.src} alt={photo.alt} />
+        {"Body" in photo ? <photo.Body /> : <img src={photo.src} alt={photo.alt} />}
       </div>
       <div className="collage-lb-bar">
         <button type="button" onClick={() => onIndex((index - 1 + n) % n)}>← Prev</button>

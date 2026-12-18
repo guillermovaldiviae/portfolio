@@ -225,11 +225,11 @@ button.pv-link { padding: 0; border: 0; background: none; text-align: left; curs
 }
 
 /* Photo lightbox (components/PhotoCollage.tsx) */
-.collage-lb { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: rgb(0 0 0 / 0.92); }
+.collage-lb { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: rgb(6 6 7 / 0.97); }
 .collage-lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font-size: 12px; color: var(--muted); }
 .collage-lb-bar button { border: 1px solid rgb(255 255 255 / 0.18); background: rgb(255 255 255 / 0.06); color: #fff; border-radius: 999px; padding: 8px 15px; font-size: 13px; cursor: pointer; }
 .collage-lb-body { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0 16px; }
-.collage-lb-body img { max-width: min(1200px, 100%); max-height: 100%; object-fit: contain; border-radius: 6px; }
+.collage-lb-body > img { max-width: min(1200px, 100%); max-height: calc(100dvh - 130px); object-fit: contain; border-radius: 6px; }
 
 /* Scroll effects (components/ScrollEffects.tsx). Only active when layout.tsx adds .motion to <html>. */
 .motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 800ms ease, transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--reveal-delay, 0ms); }

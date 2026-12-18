@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "../projects";
-import { SCREENS_CARD, screens } from "../screens";
+import { SIGNAGE_CARD, exhibit, screens } from "../screens";
 import Lightbox from "./Lightbox";
 import WorkPreview from "./WorkPreview";
 
@@ -38,17 +38,17 @@ export default function SelectedWork() {
           </div>
         </article>
       ))}
-      {/* The poster and screens (app/screens.ts): opens the images instead of a case study */}
+      {/* Print & digital signage (app/screens.ts): opens the images instead of a case study */}
       <article className={"pv" + (paused ? " is-paused" : "")}>
         <button type="button" tabIndex={-1} aria-hidden="true" className="pv-link" onClick={() => setOpen(0)}>
           <WorkPreview slug="cpc-40-screens" poster={screens[0].src} paused={paused} />
         </button>
         <div className="pv-cap">
-          <h2><button ref={card} type="button" onClick={() => setOpen(0)}>{SCREENS_CARD.title}</button></h2>
-          <p>{SCREENS_CARD.year}</p>
+          <h2><button ref={card} type="button" onClick={() => setOpen(0)}>{SIGNAGE_CARD.title}</button></h2>
+          <p>{SIGNAGE_CARD.year}</p>
         </div>
       </article>
-      {open !== null && <Lightbox photos={screens} index={open} onIndex={setOpen} onClose={close} />}
+      {open !== null && <Lightbox photos={exhibit} index={open} onIndex={setOpen} onClose={close} />}
     </section>
   );
 }
