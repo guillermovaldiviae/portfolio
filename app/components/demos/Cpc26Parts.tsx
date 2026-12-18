@@ -12,15 +12,6 @@ const B = `${L}40th/`;
 
 /* ---------------- The banner: the 40th logo writes itself onto the crowd ---------------- */
 
-// Each line of the logo, as a band of the image (top and bottom in % of its height).
-const LINES: [number, number, number, number][] = [
-  // top, bottom, delay (ms), duration (ms)
-  [0, 37, 300, 1300],
-  [37, 56, 1500, 1100],
-  [56, 84, 2500, 1200],
-  [84, 100, 3600, 900],
-];
-
 export function Cpc40Banner() {
   const box = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(0);
@@ -36,14 +27,11 @@ export function Cpc40Banner() {
   const leave = () => { box.current?.style.setProperty("--mx", "0"); box.current?.style.setProperty("--my", "0"); };
   return (
     <div ref={box} className={"c40b" + (still ? " still" : "")} onMouseMove={move} onMouseLeave={leave}
-      role="img" aria-label="The YAI 40th Central Park Challenge presented by Waymo logo, written line by line over a photo of the crowd walking through Central Park.">
+      role="img" aria-label="The YAI 40th Central Park Challenge presented by Waymo logo, written in one sweep over a photo of the crowd walking through Central Park.">
       <div key={run} className="c40b-in">
         <img className="c40b-bg" src={`${B}crowd.jpg`} alt="" />
         <div className="c40b-logo">
-          {LINES.map(([t, b, dl, du], i) => (
-            <img key={i} src={`${B}logo.png`} alt="" style={{ "--t": `${t}%`, "--b": `${100 - b}%`, "--dl": `${dl}ms`, "--du": `${du}ms` } as CSSProperties} />
-          ))}
-          <i className="c40b-pen" aria-hidden="true" />
+          <img src={`${B}logo.png`} alt="" />
         </div>
       </div>
       {!still && <button type="button" className="c40b-replay" onClick={() => setRun((n) => n + 1)}>↺ Replay</button>}
