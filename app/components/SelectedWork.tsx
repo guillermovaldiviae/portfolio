@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { projects } from "../projects";
 import WorkPreview from "./WorkPreview";
 
-// The stack of project previews. Titles, years and order come from app/projects.ts;
+// The projects as a timeline, newest first. Titles, years and order come from app/projects.ts;
 // what each preview plays is set in WorkPreview.tsx.
 export default function SelectedWork() {
   const [paused, setPaused] = useState(false);
@@ -24,10 +24,13 @@ export default function SelectedWork() {
       {projects.map((p) => (
         <article key={p.slug} className={"pv" + (paused ? " is-paused" : "")}>
           <div className="pv-cap">
-            <h2><Link href={`/work/${p.slug}`}>{p.title}</Link></h2>
             <p>{p.year}</p>
+            <h2><Link href={`/work/${p.slug}`}>{p.title}</Link></h2>
           </div>
-          <WorkPreview slug={p.slug} poster={p.image?.src} paused={paused} />
+          {/* Same destination as the title, so keyboards and screen readers only meet it once */}
+          <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className="pv-link">
+            <WorkPreview slug={p.slug} poster={p.image?.src} paused={paused} />
+          </Link>
         </article>
       ))}
     </section>

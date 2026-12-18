@@ -28,7 +28,7 @@ Save a file and the browser updates automatically.
 | Résumé | replace `public/Guillermo-Valdivia-Resume.pdf` (keep the file name) |
 | Name and its hover colors | `app/components/NameLockup.tsx` |
 | Scroll fade-in | `app/components/ScrollEffects.tsx`, `app/globals.css` |
-| Project stack | `app/components/SelectedWork.tsx` |
+| Project timeline | `app/components/SelectedWork.tsx` |
 | What each moving preview plays | `app/components/WorkPreview.tsx` |
 | Interactive demos (sliders, nav demos, PainPal prototype) | `app/components/demos/` |
 | Footer time & weather | `app/components/LocalInfo.tsx` |

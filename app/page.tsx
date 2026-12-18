@@ -3,12 +3,11 @@ import LocalInfo from "./components/LocalInfo";
 import NameLockup from "./components/NameLockup";
 import NowCorner from "./components/NowCorner";
 import PhotoCollage from "./components/PhotoCollage";
-import PillNav from "./components/PillNav";
 import { ScrollReveal } from "./components/ScrollEffects";
 import SelectedWork from "./components/SelectedWork";
 import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, RESUME, ROLE } from "./content/cv";
 
-// The landing page: header, name and intro, the stack of project previews, then About.
+// The landing page: header, name and intro, the timeline of project previews, then About.
 // Layout classes live in globals.css.
 export default function Home() {
   return (
@@ -16,10 +15,14 @@ export default function Home() {
       <ScrollReveal />
 
       <header className="bar">
-        <a href="#top" className="bar-me" aria-label="Back to top">
-          <Image src="/about/avatar.jpg" alt="" width={68} height={68} priority />
-        </a>
-        <PillNav />
+        <nav className="bar-nav" aria-label="On this page">
+          <a href="#top" className="bar-me" aria-label="Back to top">
+            <Image src="/about/avatar.jpg" alt="" width={68} height={68} priority />
+          </a>
+          <a href="#projects">Work</a>
+          <a href="#about">About</a>
+          <a href="#connect">Connect</a>
+        </nav>
         <div className="bar-end">
           <NowCorner />
           <a href={RESUME} target="_blank" rel="noreferrer" className="btn-resume">Résumé</a>
