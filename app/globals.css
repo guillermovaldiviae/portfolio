@@ -139,10 +139,11 @@ body {
 .lp-hero-role { margin: 8px 0 0; font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); }
 .lp-hero-intro { justify-self: end; margin: 4px 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; color: #a3a3ab; text-wrap: pretty; }
 
-/* The stack: one moving preview per project, name and year underneath (SelectedWork.tsx + WorkPreview.tsx) */
-.lp-stack { display: grid; gap: clamp(40px, 4.6vw, 64px); scroll-margin-top: 72px; }
-.lp-stack > * { width: 100%; max-width: 760px; margin-inline: auto; }
-.lp-stack-tools { display: flex; justify-content: flex-end; margin-bottom: calc(clamp(40px, 4.6vw, 64px) * -1 + 10px); }
+/* The projects: a grid of moving previews, 3 across (2 on tablets, 1 on phones), name and year underneath
+   (SelectedWork.tsx + WorkPreview.tsx) */
+.lp-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(16px, 1.8vw, 24px); scroll-margin-top: 72px; }
+.lp-stack-tools { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-bottom: calc(clamp(28px, 3vw, 44px) * -1 + 10px); }
+.pv { min-width: 0; }
 .lp-stack-tools button { border: 0; padding: 4px 0; background: none; font-size: 13px; color: var(--muted); cursor: pointer; }
 .lp-stack-tools button:hover { color: #fff; }
 .pv-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; }
@@ -150,8 +151,6 @@ body {
 .pv-cap p { margin: 0; flex: none; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pv-link { display: block; min-width: 0; }
 .pv-link:hover .pv-media { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25); }
-.pv-cap p { margin: 0; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pv-cap h2 { margin: 2px 0 0; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
 .pv-media { min-width: 0; border-radius: 14px; overflow: hidden; background: #0f0f11; }
 .pv-media .cr { display: block; }
 .pv-media .cr-stage { max-height: none; }
@@ -169,14 +168,17 @@ body {
 .pv .ex .pph-box { max-width: none; }
 
 /* About: the statement, with the photo grid beside it (components/PhotoCollage.tsx) */
-.lp-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-top: clamp(96px, 11vw, 160px); }
-.lp-about-text { margin: 0; max-width: 56ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #d1d1d6; text-wrap: pretty; }
-.lp-thumbs { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 10px; aspect-ratio: 1; }
+.lp-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); gap: 32px clamp(32px, 5vw, 80px); align-items: center; padding-top: clamp(96px, 11vw, 160px); }
+.lp-about-text { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #d1d1d6; text-wrap: pretty; }
+/* 6 × 3, so the grid is about as tall as the text. Photos 1 and 4 are the large ones. */
+.lp-thumbs { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 8px; aspect-ratio: 2; }
 .lp-thumb { position: relative; min-width: 0; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #151517; cursor: zoom-in; }
-.lp-thumb:nth-child(1) { grid-column: span 3; grid-row: span 2; }
-.lp-thumb:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+.lp-thumb:nth-child(1) { grid-area: 1 / 1 / 3 / 4; }
+.lp-thumb:nth-child(2) { grid-area: 1 / 6; }
+.lp-thumb:nth-child(3) { grid-area: 2 / 6; }
+.lp-thumb:nth-child(4) { grid-area: 1 / 4 / 3 / 6; }
 .lp-thumb:nth-child(4) img { object-position: 18% 50%; }
-.lp-thumb:nth-child(5) { grid-column: span 2; }
+.lp-thumb:nth-child(n + 5) { grid-column: span 2; }
 .lp-thumb img { object-fit: cover; transition: opacity 200ms ease; }
 .lp-thumb:hover img { opacity: 0.8; }
 .lp-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -187,14 +189,24 @@ body {
 .lp-foot a { transition: color 180ms ease; }
 .lp-foot a:hover { color: #fff; }
 
+@media (max-width: 1000px) {
+  .lp-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-about { grid-template-columns: minmax(0, 640px); }
+  .lp-about-text { max-width: none; }
+}
 @media (max-width: 760px) {
+  .lp-stack { grid-template-columns: minmax(0, 1fr); }
   .lp-bar { padding-block: 14px; }
   .lp-bar-nav { gap: 18px; }
   .lp-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .lp-hero-name { width: 190px; min-width: 0; }
   .lp-hero-intro { justify-self: start; }
-  .lp-about { grid-template-columns: minmax(0, 1fr); }
-  .lp-thumbs { gap: 8px; }
+  /* phones: 4 × 4, so the small photos stay big enough to tap */
+  .lp-thumbs { grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; }
+  .lp-thumb:nth-child(n) { grid-area: auto; }
+  .lp-thumb:nth-child(1) { grid-area: span 2 / span 3; }
+  .lp-thumb:nth-child(4) { grid-area: span 2 / span 2; }
+  .lp-thumb:nth-child(5) { grid-area: auto / span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-media *, .pv-media *::after { animation: none !important; transition: none !important; }

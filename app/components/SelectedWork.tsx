@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { projects } from "../projects";
 import WorkPreview from "./WorkPreview";
 
-// The projects, newest first: a moving preview with its name and year underneath. Titles, years and order come from app/projects.ts;
+// The projects in a grid, newest first: a moving preview with its name and year underneath. Titles, years and order come from app/projects.ts;
 // what each preview plays is set in WorkPreview.tsx.
 export default function SelectedWork() {
   const [paused, setPaused] = useState(false);
