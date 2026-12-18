@@ -17,7 +17,6 @@ export default function Home() {
         <nav className="lp-bar-nav" aria-label="On this page">
           <a href="#projects">Work</a>
           <a href="#about">About</a>
-          <a href="#connect">Connect</a>
         </nav>
         <NowCorner />
       </header>
