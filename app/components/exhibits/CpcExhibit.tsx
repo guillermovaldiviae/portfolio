@@ -1,6 +1,6 @@
 "use client";
 
-import { Bars, Count, Entrance, Goals, NextCard, Room, Step, Tile, useEx } from "./kit";
+import { Entrance, Goals, NextCard, Room, Stats, Step, useEx } from "./kit";
 import { CpcHero } from "../demos/Heroes2027";
 import { CpcParty, CpcPathMap } from "../demos/Recreated2027";
 import CpcReel from "../demos/CpcReel";
@@ -69,24 +69,18 @@ export default function CpcExhibit() {
         </div>
       </Room>
 
-      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one site" how="Plays on its own · hover to pause"
+      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one site" how="Plays on its own"
         intro={<p>The finished site in six short scenes, rebuilt from the live page sources: the landing page, Choose your path, one navigation across seven campaign pages, Event Day, the sponsor page, and the FAQ that compliance and legal reviewed.</p>}>
         <CpcReel />
       </Room>
 
       <Room id="r-impact" n={7} name="Impact" title="What the site moved"
-        intro={<p>Results from the 2026 site, compared with 2025: the two numbers that happen on the website itself. The 2027 site will be the first to count registrations by path.</p>}>
-        <div className="impact">
-          <Tile>
-            <Count to={42.6} prefix="+" suffix="%" dec={1} />
-            <div className="cap">New donor revenue, year over year, after the website redesign, with 25.8K landing page views in 2026</div>
-          </Tile>
-          <Tile>
-            <Count to={4424} />
-            <Bars rows={[{ label: "2025", w: 89, value: "3,924" }, { label: "2026", w: 100, value: "4,424", now: true }]} />
-            <div className="cap">Registrations through the site, up 12.7%</div>
-          </Tile>
-        </div>
+        intro={<p>Results from the 2026 site, compared with 2025, limited to what happens on the website itself. The 2027 site will be the first to count registrations by path.</p>}>
+        <Stats items={[
+          { to: 42.6, prefix: "+", suffix: "%", dec: 1, label: "New donor revenue", was: "2026 vs. 2025" },
+          { to: 12.7, prefix: "+", suffix: "%", dec: 1, label: "Registrations through the site", was: "3,924 → 4,424" },
+          { to: 25.8, suffix: "K", dec: 1, label: "Landing page views", was: "2026" },
+        ]} />
       </Room>
 
       <Room id="r-reflection" n={8} name="Reflection" last>

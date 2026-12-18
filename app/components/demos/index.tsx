@@ -7,12 +7,10 @@ import CompareSwitch, { type ComparePair } from "./CompareSwitch";
 import CpcRedesign from "./CpcRedesign";
 import CpcSiteMap from "./CpcSiteMap";
 import CpcGallery from "./CpcGallery";
-import GiveTrifold from "./GiveTrifold";
 import PainPalIdentity from "./PainPalIdentity";
 import GolfNavDemo from "./GolfNavDemo";
 import PainPalPrototype from "./PainPalPrototype";
 import { PpProblem, PpResearch, PpFeatures, PpOnboarding } from "./PainPalStory";
-import { SunStory, ScreenLoop } from "./Collection";
 import CpcSignage from "./CpcSignage";
 import CpcNavMotion from "./CpcNavMotion";
 
@@ -54,7 +52,7 @@ const golfPairs: ComparePair[] = [
   },
 ];
 
-export const DEMO_IDS = ["cpc-redesign", "cpc-sitemap", "cpc-gallery", "golf-compare", "golf-nav", "painpal", "sun-story", "cpc-screens", "give-trifold", "pp-identity", "pp-problem", "pp-research", "pp-features", "pp-onboarding", "cpc-signage", "cpc-nav-motion"] as const;
+export const DEMO_IDS = ["cpc-redesign", "cpc-sitemap", "cpc-gallery", "golf-compare", "golf-nav", "painpal", "pp-identity", "pp-problem", "pp-research", "pp-features", "pp-onboarding", "cpc-signage", "cpc-nav-motion"] as const;
 export type DemoId = (typeof DEMO_IDS)[number];
 
 export default function Demo({ id }: { id: DemoId }) {
@@ -71,12 +69,6 @@ export default function Demo({ id }: { id: DemoId }) {
       return <GolfNavDemo />;
     case "painpal":
       return <PainPalPrototype />;
-    case "sun-story":
-      return <SunStory />;
-    case "cpc-screens":
-      return <ScreenLoop />;
-    case "give-trifold":
-      return <GiveTrifold />;
     case "pp-identity":
       return <PainPalIdentity />;
     case "pp-problem":

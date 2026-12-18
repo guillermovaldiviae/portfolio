@@ -31,7 +31,6 @@ export type GalleryGroup = {
 };
 
 export type Project = {
-  kind?: "case" | "collection"; // "collection" = a gallery of pieces from several projects
   group: string; // heading this project sits under in Selected Work (e.g. "Shipped at YAI")
   type: string; // what the work is, shown on the right of its row (e.g. "Event Platform")
   eyebrow: string; // small label above the title in the popup
@@ -130,7 +129,7 @@ export const projects: Project[] = [
       "I started with the content. I cataloged everything the site said, cut what was repeated or outdated, and regrouped the rest by who needed it. The 2025 nav gave every option the same weight, a row of equal links where Register and Event Details competed with Sponsorship Opportunities and Spread the Word, and regional events had no link at all. In 2026 I grouped the nav by how someone wants to get involved: Donate stays one tap away, Event Info answers \"what is this?\", and Ways to Support opens a dropdown for fundraising, volunteering, sponsoring, regional events, and spreading the word. Each visitor gets a clear direction based on their relationship to the event, and the first view stays calm, especially for the people we support with I/DD.",
       "Then I redesigned the focus areas: a hero that leads with the 40th, a donation bar with one clear action, an activities list you can scan instead of read, framed in the same ring photo collage used across the site for a consistent experience, and a volunteer section that leads with people.",
       "To hold one look across seven separate campaigns, I carried the CPC brand into custom HTML and CSS (colors, type, and buttons) and rebuilt the nav that ties the campaigns into one site. The custom sections needed images the platform's own blocks couldn't style, so I turned an unlisted campaign into a shared image library that every page pulls from, letting the site read as one event instead of seven campaigns.",
-      "The website was one part of my role. With no web team, I owned the site from first review to launch. Alongside it, I supported corporate partnerships: I built the sponsorship deck and was in the room with our Director of Advancement, who led the conversations, as we brought on Waymo, the event's first-ever presenting sponsor. I also led creative direction for the event's print pieces and on-site digital signage, working with our designers (see Beyond the Screen).",
+      "The website was one part of my role. With no web team, I owned the site from first review to launch. Alongside it, I supported corporate partnerships: I built the sponsorship deck and was in the room with our Director of Advancement, who led the conversations, as we brought on Waymo, the event's first-ever presenting sponsor. I also led creative direction for the event's print pieces and on-site digital signage, working with our designers.",
     ],
     outcomes: [
       { value: "$610K", label: "Raised, 98% of the $625K goal and up 7.6% from $567K in 2025" },
@@ -284,11 +283,6 @@ export const projects: Project[] = [
     ],
     process: [
       {
-        title: "One look, print to screen",
-        note: "Unfold the printed appeal · then compare it with the page",
-        demo: "give-trifold",
-      },
-      {
         title: "Campaign flow",
         note: "From donor data to one place to give",
         cols: 1,
@@ -413,54 +407,6 @@ export const projects: Project[] = [
     sources: [
       { label: "Goldberg & McGee (2011), Pain as a global public health priority, BMC Public Health", href: "https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-11-770" },
       { label: "On the economic and social burden of chronic pain (PubMed)", href: "https://pubmed.ncbi.nlm.nih.gov/27418853/" },
-    ],
-  },
-  {
-    kind: "collection",
-    slug: "print-signage-graphic-design",
-    year: "2023–2026",
-    accent: "#F2C230",
-    group: "Other work",
-    type: "View Collection",
-    eyebrow: "Collection · 2023–2026",
-    title: "Print, Signage & Graphic Design",
-    summary: "Merchandise, posters, wayfinding and signage for YAI's events, including a sun drawn by an artist with I/DD and worn across Central Park.",
-    lede: "The offline half of the work, led by a hat: a sun drawn by an artist with I/DD, brought to life as merchandise and worn across Central Park.",
-    meta: [
-      { label: "Role", value: "Design, creative & copy direction" },
-      { label: "Collaborators", value: "YAI Arts artists, graphic designers, MarComms" },
-      { label: "Formats", value: "Merchandise, print, wayfinding, on-screen" },
-      { label: "Years", value: "2023–2026" },
-    ],
-    background: [
-      "YAI exists to support people with intellectual and developmental disabilities, so the strongest design move is often to step back and let their work lead. The sun hat does exactly that. The rest of the pieces apply the same thinking as the websites: know who's looking, give them one clear thing to do, and keep everything in the same visual language.",
-    ],
-    workLabel: "Selected Pieces",
-    work: [
-      {
-        title: "The sun hat",
-        note: "Central Park Challenge · 2023",
-        cols: 1,
-        impact: "People with I/DD are too often overlooked. In my time at YAI, I've seen so much talent go unnoticed simply because someone is neurodiverse or communicates differently. This sun was drawn by an artist with I/DD from YAI Arts, YAI's studio for neurodiverse artists, and the hat was a way to put that talent on display. It was always there; I just helped bring it into the spotlight, keeping his linework, adding color from the event palette, and adapting it for embroidery. To produce the hats, I worked with Spectrum Designs, a custom apparel company that employs people with autism and shares our mission of building more inclusive spaces, so the hat was made by our community as well as for it. Worn across Central Park by participants, it put his art on the heads of the people who came to celebrate his community.",
-        demo: "sun-story",
-      },
-      {
-        title: "Poster & wayfinding",
-        note: "Central Park Challenge · 2026",
-        cols: 2,
-        impact: "The poster puts the date, the place, and one call to action (free registration) on a single page, promoting a year with 4,424 registrants, up 12.7%. On the day, the booth map and directory groups 49 numbered locations into color-coded themes, with a QR code to download a copy, so attendees could find activities, restrooms, and the accessible ramp on their own.",
-        items: [
-          img(`${GD}/poster-2026.jpg`, "2026 Central Park Challenge 40th anniversary poster: Walk. Play. Dance.", "40th anniversary poster"),
-          img(`${GD}/booth-map.jpg`, "Booth map and directory with 49 numbered locations grouped by theme", "Booth map & directory"),
-        ],
-      },
-      {
-        title: "On-site digital signage",
-        note: "Central Park Challenge · 2026",
-        cols: 1,
-        impact: "Looping on 10-foot-plus screens around the event, these designs carried the day's advocacy message and a donate QR code, so event-day attention could turn into gifts.",
-        demo: "cpc-screens",
-      },
     ],
   },
 ];

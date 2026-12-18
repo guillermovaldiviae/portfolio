@@ -2,8 +2,9 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import GiveReel from "../demos/GiveReel";
 import { GiveHero } from "../demos/Heroes2027";
-import { Artifact, Bars, Count, Entrance, Goals, NextCard, Room, Seg, Step, Tile, Zoom, reduced, useEx, useSeen } from "./kit";
+import { Artifact, Count, Entrance, Goals, NextCard, reduced, Room, Seg, Stats, Step, useEx, useSeen, Zoom } from "./kit";
 
 const GT = "/work/giving-tuesday";
 const P = `${GT}/print`;
@@ -366,114 +367,6 @@ function System() {
   );
 }
 
-/* ================= 05 · The mailer ================= */
-
-const FOLD_NOTES = ["The appeal arrives folded, with Connor on the cover.", "Opening the cover reveals the letter from leadership.", "Inside, three stories side by side: Suzy, Connor, and Leon.", "The outside: letter flap, the ask with a QR code to the donate page, and the cover."];
-const PAIRS = [
-  { label: "Cover → hero", p: `${P}/cover.jpg`, w: `${GT}/cover-key.jpg`, n: "The same headline, the same people, and the same ring motif open both the mailer and the campaign’s digital key visual." },
-  { label: "Story → story module", p: `${P}/connor.jpg`, w: `${GT}/final-story-connor.jpg`, n: "Connor’s story keeps its circle crop, orange ring, and pull quote online, so a donor who read the letter recognizes him on the page." },
-  { label: "Ask → donation card", p: `${P}/back.jpg`, w: `${GT}/final-donation-form.jpg`, n: "Both lead with the same line, “Be a part of the change.” In print, a QR code sends readers to yai.org/give2025; online, that ask becomes a donation card with preset amounts and a monthly option, placed above the stories." },
-  { label: "Letter → closing ask", p: `${P}/letter.jpg`, w: `${GT}/final-closing-ask.jpg`, n: "The letter closes with a personal ask; the page closes the same way, with a second donation form so no one has to scroll back up." },
-];
-
-function Mailer() {
-  const [st, setSt] = useState(0);
-  const [prev, setPrev] = useState(0);
-  const [pair, setPair] = useState(0);
-  const go = (s: number) => { setPrev(st); setSt(s); };
-  const opening = st > prev;
-  const ease = "transform 800ms cubic-bezier(.3,.7,.2,1)";
-  const pr = PAIRS[pair];
-  return (
-    <div className="tri">
-      <Seg label="Printed appeal" value={st} onChange={go} items={["1 · Cover", "2 · Open the cover", "3 · Unfold", "4 · Flip to the back"].map((l, i) => ({ id: i, label: l }))} />
-      <div className="tri-stage">
-        <div className="tri-persp">
-          <div className="sheet" style={{ transform: `rotateY(${st === 3 ? 180 : 0}deg)` }}>
-            <div className="pnl mid">
-              <img className="f" src={`${P}/connor.jpg`} alt={st === 3 ? "" : "Inside panel: Connor Shea's story of shopping with a video visual scene display"} />
-              <img className="b" src={`${P}/back.jpg`} alt={st === 3 ? "Back panel: Be a part of the change, make a gift today, with the yai.org/give2025 link and QR code" : ""} />
-            </div>
-            <div className="pnl right" style={{ transform: `translateZ(1px) rotateY(${st <= 1 ? -180 : 0}deg)`, transition: `${ease} ${opening ? 350 : 0}ms` }}>
-              <img className="f" src={`${P}/leon.jpg`} alt="Inside panel: Leon Owens and the PillDrill medication system" />
-              <img className="b" src={`${P}/letter.jpg`} alt="Inside flap: a letter from YAI's acting CEO and a quote from a parent" />
-            </div>
-            <div className="pnl left" style={{ transform: `translateZ(2px) rotateY(${st === 0 ? 180 : 0}deg)`, transition: `${ease} ${opening ? 0 : 350}ms` }}>
-              <img className="f" src={`${P}/suzy.jpg`} alt="Inside panel: Suzy McCabe and her Meta glasses" />
-              <img className="b" src={`${P}/cover.jpg`} alt="Cover: Be the power behind possibility, with Connor holding his iPad at a grocery store" />
-            </div>
-          </div>
-        </div>
-        <button type="button" className="tri-next" onClick={() => go((st + 1) % 4)}>{st < 3 ? "Next →" : "↺ Fold it up"}</button>
-      </div>
-      <p className="tri-note" aria-live="polite">{FOLD_NOTES[st]}</p>
-
-      <div className="pairs">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}><b style={{ fontWeight: 500 }}>Same story, print to screen</b><span className="fine">Pick a pair</span></div>
-        <Seg label="Print and web pairs" value={pair} onChange={setPair} items={PAIRS.map((x, i) => ({ id: i, label: x.label }))} />
-        <div className="ps">
-          <figure><Zoom src={pr.p} alt="Printed appeal panel" className="print" /><figcaption>Print</figcaption></figure>
-          <figure><Zoom src={pr.w} alt="Matching section of the donate page" className="web" /><figcaption>Web</figcaption></figure>
-        </div>
-        <p className="ps-note" aria-live="polite">{pr.n}</p>
-      </div>
-    </div>
-  );
-}
-
-/* ================= 06 · The impact ================= */
-
-function Impact() {
-  const [ref, seen] = useSeen<HTMLDivElement>();
-  const [young, setYoung] = useState(100);
-  // The finished numbers are in the HTML; on the client they reset to zero so they can count up in view.
-  useEffect(() => { if (!reduced()) setYoung(0); }, []);
-  useEffect(() => {
-    if (!seen) return;
-    if (reduced()) { setYoung(100); return; }
-    let raf = 0, t0 = 0;
-    const step = (t: number) => {
-      if (!t0) t0 = t;
-      setYoung(Math.min(100, Math.floor(((t - t0) - 300) / 18)));
-      if ((t - t0) < 2200) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [seen]);
-  return (
-    <div ref={ref} className="impact" id="impact">
-      <Tile wide>
-        <Count to={270} prefix="$" suffix="K" />
-        <Bars rows={[{ label: "2024", w: 93, value: "$251K" }, { label: "2025", w: 100, value: "$270K", now: true }]} />
-        <div className="cap">Raised, up 7.6% on 2024, toward a $300K goal</div>
-      </Tile>
-      <Tile>
-        <div className="lbl" style={{ color: "var(--accent)" }}>Conversion rate</div>
-        <Count to={17.2} prefix="+" suffix="%" dec={1} />
-        <div className="cap">Increase in the share of site visitors who donated, compared with the 2024 appeal</div>
-      </Tile>
-      <Tile>
-        <div className="lbl" style={{ color: "var(--accent)" }}>Recurring giving</div>
-        <Count to={4.43} prefix="+" suffix="%" dec={2} />
-        <div className="cap">Increase in donors who chose a recurring donation plan, compared with the 2024 appeal</div>
-      </Tile>
-      <Tile wide>
-        <div className="young-top">
-          <div style={{ display: "grid", gap: 6 }}>
-            <div className="lbl" style={{ color: "var(--accent)" }}>Goal 1 · younger donors</div>
-            <Count to={16.4} suffix="%" dec={1} />
-          </div>
-          <p className="young-text">16.4% of donors were 39 or younger. There&apos;s still a way to go in reaching younger donors, but it&apos;s a first baseline to build from.</p>
-        </div>
-        <div className="dots young-dots" aria-hidden="true">
-          {Array.from({ length: 100 }).map((_, i) => <i key={i} className={i >= young ? "" : i < 16 ? "y" : i === 16 ? "yp" : "on"} />)}
-        </div>
-        <div className="cap"><span className="key"><i />39 or younger</span><span className="key"><i className="o" />40 and older</span> · each square is 1% of donors</div>
-      </Tile>
-    </div>
-  );
-}
-
 /* ================= The exhibit ================= */
 
 export default function GiveExhibit() {
@@ -529,14 +422,19 @@ export default function GiveExhibit() {
         </Artifact>
       </Room>
 
-      <Room id="r-solution" n={6} name="Solution" title="One story, print to screen" how="Unfold it · pick a pair"
-        intro={<p>For longtime donors, the printed trifold was the front door. Same people, same circle crops, same rings and the same line online, so a donor could move from paper to phone without wondering if they were in the right place.</p>}>
-        <Mailer />
+      <Room id="r-solution" n={6} name="Solution" title="One page, one story" how="Plays on its own"
+        intro={<p>The finished donation page in four short scenes, rebuilt from the live page: progress toward the goal, a form above the stories, three people in their own color bands, and a second ask at the end. The printed trifold used the same people, circles and headline, so a donor scanning its QR code landed somewhere familiar.</p>}>
+        <GiveReel />
       </Room>
 
       <Room id="r-impact" n={7} name="Impact" title="What the appeal raised"
         intro={<p>Campaign-wide results from a team effort across print and digital, October 2025 to January 2026.</p>}>
-        <Impact />
+        <Stats items={[
+          { to: 270, prefix: "$", suffix: "K", label: "Raised, up 7.6%", was: "2024: $251K" },
+          { to: 17.2, prefix: "+", suffix: "%", dec: 1, label: "Conversion rate: visitors who donated", was: "vs. the 2024 appeal" },
+          { to: 4.43, prefix: "+", suffix: "%", dec: 2, label: "Donors choosing a recurring plan", was: "vs. the 2024 appeal" },
+          { to: 16.4, suffix: "%", dec: 1, label: "Donors 39 or younger", was: "A first baseline" },
+        ]} />
       </Room>
 
       <Room id="r-reflection" n={8} name="Reflection" last>

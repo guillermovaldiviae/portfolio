@@ -7,7 +7,7 @@ import "./cpcreel.css";
 
 /* A short reel of the 2027 Central Park Challenge site's key features. Each scene is a snippet rebuilt
    from the live GoFundMe Pro page sources (same copy, colors and shapes), not a screenshot.
-   It plays on its own; hovering pauses it. */
+   It plays on its own; the Pause button stops it. */
 
 const A = "https://assets.classy.org/38764336/";
 const L = "/work/central-park-challenge/";
@@ -176,11 +176,12 @@ export const SCENES: ReelScene[] = [
 ];
 const DUR = 5600;
 
-export type ReelScene = { id: string; url: string; title: string; line: string; Body: () => ReactNode };
+export type ReelScene = { id: string; url: string; title: string; line: string; Body: () => ReactNode; dur?: number };
 
 /** The frame, captions and progress dots shared by the case study reels. */
-export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
+export function Reel({ scenes, dur: base = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
   const [i, setI] = useState(0);
+  const dur = scenes[i].dur ?? base; // a scene can ask for more or less time
   const [on, setOn] = useState(false);
   const [still, setStill] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -204,12 +205,12 @@ export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; d
     const t = setTimeout(() => setI((n) => (n + 1) % scenes.length), left.current);
     return () => { clearTimeout(t); left.current = Math.max(0, left.current - (Date.now() - start)); };
   }, [playing, i, dur, scenes.length]);
-  const pick = (k: number) => { left.current = dur; lastI.current = k; setI(k); setPaused(false); };
+  const pick = (k: number) => { left.current = scenes[k].dur ?? base; lastI.current = k; setI(k); setPaused(false); };
   const S = scenes[i];
   return (
     <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "") + (paused ? " paused" : "")} ref={ref}>
       <div className="cr-frame">
-        <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/event/{S.url}</span></div>
+        <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/{S.url.startsWith("campaign/") ? "" : "event/"}{S.url}</span></div>
         <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${scenes.length}: ${S.title}. ${S.line}`}>
           {on && <div key={i} className="cr-scene"><S.Body /></div>}
           {!still && (
