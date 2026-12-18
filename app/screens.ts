@@ -4,7 +4,7 @@ import type { CollagePhoto } from "./collage";
 // It has no case study; clicking it opens these images full size.
 const GD = "/work/graphic-design";
 
-export const SCREENS_CARD = { title: "CPC 40 Poster & Digital Screens", year: "2026" };
+export const SCREENS_CARD = { title: "Print & Digital Signage", year: "2026" };
 
 export const screens: CollagePhoto[] = [
   { src: `${GD}/screen-hero.jpg`, width: 1152, height: 512, caption: "Opening screen", alt: "YAI 40th Central Park Challenge, presented by Waymo, over the crowd" },

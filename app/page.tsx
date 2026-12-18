@@ -29,7 +29,7 @@ export default function Home() {
             <p className="lp-hero-role">{ROLE}</p>
           </div>
           <p className="lp-hero-intro">
-            Currently designing fundraising websites, campaigns and donation pages at YAI, a New York nonprofit supporting people with intellectual and developmental disabilities. MSc in Human-Computer Interaction, UCL.
+            Currently designing fundraising websites, campaigns and donation pages at YAI, a New York nonprofit supporting people with intellectual and developmental disabilities.
           </p>
         </section>
 

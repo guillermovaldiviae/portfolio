@@ -138,7 +138,7 @@ body {
 .lp-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); align-items: start; padding-block: 24px clamp(20px, 2.4vw, 36px); }
 .lp-hero-name { width: 90%; }
 .lp-hero-role { margin: 8px 0 0; font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); }
-.lp-hero-intro { grid-column: span 2; margin: 2px 0 0; font-size: clamp(16px, 1.3vw, 26px); line-height: 1.5; color: #a3a3ab; text-wrap: balance; } /* two even lines */
+.lp-hero-intro { grid-column: span 2; margin: 2px 0 0; font-size: clamp(18px, 1.65vw, 33px); line-height: 1.35; letter-spacing: -0.01em; color: #a3a3ab; text-wrap: balance; } /* two even lines */
 
 /* The projects: a grid of moving previews, 3 across (2 on tablets, 1 on phones), name and year underneath
    (SelectedWork.tsx + WorkPreview.tsx) */
