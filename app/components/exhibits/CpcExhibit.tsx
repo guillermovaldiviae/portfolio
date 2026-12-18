@@ -54,13 +54,13 @@ export default function CpcExhibit() {
           <Step n="5.1" title="Choose your path"
             intro={<>
               <p>“Choose your path” started as a separate registration hub: its own microsite, with a link in the navigation bar. Building it, I realized it could be condensed and put on the landing page, so it became one of the first things you see after a short explanation of the event.</p>
-              <p>From there, each guest picks the option that fits who they are. Walkers and fundraisers use GoFundMe Pro’s native registration; people YAI supports, volunteers and Junior Racers get short forms that collect only what each group needs. That segmentation tells YAI who is coming and how, and should cut the logistics costs tied to attendance.</p>
+              <p>From there, each guest picks the option that fits who they are. Walkers and fundraisers use GoFundMe Pro’s native registration; people YAI supports, volunteers and Junior Racers get short forms that collect only what each group needs. That segmentation tells YAI who is coming and should cut the logistics costs tied to attendance.</p>
             </>}>
             <CpcPathMap />
           </Step>
 
           <Step n="5.2" title="Make it a party, keep it readable"
-            intro={<p>An early Event Day page was clean but not fun enough for what is, after all, a party. I retired the old ring crop for rounded, overlapping photos, used more of them, and fixed a contrast problem a person YAI supports caught: white text on sky blue.</p>}>
+            intro={<p>An early Volunteer page was clean but not fun enough for what is, after all, a party. I retired the old ring crop for rounded, overlapping photos, used more of them, and fixed a contrast problem a person YAI supports caught: white text on sky blue.</p>}>
             <CpcParty />
           </Step>
 
@@ -70,7 +70,7 @@ export default function CpcExhibit() {
       </Room>
 
       <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one site" how="Plays on its own"
-        intro={<p>The finished site in six short scenes, rebuilt from the live page sources: the landing page, Choose your path, one navigation across seven campaign pages, Event Day, the sponsor page, and the FAQ that compliance and legal reviewed.</p>}>
+        intro={<p>Scenes from the finished site, rebuilt from the live page sources: the landing page, the registration paths, and the navigation across the campaign pages.</p>}>
         <CpcReel />
       </Room>
 

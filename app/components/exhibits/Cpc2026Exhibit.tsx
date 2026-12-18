@@ -13,7 +13,7 @@ export default function Cpc2026Exhibit() {
       <Entrance
         eyebrow="Shipped · YAI · 2026 · UX design, website redesign"
         title="40th Central Park Challenge"
-        lede="Redesigning the 40th anniversary site for New York’s largest I/DD celebration: seven campaign pages that had to read as one event, for everyone from sponsors to the people YAI supports."
+        lede="Redesigning the 40th anniversary site for New York’s largest I/DD celebration: multiple microsites that had to read as one event, for everyone from sponsors to the people YAI supports."
         meta={[["Role", "Website lead: reviews, content, information architecture, design and HTML & CSS build; sponsorship deck"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Reviewers", "People YAI supports, MarComms, executive leadership"], ["Timeline", "2025–2026 · event on May 30, 2026"]]}
         result="$610K raised for the 40th, 98% of the goal. Registrations up 12.7% and new donor revenue up 42.6% on 2025."
         hero={<Cpc40Banner />}
@@ -21,12 +21,12 @@ export default function Cpc2026Exhibit() {
 
       <Room id="r-context" n={1} name="Context" title="New York’s largest I/DD celebration turns 40"
         intro={<>
-          <p>The Central Park Challenge is YAI’s flagship event, and in 2026 it turned 40. The website is where nearly all of it begins, for corporate sponsors, first-time volunteers, fundraisers, families and the people YAI supports. With no web team, I led the redesign end to end, from the first review to launch.</p>
+          <p>The Central Park Challenge is YAI’s flagship event, and on May 30, 2026, it turned 40. The website is where nearly all of it begins, for corporate sponsors, first-time volunteers, fundraisers, families and the people YAI supports. With no web team, I led the redesign end to end, from the first review to launch.</p>
           <p style={{ fontSize: 15, marginTop: 14 }}><a href="#r-process" className="jump" onClick={(e) => { e.preventDefault(); jump("r-process"); }}>Skip to the nav, the redesign and the finished site →</a></p>
         </>} />
 
       <Room id="r-problem" n={2} name="Problem" title="A site that worked but didn’t inspire"
-        intro={<p>I inherited a 2025 site with a washed-out hero, seven equal links, a wall-of-text list of accessible activities and generic boilerplate. I reviewed it with people YAI supports, MarComms and executive leadership, and each group saw it differently, but the first reaction was the same: there was simply too much information. People YAI supports found it hard to find the one thing they came for, MarComms called the pages walls of text that weren’t accessible enough, and leadership wanted sponsors to be far more visible.</p>} />
+        intro={<p>I inherited a 2025 site with a washed-out hero, seven equal links, a wall-of-text list of accessible activities and generic boilerplate. I reviewed it with people YAI supports, MarComms and executive leadership, and each group saw it differently, but the first reaction was the same: there was simply too much information. The people YAI supports found it hard to navigate, MarComms called the pages inaccessible walls of text, and leadership wanted more prominent sponsor visibility.</p>} />
 
       <Room id="r-goal" n={3} name="Goal" title="One celebration, many ways in"
         intro={<p>Five things for the 40th.</p>}>
@@ -40,17 +40,17 @@ export default function Cpc2026Exhibit() {
       </Room>
 
       <Room id="r-challenge" n={4} name="Challenge" title="Fixed blocks, seven campaigns, one date"
-        intro={<p>GoFundMe Pro builds pages from fixed, modular blocks, so content stacks up section after section and every audience lands on the same long page. The event lived on seven separate campaigns, Classy’s own Register button couldn’t be changed, only what sits around it in an HTML block, my custom sections needed images the platform’s blocks couldn’t style, and there was no site builder, no web team and a date that couldn’t move: the 40th anniversary.</p>} />
+        intro={<p>GoFundMe Pro builds pages from fixed, modular blocks, so content stacks up section after section and every audience lands on the same long page. The event lived on seven separate Classy campaigns, the native Register button couldn’t be changed, my custom sections needed images the platform’s blocks couldn’t style, and there was no site builder, no web team and a date that couldn’t move: the 40th anniversary.</p>} />
 
       <Room id="r-process" n={5} name="Process" title="From reviews to the live build"
-        intro={<p>Before designing anything, I cataloged everything the site said, cut what was repeated or outdated, and regrouped the rest by who needed it. Then I worked section by section, from lo-fi wireframes to mid-fi mockups to the live build, with one test for every decision: could the site hold a single look across every page, serve every audience, and still celebrate the 40th?</p>}>
+        intro={<p>The reviews pointed to the same fix: say less, and organize it better. So I started with the content, cutting what was repeated or outdated and regrouping the rest by who needed it. Then I took each section from wireframe to mockup to live build, checking that it fit one look, worked for every audience, and celebrated the 40th.</p>}>
         <div className="process">
           <Step n="5.1" title="A nav organized by how people get involved"
-            intro={<p>The 2025 nav gave every option the same weight: Register and Event Details competed with Sponsorship Opportunities and Spread the Word, and regional events had no link at all. For the people YAI supports, seven equal links became three choices: Donate stays one tap away, Event Info answers “what is this?”, and Ways to Support groups fundraising, volunteering, sponsoring, regional events and spreading the word in one menu.</p>}>
+            intro={<p>In 2025, seven equal links competed for attention. I regrouped them into three clear choices based on how people want to get involved, so every visitor, especially the people YAI supports, has less to sort through.</p>}>
             <NavShift />
           </Step>
           <Step n="5.2" title="Design elements: color, rings and crops"
-            intro={<p>One look for seven campaigns, carried in custom HTML and CSS. Each color has a job, every photo sits in a circle crop with an orange, gold or sky ring nearby, and sections are short and scannable, with alt text on every image. For leadership, the presenting sponsor moved into the hero lockup, and Sponsorships became its own page.</p>}>
+            intro={<p>One look for the entire campaign, carried in custom HTML and CSS. Each color has a job, every photo sits in a circle crop with an orange, gold or sky ring nearby, and sections are short and scannable, with alt text on every image. For leadership, the presenting sponsor moved into the hero lockup, and Sponsorships became its own page.</p>}>
             <Cpc26System />
           </Step>
           <Step n="5.3" title="Working within the platform" how="Pick a photo · gallery → image address → live page"
@@ -60,7 +60,7 @@ export default function Cpc2026Exhibit() {
         </div>
       </Room>
 
-      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one celebration" how="Plays on its own"
+      <Room id="r-solution" n={6} name="Solution" title="Multiple objectives, one celebration" how="Plays on its own"
         intro={<p>The finished 40th anniversary site in six short scenes, rebuilt from the live page sources: the landing hero, the new nav, the activities, the Fundraise page, regional events and the presenting sponsor.</p>}>
         <Cpc26Reel />
       </Room>
