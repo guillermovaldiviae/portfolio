@@ -14,7 +14,7 @@ export default function Cpc2026Exhibit() {
         eyebrow="Shipped · YAI · 2026 · UX design, website redesign"
         title="40th Central Park Challenge"
         lede="Redesigning the 40th anniversary site for New York’s largest I/DD celebration: multiple microsites that had to read as one event, for everyone from sponsors to the people YAI supports."
-        meta={[["Role", "Website lead: reviews, content, information architecture, design and HTML & CSS build; sponsorship deck"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Reviewers", "People YAI supports, MarComms, executive leadership"], ["Timeline", "2025–2026 · event on May 30, 2026"]]}
+        meta={[["Role", "Website lead: reviews, content, information architecture, design and HTML & CSS build; sponsorship deck"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Reviewers", "People YAI supports, MarComms, executive leadership"], ["Timeline", "January–May 2026"]]}
         result="$610K raised for the 40th, 98% of the goal. Registrations up 12.7% and new donor revenue up 42.6% on 2025."
         hero={<Cpc40Banner />}
       />
