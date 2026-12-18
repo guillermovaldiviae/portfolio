@@ -18,7 +18,7 @@ export default function GolfExhibit() {
         eyebrow="Shipped · YAI · 2026 · UX design, website redesign"
         title="Kevin Carey Legacy Golf Outing"
         lede="Reimagining a corporate golf outing to feel closer to YAI’s mission and community: a place to recognize sponsors while celebrating Direct Support Professionals, the heart of YAI’s work."
-        meta={[["Role", "UX/UI design & build, brand rollout across web, signage & print, sponsorships"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Methods", "Stakeholder reviews with the CEO, leadership, Advancement & Comms, reviews with people YAI supports, wireframing"], ["Timeline", "2026: launch, redesign and a second, full redesign"]]}
+        meta={[["Role", "UX/UI design & build, brand rollout across web, signage & print, sponsorships"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Methods", "Stakeholder reviews with the CEO, leadership, Advancement & Comms, reviews with people YAI supports, wireframing"], ["Timeline", "May–September 2026"]]}
         result="Four GoFundMe Pro microsites rebuilt as one site. The site carried every ticket, dinner seat and sponsorship for an outing that beat its $125K goal."
         cover={{ src: `${N}/landing-hero.jpg`, alt: "The golf outing hero: A Day of Golf. A Legacy of Inclusion. over a photo of golfers on the course, with the date, time and location below" }}
         hero={<GolfHero />}

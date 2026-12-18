@@ -377,7 +377,7 @@ export default function GiveExhibit() {
         eyebrow="Shipped · YAI · 2025 · UX design, campaign & donation page"
         title="Give 2025"
         lede="Managing YAI's end-of-year appeal across data, creative, print, and web so it told one story everywhere, and designing the donation page it all pointed to."
-        meta={[["Role", "Project manager, creative & copy direction, donation page UX/UI design"], ["Tools", "GoFundMe Pro (Classy), Salesforce, HTML, CSS"], ["Team", "Fundraising & Development, Communications"], ["Timeline", "Aug–Dec 2025 production · Oct 2025–Jan 2026 giving"]]}
+        meta={[["Role", "Project manager, creative & copy direction, donation page UX/UI design"], ["Tools", "GoFundMe Pro (Classy), Salesforce, HTML, CSS"], ["Team", "Fundraising & Development, Communications"], ["Timeline", "July–December 2025"]]}
         result="$270K raised from 223 gifts. Compared with 2024, revenue rose 7.6%, conversion rate 17.2%, and donors choosing a recurring plan 4.43%."
         cover={{ src: `${GT}/cover-key.jpg`, alt: "YAI Give 2025: Be the power behind possibility, beside circle-framed photos of people YAI supports" }}
         hero={<GiveHero />}
@@ -403,7 +403,7 @@ export default function GiveExhibit() {
       </Room>
 
       <Room id="r-challenge" n={4} name="Challenge" title="Many channels, one deadline"
-        intro={<p>A donor might get the letter, see a digital appeal and visit the page in the same week. Donor segments lived in two systems, GoFundMe Pro and Salesforce, across two teams. Data, creative, copy, print and web all had to point the same way, with me coordinating, on an August-to-December schedule for an appeal that couldn’t move.</p>} />
+        intro={<p>A donor might get the letter, see a digital appeal and visit the page in the same week. Donor segments lived in two systems, GoFundMe Pro and Salesforce, across two teams. Data, creative, copy, print and web all had to point the same way, with me coordinating, on an July-to-December schedule for an appeal that couldn’t move.</p>} />
 
       <Room id="r-process" n={5} name="Process" title="Designing the page everything pointed to"
         intro={<p>Every channel sent donors to one donation page, so that’s where the design work went: a wireframe that gave each section one job, and a palette where each color had one job too.</p>}>

@@ -87,7 +87,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Website lead: research, IA, design & build" },
       { label: "Tools", value: "GoFundMe Pro (Classy), custom HTML & CSS, FormAssembly, Microsoft Forms" },
       { label: "Reviewers", value: "Senior leadership, Advancement, Communications, people YAI supports" },
-      { label: "Year", value: "2026" },
+      { label: "Timeline", value: "August–December 2026" },
     ],
     image: img(`${CPC}/2027/landing-hero.jpg`, "The 2027 Central Park Challenge landing page: a mosaic of photos from the event around a navy title card, a one-sentence introduction, and the date, time and location", "2027 landing page"),
     background: [
@@ -160,7 +160,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Website lead: reviews, content, IA, design & build; sponsorship deck" },
       { label: "Platform", value: "GoFundMe Pro (Classy), custom HTML & CSS" },
       { label: "Reviewers", value: "People YAI supports, MarComms, executive leadership" },
-      { label: "Year", value: "2025–2026" },
+      { label: "Timeline", value: "January–May 2026" },
     ],
     image: img(`${CPC}/redesign/hero-2026.jpg`, "The 2026 Central Park Challenge hero: circle-cropped event photos and rings beside a card that reads Celebrating 40 Years of Impact", "2026 landing page"),
     background: [
@@ -185,7 +185,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Web design, brand rollout across signage & print, sponsorships, event logistics" },
       { label: "Platform", value: "GoFundMe Pro (Classy)" },
       { label: "Team", value: "Graphic designer, Fundraising, MarComms, Executive leadership, golf course" },
-      { label: "Timeline", value: "2026: launch, redesign and a second, full redesign" },
+      { label: "Timeline", value: "May–September 2026" },
     ],
     image: img(`${KC}/2027/landing-hero.jpg`, "The golf outing hero: A Day of Golf. A Legacy of Inclusion. over a photo of golfers on the course", "Landing page"),
     background: [
@@ -268,11 +268,11 @@ export const projects: Project[] = [
       { label: "Role", value: "Project manager, creative & copy direction, donate page" },
       { label: "Channels", value: "Digital & printed appeal, donate page" },
       { label: "Team", value: "Fundraising & Development, MarComms" },
-      { label: "Timeline", value: "Design & production Aug–Dec 2025 · Fundraising Oct 2025–Jan 2026" },
+      { label: "Timeline", value: "July–December 2025" },
     ],
     image: img(`${GT}/cover-key.jpg`, "YAI Give 2025: Be the power behind possibility, beside circle-framed photos of people YAI supports", "Campaign key visual"),
     background: [
-      "Give 2025 was YAI's end-of-year appeal, running through the most important fundraising window of the year. Giving Tuesday was one moment inside it, not the whole campaign. Design and production ran from August to December 2025, and gifts came in from October 2025 through January 2026.",
+      "Give 2025 was YAI's end-of-year appeal, running through the most important fundraising window of the year. Giving Tuesday was one moment inside it, not the whole campaign. Design and production ran from July to December 2025, and gifts came in from October 2025 through January 2026.",
       "Historically, the appeal leaned on an older donor base, so the printed mailer took the front seat. For 2025, growing a younger donor base was a goal of the campaign, which meant putting real effort into reaching people online.",
       "Give 2025 focused on assistive technology and how tools like smart glasses, visual communication apps, and medication management devices help people with I/DD live more independently.",
     ],
