@@ -176,7 +176,7 @@ export const projects: Project[] = [
     eyebrow: "Shipped · YAI · 2026",
     title: "Kevin Carey Legacy Golf Outing",
     summary: "Website redesign for a charity golf outing renamed to honor YAI's late CEO: corporate enough to sell, and finally showing the community it serves. Raised $131K against a $125K goal.",
-    lede: "Making a corporate golf outing feel like part of YAI's mission: for the people who play, the sponsors who pay, and the Direct Support Professionals the evening honors.",
+    lede: "Reimagining a corporate golf outing to feel closer to YAI's mission and community: a place to recognize sponsors while celebrating Direct Support Professionals, the heart of YAI's work.",
     link: {
       href: "https://give.yai.org/event/2026-yai-golf-outing/e753946",
       label: "Visit Kevin Carey Legacy Golf Outing",
