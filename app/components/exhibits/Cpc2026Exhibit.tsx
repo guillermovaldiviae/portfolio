@@ -1,6 +1,6 @@
 "use client";
 
-import { Bars, Count, Entrance, Goals, Island, NextCard, Room, Step, Tile, useEx } from "./kit";
+import { Entrance, Goals, Island, NextCard, Room, Stats, Step, useEx } from "./kit";
 import Cpc26Reel from "../demos/Cpc26Reel";
 import { Cpc40Banner, Cpc26System, NavShift } from "../demos/Cpc26Parts";
 
@@ -12,7 +12,7 @@ export default function Cpc2026Exhibit() {
     <>
       <Entrance
         eyebrow="Shipped · YAI · 2026 · UX design, website redesign"
-        title="Central Park Challenge at 40"
+        title="40th Central Park Challenge"
         lede="Redesigning the 40th anniversary site for New York’s largest I/DD celebration: seven campaign pages that had to read as one event, for everyone from sponsors to the people YAI supports."
         meta={[["Role", "Website lead: reviews, content, information architecture, design and HTML & CSS build; sponsorship deck"], ["Platform", "GoFundMe Pro (Classy), HTML, CSS"], ["Reviewers", "People YAI supports, MarComms, executive leadership"], ["Timeline", "2025–2026 · event on May 30, 2026"]]}
         result="$610K raised for the 40th, 98% of the goal. Registrations up 12.7% and new donor revenue up 42.6% on 2025."
@@ -60,29 +60,22 @@ export default function Cpc2026Exhibit() {
         </div>
       </Room>
 
-      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one celebration" how="Plays on its own · hover to pause"
+      <Room id="r-solution" n={6} name="Solution" title="Seven campaigns, one celebration" how="Plays on its own"
         intro={<p>The finished 40th anniversary site in six short scenes, rebuilt from the live page sources: the landing hero, the new nav, the activities, the Fundraise page, regional events and the presenting sponsor.</p>}>
         <Cpc26Reel />
       </Room>
 
       <Room id="r-impact" n={7} name="Impact" title="What the 40th moved"
         intro={<p>Results for 2026 compared with 2025. Fundraising totals are a team effort; registration and new donor giving happen on the website.</p>}>
-        <div className="impact">
-          <Tile>
-            <Count to={42.6} prefix="+" suffix="%" dec={1} />
-            <div className="cap">New donor revenue, year over year, with 25.8K landing page views</div>
-          </Tile>
-          <Tile>
-            <Count to={4424} />
-            <Bars rows={[{ label: "2025", w: 89, value: "3,924" }, { label: "2026", w: 100, value: "4,424", now: true }]} />
-            <div className="cap">Registrations through the site, up 12.7%</div>
-          </Tile>
-          <Tile wide>
-            <Count to={234} prefix="$" suffix="K" />
-            <Bars rows={[{ label: "2025", w: 73, value: "$170K" }, { label: "2026", w: 100, value: "$234K", now: true }]} />
-            <div className="cap">In sponsorships, up 38%, with Waymo as the first-ever presenting sponsor. I built the sponsorship deck and joined the conversations our Director of Advancement led.</div>
-          </Tile>
-        </div>
+        <Stats items={[
+          { to: 42.6, prefix: "+", suffix: "%", dec: 1, label: "New donor revenue", was: "2026 vs. 2025" },
+          { to: 12.7, prefix: "+", suffix: "%", dec: 1, label: "Registrations", was: "3,924 → 4,424" },
+          { to: 29.6, prefix: "+", suffix: "%", dec: 1, label: "Fundraising teams", was: "135 → 175" },
+          { to: 31.8, prefix: "+", suffix: "%", dec: 1, label: "Average team size", was: "10.7 → 14.1" },
+          { to: 20.7, prefix: "+", suffix: "%", dec: 1, label: "Fundraising pages", was: "3,727 → 4,498" },
+          { to: 38, prefix: "+", suffix: "%", label: "Sponsorships", was: "$170K → $234K" },
+        ]} />
+        <p className="stats-note">Waymo came on as the event’s first-ever presenting sponsor. I built the sponsorship deck and joined the conversations our Director of Advancement led.</p>
       </Room>
 
       <Room id="r-reflection" n={8} name="Reflection" last>

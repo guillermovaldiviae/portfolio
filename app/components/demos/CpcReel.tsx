@@ -7,7 +7,7 @@ import "./cpcreel.css";
 
 /* A short reel of the 2027 Central Park Challenge site's key features. Each scene is a snippet rebuilt
    from the live GoFundMe Pro page sources (same copy, colors and shapes), not a screenshot.
-   It plays on its own; hovering pauses it. */
+   It plays on its own; the Pause button stops it. */
 
 const A = "https://assets.classy.org/38764336/";
 const L = "/work/central-park-challenge/";
@@ -102,6 +102,25 @@ function Nav() {
   );
 }
 
+/* ---------- the phone menu on its own, over a blurred photo (landing page preview only) ---------- */
+export function NavPhone() {
+  return (
+    <div className="navph">
+      <Pic src={`${A}f96709a2-f2b7-11f1-9efe-0a58a9feac02.webp`} fb={`${L}hero/crowd.jpg`} className="navph-bg" />
+      <div className="cr-phone">
+        <div className="cr-phone-nav"><span className="cr-donate sm">Donate</span><span className="cr-link cr-ex">Explore <em>▾</em></span></div>
+        <div className="navph-page">
+          <Pic src={`${A}f96709a2-f2b7-11f1-9efe-0a58a9feac02.webp`} fb={`${L}hero/crowd.jpg`} />
+          <div className="navph-title"><b>2027 YAI Central Park Challenge</b></div>
+          <Pic src={`${A}25e349c0-f2cf-11f1-a6fc-0effcb6c3d79.webp`} fb={`${L}hero/cheer.jpg`} />
+        </div>
+        <div className="cr-phone-menu">{["Event Day", "Fundraise", "Volunteer", "Sponsorships", "Share CPC"].map((t, i) => <span key={t} style={{ "--n": i } as CSSProperties}>{t}</span>)}</div>
+        <i className="navph-tap" />
+      </div>
+    </div>
+  );
+}
+
 /* ---------- 4 · event day ---------- */
 function EventDay() {
   const rows: [string, string][] = [["08:00 AM", "Registration Opens"], ["08:30 AM", "Event Commences"], ["09:30 AM", "Junior Races"], ["10:00 AM", "Kickoff & Awards Ceremony"], ["10:30 AM", "3K Walk"], ["11:00 AM", "Finish Line Celebration"], ["12:00 PM", "Event Concludes"]];
@@ -166,7 +185,7 @@ function Faq() {
   );
 }
 
-const SCENES: ReelScene[] = [
+export const SCENES: ReelScene[] = [
   { id: "hero", url: "cpc-27/e867781", title: "A landing page that looks like the day", line: "A mosaic of real event photos, then the essentials: free to join, date, time and place.", Body: Hero },
   { id: "paths", url: "cpc-27/e867781", title: "Choose your path", line: "Right after the intro: one card per kind of guest, and a pointer to the Walk or Fundraise button.", Body: Paths },
   { id: "nav", url: "cpc-27-event-day/e867782", title: "Seven pages, one navigation", line: "Event Day and Get Involved on desktop; on a phone, everything folds into Explore, next to Donate.", Body: Nav },
@@ -176,11 +195,12 @@ const SCENES: ReelScene[] = [
 ];
 const DUR = 5600;
 
-export type ReelScene = { id: string; url: string; title: string; line: string; Body: () => ReactNode };
+export type ReelScene = { id: string; url: string; title: string; line: string; Body: () => ReactNode; dur?: number };
 
 /** The frame, captions and progress dots shared by the case study reels. */
-export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
+export function Reel({ scenes, dur: base = DUR, theme = "" }: { scenes: ReelScene[]; dur?: number; theme?: string }) {
   const [i, setI] = useState(0);
+  const dur = scenes[i].dur ?? base; // a scene can ask for more or less time
   const [on, setOn] = useState(false);
   const [still, setStill] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -204,12 +224,12 @@ export function Reel({ scenes, dur = DUR, theme = "" }: { scenes: ReelScene[]; d
     const t = setTimeout(() => setI((n) => (n + 1) % scenes.length), left.current);
     return () => { clearTimeout(t); left.current = Math.max(0, left.current - (Date.now() - start)); };
   }, [playing, i, dur, scenes.length]);
-  const pick = (k: number) => { left.current = dur; lastI.current = k; setI(k); setPaused(false); };
+  const pick = (k: number) => { left.current = scenes[k].dur ?? base; lastI.current = k; setI(k); setPaused(false); };
   const S = scenes[i];
   return (
     <div className={"cr" + (theme ? " " + theme : "") + (still ? " still" : "") + (paused ? " paused" : "")} ref={ref}>
       <div className="cr-frame">
-        <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/event/{S.url}</span></div>
+        <div className="cr-chrome" aria-hidden="true"><i /><i /><i /><span key={S.url}>give.yai.org/{S.url.startsWith("campaign/") ? "" : "event/"}{S.url}</span></div>
         <div className="cr-stage" role="img" aria-label={`Scene ${i + 1} of ${scenes.length}: ${S.title}. ${S.line}`}>
           {on && <div key={i} className="cr-scene"><S.Body /></div>}
           {!still && (

@@ -153,7 +153,7 @@ function Waymo() {
   );
 }
 
-const SCENES: ReelScene[] = [
+export const SCENES: ReelScene[] = [
   { id: "intro", url: "2026-yai-central-park-challenge/e725682", title: "A hero that leads with the 40th", line: "The ring photo collage and one card with the date, time, place and why the day matters.", Body: Intro },
   { id: "nav", url: "2026-yai-central-park-challenge/e725682", title: "A nav built around how people get involved", line: "Donate one tap away, Event Info for “what is this?”, and Ways to Support for everything else.", Body: Nav },
   { id: "acts", url: "cpc-26-event-info/e733652", title: "Activities you can scan", line: "The accessible activities, short and framed in the same ring collage used across the site.", Body: Activities },

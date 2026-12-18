@@ -24,7 +24,7 @@ function useTick(ms: number) {
   }, []);
   useEffect(() => {
     if (!on) return;
-    const id = setInterval(() => setT((x) => x + 1), ms);
+    const id = setInterval(() => { if (!ref.current?.closest(".is-paused")) setT((x) => x + 1); }, ms);
     return () => clearInterval(id);
   }, [on, ms]);
   return [ref, t] as const;
@@ -116,7 +116,13 @@ function HomeScreen({ t }: { t: number }) {
 }
 
 /* 4 · Describe your pain: options get picked */
-const AREAS = ["Knee", "Neck", "Hands", "Other"];
+const AREAS: [string, ReactNode][] = [
+  // a bent leg, a neck on its shoulders, an open palm, and three dots
+  ["Knee", <path key="k" d="M3.5 8.2 13 4.6a3.4 3.4 0 0 1 4.6 3.2c0 1-.4 1.9-1 3L14.2 21M5.2 13.4l5.3-1.9c.5-.2.8.2.6.7L8.6 21M14.2 8.2a1.6 1.6 0 1 1-.1 2.6" />],
+  ["Neck", <path key="n" d="M7.8 3v5.6c0 2.6-1.4 3.9-5.3 5.2M16.2 3v5.6c0 2.6 1.4 3.9 5.3 5.2M3.6 18.2c3-.3 5.6-.2 7.2 1M20.4 18.2c-3-.3-5.6-.2-7.2 1M9.6 12.6l2.4 4 2.4-4" />],
+  ["Hands", <path key="h" d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.9L7 15" />],
+  ["Other", <g key="o"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></g>],
+];
 const TRIG = ["Weather", "Exercise", "Stress", "Jetlag", "Humidity", "Work", "I don’t know", "Other"];
 function OptionsScreen({ t }: { t: number }) {
   const s = t % 12;
@@ -124,7 +130,7 @@ function OptionsScreen({ t }: { t: number }) {
     <>
       <h5 className="pph-h">Describe Your Pain</h5>
       <p className="pph-q">Where does it hurt?</p>
-      <div className="pph-areas">{AREAS.map((a, i) => <span key={a} className={i === Math.floor(t / 12) % 3 ? "on" : ""}><i />{a}</span>)}</div>
+      <div className="pph-areas">{AREAS.map(([a, icon], i) => <span key={a} className={i === Math.floor(t / 12) % 3 ? "on" : ""}><i><svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></i>{a}</span>)}</div>
       <p className="pph-q">How bad is the pain?</p>
       <div className="pph-levels">
         {LEVELS.slice(1).map((l) => <span key={l.n} className={l.n === 2 + (Math.floor(s / 3) % 4) ? "on" : ""}><i style={{ background: l.color }}>{l.n}</i>{l.label}</span>)}
@@ -173,11 +179,11 @@ export function PainPalScreens() {
     <div ref={ref} className="pph" role="img" aria-label="Animated: five PainPal app screens. On the body map the figure turns from front to back with painful areas highlighted; the pain diary's February days light up in green, light green, yellow and orange; the home screen's pain-map bars rise and fall; pain areas, intensity levels and triggers get selected; and chat messages arrive in the chatbot.">
       <div ref={box} className="pph-box" style={{ height: H * s }}>
         <div className="pph-stage" style={{ width: W, height: H, transform: `scale(${s})` }} aria-hidden="true">
-          <Phone x={20} y={70} z={1} rot={-2}><BodyScreen t={t} /></Phone>
-          <Phone x={210} y={45} z={2} rot={-1}><DiaryScreen t={t} /></Phone>
+          <Phone x={8} y={70} z={1} rot={-2}><BodyScreen t={t} /></Phone>
+          <Phone x={188} y={45} z={2} rot={-1}><DiaryScreen t={t} /></Phone>
           <Phone x={395} y={20} z={5}><HomeScreen t={t} /></Phone>
-          <Phone x={580} y={45} z={3} rot={1}><OptionsScreen t={t} /></Phone>
-          <Phone x={765} y={70} z={2} rot={2}><ChatScreen t={t} /></Phone>
+          <Phone x={602} y={45} z={3} rot={1}><OptionsScreen t={t} /></Phone>
+          <Phone x={782} y={70} z={2} rot={2}><ChatScreen t={t} /></Phone>
         </div>
       </div>
     </div>

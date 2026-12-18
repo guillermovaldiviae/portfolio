@@ -175,6 +175,20 @@ export function Entrance({ eyebrow, title, lede, meta, result, cover, hero }: { 
 
 export const Tile = ({ children, wide = false }: { children: ReactNode; wide?: boolean }) => <div className={"tile" + (wide ? " wide" : "")}>{children}</div>;
 
+/** Results in one horizontal row (it scrolls sideways on phones). `was` shows the earlier value under the number. */
+export type Stat = { to: number; prefix?: string; suffix?: string; dec?: number; label: string; was?: string };
+export function Stats({ items }: { items: Stat[] }) {
+  return (
+    <div className="stats" tabIndex={0} role="group" aria-label="Results">
+      <ul style={{ "--n": items.length } as CSSProperties}>
+        {items.map(({ label, was, ...n }) => (
+          <li key={label}><Count {...n} /><b>{label}</b>{was && <span className="tab">{was}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** A segmented row of buttons. */
 export function Seg<T extends string | number>({ items, value, onChange, label }: { items: { id: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (

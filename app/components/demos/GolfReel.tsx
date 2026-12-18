@@ -154,7 +154,27 @@ function Sponsors() {
   );
 }
 
-const SCENES: ReelScene[] = [
+/** The phone menu on its own, over a blurred photo (landing page preview only). */
+export function NavPhone() {
+  return (
+    <div className="navph">
+      <Pic src={`${A}af712fce-a7d2-11f1-80a3-0a58a9feac02.webp`} fb={`${L}hero/green.jpg`} className="navph-bg" />
+      <div className="gr-phone">
+        <div className="gr-phead"><img src={`${L}hero/logo.png`} alt="" /></div>
+        <div className="gr-pnav"><span>Get Involved ▾</span></div>
+        <div className="navph-page">
+          <Pic src={`${A}af712fce-a7d2-11f1-80a3-0a58a9feac02.webp`} fb={`${L}hero/green.jpg`} />
+          <div className="navph-title"><b>A Day of Golf. A Legacy of Inclusion.</b></div>
+          <Pic src={`${A}2064d45c-a7d2-11f1-a41a-0ee7887077e1.webp`} fb={`${L}hero/golfer.jpg`} />
+        </div>
+        <div className="gr-pmenu">{["Play Golf", "DSP Awards Dinner", "Sponsor"].map((t, i) => <span key={t} style={{ "--n": i } as CSSProperties}>{t}</span>)}</div>
+        <i className="navph-tap" />
+      </div>
+    </div>
+  );
+}
+
+export const SCENES: ReelScene[] = [
   { id: "hero", url: "2026-yai-golf-outing/e753946", title: "A legacy, not a memorial", line: "Bright photography behind a dark green gradient, one confident headline, and the date, time and place up front.", Body: Hero },
   { id: "tickets", url: "2026-yai-golf-outing/e753946", title: "Three equal tickets", line: "A price on every card, with the DSP Awards Dinner in the same row as the golf.", Body: Tickets },
   { id: "nav", url: "kclgo26-event-info/e849121", title: "Four microsites, one nav", line: "A custom nav joins the GoFundMe Pro pages: one link per audience, folded into Get Involved on a phone.", Body: Nav },

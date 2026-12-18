@@ -406,7 +406,8 @@
 .ex .pph-tabs b { font-size: 10px; }
 .ex .pph-areas { display: flex; justify-content: space-between; }
 .ex .pph-areas span { display: grid; justify-items: center; gap: 2px; color: #3A86CF; }
-.ex .pph-areas i { width: 26px; height: 26px; border-radius: 50%; background: #93C8FE; border: 2px solid transparent; transition: background-color 300ms ease, border-color 300ms ease, transform 300ms ease; }
+.ex .pph-areas svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ex .pph-areas i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #6FB1F5; border: 2px solid transparent; transition: background-color 300ms ease, border-color 300ms ease, transform 300ms ease; }
 .ex .pph-areas span.on i { background: #3A86CF; border-color: #1f5f9e; transform: scale(1.1); }
 .ex .pph-levels { display: flex; justify-content: space-between; }
 .ex .pph-levels span { display: grid; justify-items: center; gap: 2px; }

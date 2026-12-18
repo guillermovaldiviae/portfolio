@@ -5,9 +5,8 @@ import { useEffect, useRef } from "react";
 const NAME = ["Guillermo", "Valdivia"];
 const ACCENTS = ["var(--cyan)", "var(--magenta)", "var(--yellow)"];
 
-// The big name at the top. It sizes itself to fill the width it's given
-// (one line across the whole screen on desktop, two lines on phones), and each letter flashes one of the
-// site's accents as the cursor passes over it.
+// The name at the top, sized to fit the box it's given (.hero-name in globals.css, 30% of the
+// screen on desktop). Each letter flashes one of the site's accents as the cursor passes over it.
 export default function NameLockup() {
   const boxRef = useRef<HTMLDivElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
@@ -22,7 +21,7 @@ export default function NameLockup() {
       const w = fit.getBoundingClientRect().width;
       if (!w) return;
       const px = Math.floor((100 * box.clientWidth) / w * 0.995);
-      h1.style.fontSize = `${Math.max(32, Math.min(px, 480))}px`;
+      h1.style.fontSize = `${Math.max(28, Math.min(px, 160))}px`;
     };
     size();
     document.fonts?.ready.then(size);

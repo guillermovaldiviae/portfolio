@@ -30,6 +30,18 @@ export const reading: Book[] = [
     cover: "/now/kitchen-confidential.jpg",
     href: "https://openlibrary.org/search?q=Kitchen+Confidential+Anthony+Bourdain",
   },
+  {
+    title: "La ciudad y los perros",
+    author: "Mario Vargas Llosa",
+    cover: "/now/la-ciudad-y-los-perros.jpg",
+    href: "https://openlibrary.org/search?q=La+ciudad+y+los+perros+Mario+Vargas+Llosa",
+  },
+  {
+    title: "Hooked",
+    author: "Nir Eyal",
+    cover: "/now/hooked.jpg",
+    href: "https://openlibrary.org/search?q=Hooked+Nir+Eyal",
+  },
 ];
 
 // Location shown in the top bar, used for local time and weather.

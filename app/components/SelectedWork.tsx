@@ -1,65 +1,19 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { projects, type Project } from "../projects";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { projects } from "../projects";
+import { SIGNAGE_CARD, exhibit, screens } from "../screens";
+import Lightbox from "./Lightbox";
+import WorkPreview from "./WorkPreview";
 
-// Group projects by their `group` field, keeping the order they appear in projects.ts
-const groups = projects.reduce<{ name: string; items: Project[] }[]>((acc, p) => {
-  const g = acc.find((x) => x.name === p.group);
-  if (g) g.items.push(p);
-  else acc.push({ name: p.group, items: [p] });
-  return acc;
-}, []);
-
-// The image that follows the cursor when you hover a project
-const peekOf = (p: Project) => p.image?.src ?? (p.kind === "collection" ? "/work/graphic-design/poster-2026.jpg" : undefined);
-
-function WorkRow({ project: p, onPeek }: { project: Project; onPeek: (src: string | null) => void }) {
-  return (
-    <Link
-      href={`/work/${p.slug}`}
-      onMouseEnter={() => onPeek(peekOf(p) ?? null)}
-      onMouseLeave={() => onPeek(null)}
-      onClick={() => onPeek(null)}
-      style={{ "--accent": p.accent } as CSSProperties}
-      className="work-row"
-    >
-      <span className="work-t">{p.title}</span>
-      <p className="work-s">{p.summary}</p>
-      <span className="work-k">{p.type} <i aria-hidden="true">→</i></span>
-    </Link>
-  );
-}
-
-/** A preview of the project's cover that follows the cursor (mouse only). */
-function Peek({ src }: { src: string | null }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [last, setLast] = useState<string | null>(null);
-  useEffect(() => { if (src) setLast(src); }, [src]);
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const move = (e: MouseEvent) => {
-      if (!ref.current) return;
-      // keep the preview on screen: flip to the left of the cursor near the right edge
-      const x = e.clientX + 340 > window.innerWidth ? e.clientX - 340 : e.clientX + 40;
-      ref.current.style.transform = `translate(${x}px, ${Math.max(12, e.clientY - 100)}px)`;
-    };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, []);
-  return (
-    <div ref={ref} className="hidden [@media(hover:hover)]:block fixed left-0 top-0 z-40 pointer-events-none" aria-hidden="true">
-      <div className={"w-[300px] rounded-lg overflow-hidden border border-white/10 bg-[#141416] shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition duration-200 " + (src ? "opacity-100 scale-100" : "opacity-0 scale-95")}>
-        {last && <img src={last} alt="" className="w-full h-auto block" />}
-      </div>
-    </div>
-  );
-}
-
+// The projects in a grid, newest first: a moving preview with its name and year underneath. Titles, years and order come from app/projects.ts;
+// what each preview plays is set in WorkPreview.tsx.
 export default function SelectedWork() {
-  const [peek, setPeek] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+  const card = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => { setOpen(null); card.current?.focus({ preventScroll: true }); }, []);
 
   // Old links like /#give-2025 (from when case studies opened as popups) go to the page instead.
   useEffect(() => {
@@ -68,24 +22,33 @@ export default function SelectedWork() {
   }, []);
 
   return (
-    <>
-      <section id="projects" className="home-wrap home-sec">
-        <div className="home-grid">
-          <h2 className="home-lbl reveal">Selected Work</h2>
-          <div className="home-main">
-            {groups.map((g) => (
-              <div key={g.name} className={"work-group reveal" + (g.name === "Other work" ? " more" : "")}>
-                <div className="home-lbl">{g.name}</div>
-                {g.items.map((p) => (
-                  <WorkRow key={p.slug} project={p} onPeek={setPeek} />
-                ))}
-              </div>
-            ))}
+    <section id="projects" className="home-wrap lp-stack" aria-label="Work">
+      <div className="lp-stack-tools">
+        <button type="button" onClick={() => setPaused((v) => !v)}>{paused ? "Play previews" : "Pause previews"}</button>
+      </div>
+      {projects.map((p) => (
+        <article key={p.slug} className={"pv" + (paused ? " is-paused" : "")}>
+          {/* Same destination as the title, so keyboards and screen readers only meet it once */}
+          <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden="true" className="pv-link">
+            <WorkPreview slug={p.slug} poster={p.image?.src} paused={paused} />
+          </Link>
+          <div className="pv-cap">
+            <h2><Link href={`/work/${p.slug}`}>{p.title}</Link></h2>
+            <p>{p.year}</p>
           </div>
+        </article>
+      ))}
+      {/* Print & digital signage (app/screens.ts): opens the images instead of a case study */}
+      <article className={"pv" + (paused ? " is-paused" : "")}>
+        <button type="button" tabIndex={-1} aria-hidden="true" className="pv-link" onClick={() => setOpen(0)}>
+          <WorkPreview slug="cpc-40-screens" poster={screens[0].src} paused={paused} />
+        </button>
+        <div className="pv-cap">
+          <h2><button ref={card} type="button" onClick={() => setOpen(0)}>{SIGNAGE_CARD.title}</button></h2>
+          <p>{SIGNAGE_CARD.year}</p>
         </div>
-      </section>
-
-      <Peek src={peek} />
-    </>
+      </article>
+      {open !== null && <Lightbox photos={exhibit} index={open} onIndex={setOpen} onClose={close} />}
+    </section>
   );
 }

@@ -75,7 +75,7 @@ export default function GolfExhibit() {
         </Artifact>
       </Room>
 
-      <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Plays on its own · hover to pause"
+      <Room id="g-solution" n={6} name="Solution" title="Four microsites, one site" how="Plays on its own"
         intro={<p>The finished site in six short scenes, rebuilt from the live page sources: the landing hero, the tickets, one nav across four GoFundMe Pro pages, the schedule, the dinner’s own page, and the sponsors.</p>}>
         <GolfReel />
       </Room>
