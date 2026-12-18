@@ -70,24 +70,24 @@ const PP = "/work/painpal";
 export const projects: Project[] = [
   {
     slug: "central-park-challenge",
-    year: "2027",
+    year: "2026",
     accent: "#00A1D0",
     group: "Shipped at YAI",
     type: "Website Redesign",
-    eyebrow: "Shipped · YAI · 2025–2027",
-    title: "Central Park Challenge",
+    eyebrow: "Shipped · YAI · 2026",
+    title: "2027 Central Park Challenge",
     summary:
       "UX research and redesign of the 2027 site for New York City's largest celebration of people with intellectual and developmental disabilities (I/DD), built around a way in for every kind of guest.",
     lede: "Redesigning the site for New York's largest I/DD celebration around one question: how do you welcome thousands of people who come for different reasons, without sending them all through the same door?",
     link: {
       href: "https://give.yai.org/event/2027-yai-central-park-challenge/e867781",
-      label: "Visit Central Park Challenge",
+      label: "Visit the 2027 Central Park Challenge",
     },
     meta: [
       { label: "Role", value: "Website lead: research, IA, design & build" },
       { label: "Tools", value: "GoFundMe Pro (Classy), custom HTML & CSS, FormAssembly, Microsoft Forms" },
       { label: "Reviewers", value: "Senior leadership, Advancement, Communications, people YAI supports" },
-      { label: "Year", value: "2025–2027" },
+      { label: "Year", value: "2026" },
     ],
     image: img(`${CPC}/2027/landing-hero.jpg`, "The 2027 Central Park Challenge landing page: a mosaic of photos from the event around a navy title card, a one-sentence introduction, and the date, time and location", "2027 landing page"),
     background: [

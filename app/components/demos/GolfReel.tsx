@@ -157,18 +157,18 @@ function Sponsors() {
 /** The phone menu on its own, over a blurred photo (landing page preview only). */
 export function NavPhone() {
   return (
-    <div className="pm">
-      <Pic src={`${A}af712fce-a7d2-11f1-80a3-0a58a9feac02.webp`} fb={`${L}hero/green.jpg`} className="pm-bg" />
+    <div className="navph">
+      <Pic src={`${A}af712fce-a7d2-11f1-80a3-0a58a9feac02.webp`} fb={`${L}hero/green.jpg`} className="navph-bg" />
       <div className="gr-phone">
         <div className="gr-phead"><img src={`${L}hero/logo.png`} alt="" /></div>
         <div className="gr-pnav"><span>Get Involved ▾</span></div>
-        <div className="pm-page">
+        <div className="navph-page">
           <Pic src={`${A}af712fce-a7d2-11f1-80a3-0a58a9feac02.webp`} fb={`${L}hero/green.jpg`} />
-          <div className="pm-title"><b>A Day of Golf. A Legacy of Inclusion.</b></div>
+          <div className="navph-title"><b>A Day of Golf. A Legacy of Inclusion.</b></div>
           <Pic src={`${A}2064d45c-a7d2-11f1-a41a-0ee7887077e1.webp`} fb={`${L}hero/golfer.jpg`} />
         </div>
         <div className="gr-pmenu">{["Play Golf", "DSP Awards Dinner", "Sponsor"].map((t, i) => <span key={t} style={{ "--n": i } as CSSProperties}>{t}</span>)}</div>
-        <i className="pm-tap" />
+        <i className="navph-tap" />
       </div>
     </div>
   );

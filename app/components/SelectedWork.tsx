@@ -17,8 +17,8 @@ export default function SelectedWork() {
   }, []);
 
   return (
-    <section id="projects" className="home-wrap stack" aria-label="Work">
-      <div className="stack-tools">
+    <section id="projects" className="home-wrap lp-stack" aria-label="Work">
+      <div className="lp-stack-tools">
         <button type="button" onClick={() => setPaused((v) => !v)}>{paused ? "Play previews" : "Pause previews"}</button>
       </div>
       {projects.map((p) => (

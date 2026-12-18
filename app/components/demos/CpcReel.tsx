@@ -105,17 +105,17 @@ function Nav() {
 /* ---------- the phone menu on its own, over a blurred photo (landing page preview only) ---------- */
 export function NavPhone() {
   return (
-    <div className="pm">
-      <Pic src={`${A}f96709a2-f2b7-11f1-9efe-0a58a9feac02.webp`} fb={`${L}hero/crowd.jpg`} className="pm-bg" />
+    <div className="navph">
+      <Pic src={`${A}f96709a2-f2b7-11f1-9efe-0a58a9feac02.webp`} fb={`${L}hero/crowd.jpg`} className="navph-bg" />
       <div className="cr-phone">
         <div className="cr-phone-nav"><span className="cr-donate sm">Donate</span><span className="cr-link cr-ex">Explore <em>▾</em></span></div>
-        <div className="pm-page">
+        <div className="navph-page">
           <Pic src={`${A}f96709a2-f2b7-11f1-9efe-0a58a9feac02.webp`} fb={`${L}hero/crowd.jpg`} />
-          <div className="pm-title"><b>2027 YAI Central Park Challenge</b></div>
+          <div className="navph-title"><b>2027 YAI Central Park Challenge</b></div>
           <Pic src={`${A}25e349c0-f2cf-11f1-a6fc-0effcb6c3d79.webp`} fb={`${L}hero/cheer.jpg`} />
         </div>
         <div className="cr-phone-menu">{["Event Day", "Fundraise", "Volunteer", "Sponsorships", "Share CPC"].map((t, i) => <span key={t} style={{ "--n": i } as CSSProperties}>{t}</span>)}</div>
-        <i className="pm-tap" />
+        <i className="navph-tap" />
       </div>
     </div>
   );

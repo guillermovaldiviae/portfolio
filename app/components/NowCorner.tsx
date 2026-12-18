@@ -20,13 +20,13 @@ export default function NowCorner() {
   }, [open]);
 
   return (
-    <div className="now" ref={box}>
-      <button ref={btn} type="button" className="now-btn" aria-expanded={open} aria-label="What I’m listening to and reading" title="Listening & reading" onClick={() => setOpen((v) => !v)}>
+    <div className="lp-now" ref={box}>
+      <button ref={btn} type="button" className="lp-now-btn" aria-expanded={open} aria-label="What I’m listening to and reading" title="Listening & reading" onClick={() => setOpen((v) => !v)}>
         {listening[0]?.cover && <img src={listening[0].cover} alt="" />}
         {reading[0]?.cover && <img src={reading[0].cover} alt="" />}
       </button>
       {open && (
-        <div className="now-pop">
+        <div className="lp-now-pop">
           <h2>Listening to</h2>
           <ul>
             {listening.map((s) => (
