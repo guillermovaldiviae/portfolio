@@ -323,8 +323,8 @@ export const projects: Project[] = [
       { value: "$270K", label: "Raised Oct 2025 – Jan 2026, 90% of a $300K goal" },
       { value: "+7.6%", label: "Up from $251K in 2024" },
       { value: "223", label: "Gifts across print and digital" },
-      { value: "+17.2%", label: "Conversion rate: site visitors who donated" },
-      { value: "+4.43%", label: "Donors who chose a recurring donation plan" },
+      { value: "+17.2%", label: "Conversion rate (site visitors who donated), compared with 2024" },
+      { value: "+4.43%", label: "Donors who chose a recurring donation plan, compared with 2024" },
     ],
     outcomesNote: "Campaign-wide results from a team effort across print and digital.",
     next: [
