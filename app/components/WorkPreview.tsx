@@ -15,7 +15,8 @@ import { PainPalHero } from "./demos/Heroes2027";
 // playing on their own. To change what a project shows, edit its `scenes` below.
 
 type Scene = { Body: () => ReactNode; ms: number };
-type Preview = { theme?: string; scenes: Scene[] };
+type Preview = { theme?: string; poster?: string; // shown until the card scrolls into view; defaults to the project's cover
+  scenes: Scene[] };
 
 const pick = (all: ReelScene[], ids: string[], ms: number): Scene[] =>
   ids.map((id) => ({ Body: all.find((s) => s.id === id)!.Body, ms }));
@@ -24,14 +25,14 @@ const inCover = (node: ReactNode) => <div className="ex full"><div className="co
 
 const PREVIEWS: Record<string, Preview> = {
   "central-park-challenge": { scenes: pick(CPC27, ["hero", "nav", "event"], 5600) },
-  "central-park-challenge-40th": { theme: "c26", scenes: [{ Body: Cpc40Banner, ms: 4200 }, ...pick(CPC26, ["intro", "forty"], 4200)] },
+  "central-park-challenge-40th": { theme: "c26", poster: "/work/central-park-challenge/40th/crowd.jpg", scenes: [{ Body: Cpc40Banner, ms: 4200 }, ...pick(CPC26, ["intro", "forty"], 4200)] },
   "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: pick(GOLF, ["hero", "nav", "sponsors"], 5600) },
   "give-2025": { theme: "gv", scenes: GIVE.map((s) => ({ Body: s.Body, ms: s.dur! })) },
   painpal: { scenes: [{ Body: () => inCover(<PainPalHero />), ms: 60000 }] },
 };
 
-export default function WorkPreview({ slug, poster, paused }: { slug: string; poster?: string; paused: boolean }) {
-  const { theme, scenes } = PREVIEWS[slug];
+export default function WorkPreview({ slug, poster: cover, paused }: { slug: string; poster?: string; paused: boolean }) {
+  const { theme, scenes, poster = cover } = PREVIEWS[slug];
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [seen, setSeen] = useState(false); // scenes mount the first time the card is on screen

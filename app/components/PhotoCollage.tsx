@@ -36,7 +36,7 @@ export default function PhotoCollage() {
       <div className="thumbs" aria-label="Photos">
         {collage.map((p, i) => (
           <button key={p.src} type="button" className="thumb" aria-label={`Enlarge photo: ${p.caption}`} onClick={(e) => { lastTile.current = e.currentTarget; show(i); }}>
-            <Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 33vw, 16vw" />
+            <Image src={p.src} alt={p.alt} fill sizes={i === 0 || i > 4 ? "(max-width: 900px) 50vw, 30vw" : "(max-width: 900px) 25vw, 15vw"} />
           </button>
         ))}
       </div>

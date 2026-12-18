@@ -22,13 +22,12 @@ Save a file and the browser updates automatically.
 | Song and book on the landing page | `app/now.ts` |
 | Landing page (intro, about, work, connect) | `app/page.tsx` |
 | Landing page styles | `app/globals.css` (the "Landing page layout" section) |
-| Small photos and captions in About | `app/collage.ts` (images in `public/about/collage/`), `app/components/PhotoCollage.tsx` |
-| Large About photo and header avatar | `public/about/guillermo.jpg`, `public/about/avatar.jpg` |
+| About photo grid | `app/collage.ts` (images in `public/about/collage/`), `app/components/PhotoCollage.tsx` |
 | Listening & reading covers in the header | `app/components/NowCorner.tsx` |
 | Résumé | replace `public/Guillermo-Valdivia-Resume.pdf` (keep the file name) |
 | Name and its hover colors | `app/components/NameLockup.tsx` |
 | Scroll fade-in | `app/components/ScrollEffects.tsx`, `app/globals.css` |
-| Project timeline | `app/components/SelectedWork.tsx` |
+| Project previews | `app/components/SelectedWork.tsx` |
 | What each moving preview plays | `app/components/WorkPreview.tsx` |
 | Interactive demos (sliders, nav demos, PainPal prototype) | `app/components/demos/` |
 | Footer time & weather | `app/components/LocalInfo.tsx` |

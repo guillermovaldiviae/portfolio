@@ -1,4 +1,3 @@
-import Image from "next/image";
 import LocalInfo from "./components/LocalInfo";
 import NameLockup from "./components/NameLockup";
 import NowCorner from "./components/NowCorner";
@@ -7,7 +6,7 @@ import { ScrollReveal } from "./components/ScrollEffects";
 import SelectedWork from "./components/SelectedWork";
 import { EMAIL, LINKEDIN, RESUME, ROLE } from "./content/cv";
 
-// The landing page: header, name and intro, the timeline of project previews, then About.
+// The landing page: header, name and intro, the project previews, then About.
 // Layout classes live in globals.css.
 export default function Home() {
   return (
@@ -16,9 +15,6 @@ export default function Home() {
 
       <header className="bar">
         <nav className="bar-nav" aria-label="On this page">
-          <a href="#top" className="bar-me" aria-label="Back to top">
-            <Image src="/about/avatar.jpg" alt="" width={68} height={68} priority />
-          </a>
           <a href="#projects">Work</a>
           <a href="#about">About</a>
           <a href="#connect">Connect</a>
@@ -40,19 +36,13 @@ export default function Home() {
 
         <SelectedWork />
 
-        <section id="about" className="home-wrap about" aria-label="About">
-          <div className="about-photo reveal">
-            <Image src="/about/guillermo.jpg" alt="Guillermo smiling in front of Huayna Picchu at Machu Picchu" width={1040} height={1300} sizes="(max-width: 760px) 100vw, 33vw" />
-          </div>
-          <div className="about-text reveal">
-            <p>
-              I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in New York, I look to craft digital spaces that facilitate discovery and bring people closer together.
-            </p>
-          </div>
-        </section>
-
         {/* Photos are listed in app/collage.ts */}
-        <section className="home-wrap" aria-label="Photos"><PhotoCollage /></section>
+        <section id="about" className="home-wrap about" aria-label="About">
+          <p className="about-text reveal">
+            I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in New York, I look to craft digital spaces that facilitate discovery and bring people closer together.
+          </p>
+          <div className="reveal"><PhotoCollage /></div>
+        </section>
       </main>
 
       <footer id="connect" className="home-wrap foot">
