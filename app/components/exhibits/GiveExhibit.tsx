@@ -447,6 +447,16 @@ function Impact() {
         <Bars rows={[{ label: "2024", w: 93, value: "$251K" }, { label: "2025", w: 100, value: "$270K", now: true }]} />
         <div className="cap">Raised, up 7.6% on 2024, toward a $300K goal</div>
       </Tile>
+      <Tile>
+        <div className="lbl" style={{ color: "var(--accent)" }}>Conversion rate</div>
+        <Count to={17.2} prefix="+" suffix="%" dec={1} />
+        <div className="cap">Increase in the share of site visitors who donated, compared with the 2024 appeal</div>
+      </Tile>
+      <Tile>
+        <div className="lbl" style={{ color: "var(--accent)" }}>Recurring giving</div>
+        <Count to={4.43} prefix="+" suffix="%" dec={2} />
+        <div className="cap">Increase in donors who chose a recurring donation plan, compared with the 2024 appeal</div>
+      </Tile>
       <Tile wide>
         <div className="young-top">
           <div style={{ display: "grid", gap: 6 }}>
@@ -475,7 +485,7 @@ export default function GiveExhibit() {
         title="Give 2025"
         lede="Managing YAI's end-of-year appeal across data, creative, print, and web so it told one story everywhere, and designing the donation page it all pointed to."
         meta={[["Role", "Project manager, creative & copy direction, donation page UX/UI design"], ["Tools", "GoFundMe Pro (Classy), Salesforce, HTML, CSS"], ["Team", "Fundraising & Development, Communications"], ["Timeline", "Aug–Dec 2025 production · Oct 2025–Jan 2026 giving"]]}
-        result="$270K raised, up 7.6% from 2024, from 223 gifts. 16.4% of donors were 39 or younger: a first baseline for younger donors."
+        result="$270K raised from 223 gifts. Compared with 2024, revenue rose 7.6%, conversion rate 17.2%, and donors choosing a recurring plan 4.43%."
         cover={{ src: `${GT}/cover-key.jpg`, alt: "YAI Give 2025: Be the power behind possibility, beside circle-framed photos of people YAI supports" }}
         hero={<GiveHero />}
       />
