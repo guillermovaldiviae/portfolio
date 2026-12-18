@@ -1,4 +1,5 @@
-// Career facts shared by the About section on the landing page and the résumé page (/cv).
+// Career facts for the About section on the landing page. The résumé button opens
+// /public/Guillermo-Valdivia-Resume.pdf: to update it, replace that file and keep the same name.
 // Keep this in step with your CV and LinkedIn.
 
 export const ROLE = "Designer";
@@ -70,3 +71,4 @@ export const SKILLS: { group: string; items: string[] }[] = [
 
 export const EMAIL = "guillermodvaldivia@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/guillermovaldiviae";
+export const RESUME = "/Guillermo-Valdivia-Resume.pdf";

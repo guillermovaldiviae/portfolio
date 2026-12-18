@@ -166,7 +166,7 @@ function Faq() {
   );
 }
 
-const SCENES: ReelScene[] = [
+export const SCENES: ReelScene[] = [
   { id: "hero", url: "cpc-27/e867781", title: "A landing page that looks like the day", line: "A mosaic of real event photos, then the essentials: free to join, date, time and place.", Body: Hero },
   { id: "paths", url: "cpc-27/e867781", title: "Choose your path", line: "Right after the intro: one card per kind of guest, and a pointer to the Walk or Fundraise button.", Body: Paths },
   { id: "nav", url: "cpc-27-event-day/e867782", title: "Seven pages, one navigation", line: "Event Day and Get Involved on desktop; on a phone, everything folds into Explore, next to Donate.", Body: Nav },

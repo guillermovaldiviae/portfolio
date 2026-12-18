@@ -1,129 +1,75 @@
-import SelectedWork from "./components/SelectedWork";
+import Image from "next/image";
 import LocalInfo from "./components/LocalInfo";
-import NowCards from "./components/NowCards";
-import ArrowUpRight from "./components/ArrowUpRight";
 import NameLockup from "./components/NameLockup";
+import NowCorner from "./components/NowCorner";
 import PhotoCollage from "./components/PhotoCollage";
-import { ScrollReveal, ScrollWords, Words } from "./components/ScrollEffects";
-import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, ROLE, SKILLS } from "./content/cv";
+import PillNav from "./components/PillNav";
+import { ScrollReveal } from "./components/ScrollEffects";
+import SelectedWork from "./components/SelectedWork";
+import { EDUCATION, EMAIL, EXPERIENCE, LINKEDIN, RESUME, ROLE } from "./content/cv";
 
-// The landing page uses the whole screen on a 12-column grid: section labels sit in the
-// first two columns, content in the rest. Layout classes (.home-*) live in globals.css.
-const pill = "hl-outline group inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm";
-
+// The landing page: header, name and intro, the stack of project previews, then About.
+// Layout classes live in globals.css.
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0B0B0C] text-[#EDEDEF] font-sans overflow-x-clip">
+    <div id="top" className="min-h-screen bg-[#0B0B0C] text-[#EDEDEF] font-sans">
       <ScrollReveal />
 
-      {/* Header Bar */}
-      <header className="home-bar">
-        <div className="home-wrap home-bar-in">
-          <LocalInfo />
-          <nav>
-            <a href="#projects" className="accent-magenta hl-pill text-[#888890]">Work</a>
-            <a href="#about" className="accent-cyan hl-pill text-[#888890]">About</a>
-            <a href="/cv" className="accent-yellow hl-pill text-[#888890]">Résumé</a>
-            <a href="#connect" className="accent-yellow hl-pill text-[#888890]">Connect</a>
-          </nav>
+      <header className="bar">
+        <a href="#top" className="bar-me" aria-label="Back to top">
+          <Image src="/about/avatar.jpg" alt="" width={68} height={68} priority />
+        </a>
+        <PillNav />
+        <div className="bar-end">
+          <NowCorner />
+          <a href={RESUME} target="_blank" rel="noreferrer" className="btn-resume">Résumé</a>
         </div>
       </header>
 
-      {/* Name — fills the width of the screen; hover it for the accent colors (components/NameLockup.tsx) */}
-      <section id="top" className="home-wrap home-hero">
-        <NameLockup />
-      </section>
-      <div className="home-wrap">
-        <div className="home-grid home-sub">
-          <div className="home-role reveal">
-            <p className="home-role-t"><strong>{ROLE}</strong> · MSc Human-Computer Interaction, UCL</p>
-            <p>I design and build fundraising websites, campaigns and donation pages for YAI, a New York nonprofit supporting people with intellectual and developmental disabilities (I/DD), from user research to the live build.</p>
+      <main>
+        <section className="home-wrap hero">
+          <div>
+            {/* Hover the name for the accent colors (components/NameLockup.tsx) */}
+            <div className="hero-name"><NameLockup /></div>
+            <p className="hero-role">{ROLE}</p>
           </div>
-        </div>
-      </div>
+          <p className="hero-intro">
+            Currently designing fundraising websites, campaigns and donation pages at YAI, a New York nonprofit supporting people with intellectual and developmental disabilities. MSc in Human-Computer Interaction, UCL.
+          </p>
+        </section>
 
-      {/* Selected Work — list + case studies live in components/SelectedWork.tsx */}
-      <SelectedWork />
+        <SelectedWork />
 
-      {/* About — the text brightens word by word as you scroll */}
-      <section id="about" className="home-wrap home-sec">
-        <div className="home-grid">
-          <h2 className="home-lbl reveal">About</h2>
-          <ScrollWords className="home-about">
-            <p className="reveal">
-              <Words>
-                {"I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in New York, I look to craft digital spaces that facilitate discovery and bring people closer together."}
-              </Words>
+        <section id="about" className="home-wrap about" aria-label="About">
+          <div className="about-photo reveal">
+            <Image src="/about/guillermo-san-blas.jpg" alt="Guillermo laughing at the San Blas market in Cusco, Peru" width={1040} height={1300} sizes="(max-width: 760px) 100vw, 33vw" />
+          </div>
+          <div className="about-text reveal">
+            <p>
+              I was born in New York City and grew up all over the country, including 10+ years in the southwest, before coming back to the city to study Psychology at NYU. I spent a lot of time outside the classroom scratching a creative itch with freelance design gigs across the five boroughs, then headed to London for an MSc in Human-Computer Interaction at UCL. Now back home in New York, I look to craft digital spaces that facilitate discovery and bring people closer together.
             </p>
-          </ScrollWords>
-        </div>
-      </section>
-
-      {/* Experience, education and skills — edit app/content/cv.ts */}
-      <section id="experience" className="home-wrap home-sec">
-        <div className="home-grid">
-          <h2 className="home-lbl reveal">Experience</h2>
-          <div className="home-main home-cv reveal">
-            <ol className="cv-jobs">
-              {EXPERIENCE.map((j) => (
-                <li key={j.title + j.dates}>
-                  <span className="cv-dates">{j.dates}</span>
-                  <div>
-                    <h3>{j.title}</h3>
-                    <p className="cv-org">{j.org} · {j.place}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="cv-cols">
-              <div>
-                <h3 className="cv-h">Education</h3>
-                <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b><span>{e.school}</span></li>)}</ul>
-              </div>
-              <div>
-                <h3 className="cv-h">Skills</h3>
-                <ul>{SKILLS.map((g) => <li key={g.group}><b>{g.group}</b><span>{g.items.join(", ")}</span></li>)}</ul>
-              </div>
+            {/* Edit app/content/cv.ts */}
+            <div className="facts">
+              <h2>Experience</h2>
+              <ul>{EXPERIENCE.map((j) => <li key={j.title + j.dates}><b>{j.title}</b><span>{j.org}</span><span className="when">{j.dates}</span></li>)}</ul>
+              <h2>Education</h2>
+              <ul>{EDUCATION.map((e) => <li key={e.degree}><b>{e.degree}</b><span>{e.school}</span></li>)}</ul>
             </div>
-            <a href="/cv" className={"accent-cyan " + pill}>View full résumé<ArrowUpRight /></a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Photo collage — photos are listed in app/collage.ts */}
-      <section className="home-wrap home-sec" aria-label="Photos">
-        <PhotoCollage />
-      </section>
+        {/* Photos are listed in app/collage.ts */}
+        <section className="home-wrap" aria-label="Photos"><PhotoCollage /></section>
+      </main>
 
-      {/* Listening & Reading — edit what's shown in app/now.ts */}
-      <section className="home-wrap home-sec">
-        <div className="home-grid">
-          <h2 className="home-lbl reveal">Listening &amp; Reading</h2>
-          <div className="home-main"><NowCards /></div>
-        </div>
-      </section>
-
-      {/* Footer / Connect */}
-      <footer id="connect" className="home-wrap home-foot">
-        <div className="home-grid">
-          <h2 className="home-lbl reveal">Connect</h2>
-          <div className="home-main reveal flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className={"accent-cyan " + pill}>
-              {EMAIL}
-            </a>
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" className={"accent-magenta " + pill}>
-              LinkedIn<ArrowUpRight />
-            </a>
-            <a href="/cv" className={"accent-yellow " + pill}>
-              Résumé<ArrowUpRight />
-            </a>
-          </div>
-        </div>
-        <div className="home-fine">
-          <p>hecho con cariño</p>
-          <p>New York City · 2026</p>
-        </div>
+      <footer id="connect" className="home-wrap foot">
+        <nav aria-label="Contact">
+          <a href={`mailto:${EMAIL}`}>Email</a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={RESUME} target="_blank" rel="noreferrer">Résumé</a>
+        </nav>
+        <LocalInfo />
       </footer>
-    </main>
+    </div>
   );
 }

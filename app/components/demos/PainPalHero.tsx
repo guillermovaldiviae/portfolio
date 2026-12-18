@@ -24,7 +24,7 @@ function useTick(ms: number) {
   }, []);
   useEffect(() => {
     if (!on) return;
-    const id = setInterval(() => setT((x) => x + 1), ms);
+    const id = setInterval(() => { if (!ref.current?.closest(".is-paused")) setT((x) => x + 1); }, ms);
     return () => clearInterval(id);
   }, [on, ms]);
   return [ref, t] as const;

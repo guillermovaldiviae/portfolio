@@ -35,6 +35,7 @@ export type Project = {
   group: string; // heading this project sits under in Selected Work (e.g. "Shipped at YAI")
   type: string; // what the work is, shown on the right of its row (e.g. "Event Platform")
   eyebrow: string; // small label above the title in the popup
+  year: string; // shown under the title on the landing page
   slug: string; // becomes the shareable link: yoursite.com/#slug
   accent?: string; // the project's brand color: hover color on the list and highlight color inside its case study
   title: string;
@@ -70,6 +71,7 @@ const PP = "/work/painpal";
 export const projects: Project[] = [
   {
     slug: "central-park-challenge",
+    year: "2027",
     accent: "#00A1D0",
     group: "Shipped at YAI",
     type: "Website Redesign",
@@ -143,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "central-park-challenge-40th",
+    year: "2026",
     accent: "#F26322",
     group: "Shipped at YAI",
     type: "Website Redesign",
@@ -167,6 +170,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kevin-carey-legacy-golf-outing",
+    year: "2026",
     accent: "#5DBB63",
     group: "Shipped at YAI",
     type: "Website Redesign",
@@ -249,6 +253,7 @@ export const projects: Project[] = [
   },
   {
     slug: "give-2025",
+    year: "2025",
     accent: "#E8743B",
     group: "Shipped at YAI",
     type: "Campaign & Donate Page",
@@ -333,6 +338,7 @@ export const projects: Project[] = [
   },
   {
     slug: "painpal",
+    year: "2024",
     accent: "#4A94DB",
     group: "Concept",
     type: "Mobile App",
@@ -412,6 +418,7 @@ export const projects: Project[] = [
   {
     kind: "collection",
     slug: "print-signage-graphic-design",
+    year: "2023–2026",
     accent: "#F2C230",
     group: "Other work",
     type: "View Collection",

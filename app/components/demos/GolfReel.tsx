@@ -154,7 +154,7 @@ function Sponsors() {
   );
 }
 
-const SCENES: ReelScene[] = [
+export const SCENES: ReelScene[] = [
   { id: "hero", url: "2026-yai-golf-outing/e753946", title: "A legacy, not a memorial", line: "Bright photography behind a dark green gradient, one confident headline, and the date, time and place up front.", Body: Hero },
   { id: "tickets", url: "2026-yai-golf-outing/e753946", title: "Three equal tickets", line: "A price on every card, with the DSP Awards Dinner in the same row as the golf.", Body: Tickets },
   { id: "nav", url: "kclgo26-event-info/e849121", title: "Four microsites, one nav", line: "A custom nav joins the GoFundMe Pro pages: one link per audience, folded into Get Involved on a phone.", Body: Nav },
