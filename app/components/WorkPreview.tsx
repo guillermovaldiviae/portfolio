@@ -3,9 +3,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { reduced } from "./exhibits/kit";
-import { SCENES as CPC27 } from "./demos/CpcReel";
+import { NavPhone as CpcPhone, SCENES as CPC27 } from "./demos/CpcReel";
 import { SCENES as CPC26 } from "./demos/Cpc26Reel";
-import { SCENES as GOLF } from "./demos/GolfReel";
+import { NavPhone as GolfPhone, SCENES as GOLF } from "./demos/GolfReel";
 import type { ReelScene } from "./demos/CpcReel";
 import { Cpc40Banner } from "./demos/Cpc26Parts";
 import { SCENES as GIVE } from "./demos/GiveReel";
@@ -24,9 +24,9 @@ const pick = (all: ReelScene[], ids: string[], ms: number): Scene[] =>
 const inCover = (node: ReactNode) => <div className="ex full"><div className="cover">{node}</div></div>;
 
 const PREVIEWS: Record<string, Preview> = {
-  "central-park-challenge": { scenes: pick(CPC27, ["hero", "event"], 5600) },
+  "central-park-challenge": { scenes: [...pick(CPC27, ["hero"], 5600), { Body: CpcPhone, ms: 5400 }, ...pick(CPC27, ["event"], 5600)] },
   "central-park-challenge-40th": { theme: "c26", poster: "/work/central-park-challenge/40th/crowd.jpg", scenes: [{ Body: Cpc40Banner, ms: 4200 }, ...pick(CPC26, ["intro", "forty"], 4200)] },
-  "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: pick(GOLF, ["hero", "sponsors"], 5600) },
+  "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: [...pick(GOLF, ["hero"], 5600), { Body: GolfPhone, ms: 5200 }, ...pick(GOLF, ["sponsors"], 5600)] },
   "give-2025": { theme: "gv", scenes: GIVE.map((s) => ({ Body: s.Body, ms: s.dur! })) },
   painpal: { scenes: [{ Body: () => inCover(<PainPalHero />), ms: 60000 }] },
 };

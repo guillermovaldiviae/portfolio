@@ -165,3 +165,23 @@
 .cr-pause { position: absolute; right: 12px; bottom: 12px; z-index: 5; font: 600 12px/1 var(--sans, sans-serif); color: #fff; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 8px 12px; cursor: pointer; backdrop-filter: blur(6px); opacity: .75; transition: opacity 200ms ease; letter-spacing: .02em; }
 .cr-pause:hover, .cr-pause:focus-visible { opacity: 1; }
 .cr.paused .cr-scene, .cr.paused .cr-scene * { animation-play-state: paused !important; }
+
+/* phone menu over a blurred photo: landing page previews of CPC 2027 and KCLGO (NavPhone) */
+.pm { position: absolute; inset: 0; overflow: hidden; background: #1b2b38; }
+.cr-stage .pm-bg { position: absolute; inset: -6%; width: 112%; height: 112%; filter: blur(1.8cqw) brightness(.72); }
+.pm .cr-phone, .pm .gr-phone { left: 50%; right: auto; top: 50%; height: 39cqw; translate: -50% -50%; scale: 1.36; animation-delay: 200ms; }
+.pm-page { display: grid; gap: 0.6cqw; padding: 0.7cqw; }
+.cr-stage .pm-page img { width: 100%; height: 12.5cqw; border-radius: 0.7cqw; }
+.pm-title { padding: 1.3cqw 1.1cqw; border-radius: 0.7cqw; background: var(--navy); color: #fff; font-size: 1.35cqw; line-height: 1.15; }
+.gr .pm-title { background: var(--g); }
+.pm .cr-phone-menu { position: absolute; left: 0; right: 0; top: 4.4cqw; background: #fff; box-shadow: 0 1.4cqw 2cqw rgb(0 69 117 / 0.25); transform-origin: top; animation: pm-drop 450ms cubic-bezier(.2,1.1,.4,1) both 1900ms; }
+.pm .cr-phone-menu span { animation: cr-row 400ms ease both, pm-hl 700ms ease both; animation-delay: calc(2050ms + var(--n) * 80ms), calc(2900ms + var(--n) * 380ms); }
+.pm .gr-pmenu { position: absolute; left: 50%; top: 9cqw; margin: 0; translate: -50% 0; box-shadow: 0 1.2cqw 2cqw rgb(0 0 0 / 0.3); animation: pm-drop 450ms cubic-bezier(.2,1.1,.4,1) both 1900ms; }
+.pm .gr-pmenu span { animation: cr-row 400ms ease both, pm-hl-g 800ms ease both; animation-delay: calc(2050ms + var(--n) * 90ms), calc(2900ms + var(--n) * 520ms); }
+.pm-tap { position: absolute; z-index: 3; width: 3cqw; height: 3cqw; margin: -1.5cqw 0 0 -1.5cqw; border-radius: 50%; background: rgb(255 255 255 / 0.55); border: 0.15cqw solid rgb(0 0 0 / 0.45); animation: pm-tap 900ms ease both 1200ms; }
+.pm .cr-phone .pm-tap { left: 12.8cqw; top: 2.6cqw; } .pm .gr-phone .pm-tap { left: 50%; top: 7cqw; }
+@keyframes pm-drop { from { opacity: 0; transform: scaleY(0); } }
+@keyframes pm-hl { 50% { background: #e3f1f9; } }
+@keyframes pm-hl-g { 50% { background: #51a83f; } }
+@keyframes pm-tap { 0% { opacity: 0; transform: scale(1.8); } 45% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.75); } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .pm-tap { display: none; } }
