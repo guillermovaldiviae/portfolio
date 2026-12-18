@@ -24,9 +24,9 @@ const pick = (all: ReelScene[], ids: string[], ms: number): Scene[] =>
 const inCover = (node: ReactNode) => <div className="ex full"><div className="cover">{node}</div></div>;
 
 const PREVIEWS: Record<string, Preview> = {
-  "central-park-challenge": { scenes: pick(CPC27, ["hero", "nav", "event"], 5600) },
+  "central-park-challenge": { scenes: pick(CPC27, ["hero", "event"], 5600) },
   "central-park-challenge-40th": { theme: "c26", poster: "/work/central-park-challenge/40th/crowd.jpg", scenes: [{ Body: Cpc40Banner, ms: 4200 }, ...pick(CPC26, ["intro", "forty"], 4200)] },
-  "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: pick(GOLF, ["hero", "nav", "sponsors"], 5600) },
+  "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: pick(GOLF, ["hero", "sponsors"], 5600) },
   "give-2025": { theme: "gv", scenes: GIVE.map((s) => ({ Body: s.Body, ms: s.dur! })) },
   painpal: { scenes: [{ Body: () => inCover(<PainPalHero />), ms: 60000 }] },
 };
