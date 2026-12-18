@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { screens } from "../screens";
 import { reduced } from "./exhibits/kit";
 import { NavPhone as CpcPhone, SCENES as CPC27 } from "./demos/CpcReel";
 import { SCENES as CPC26 } from "./demos/Cpc26Reel";
@@ -23,11 +24,22 @@ const pick = (all: ReelScene[], ids: string[], ms: number): Scene[] =>
 
 const inCover = (node: ReactNode) => <div className="ex full"><div className="cover">{node}</div></div>;
 
+// The poster and on-site screens: each one over a blurred copy of itself
+const Print = (p: (typeof screens)[number]) => function PrintScene() {
+  return (
+    <div className="pv-print">
+      <img className="bg" src={p.src} alt="" />
+      <img className={p.height > p.width ? "poster" : "screen"} src={p.src} alt="" />
+    </div>
+  );
+};
+
 const PREVIEWS: Record<string, Preview> = {
   "central-park-challenge": { scenes: [...pick(CPC27, ["hero"], 5600), { Body: CpcPhone, ms: 5400 }, ...pick(CPC27, ["event"], 5600)] },
   "central-park-challenge-40th": { theme: "c26", poster: "/work/central-park-challenge/40th/crowd.jpg", scenes: [{ Body: Cpc40Banner, ms: 4200 }, ...pick(CPC26, ["intro", "forty"], 4200)] },
   "kevin-carey-legacy-golf-outing": { theme: "gr", scenes: [...pick(GOLF, ["hero"], 5600), { Body: GolfPhone, ms: 5200 }, ...pick(GOLF, ["sponsors"], 5600)] },
   "give-2025": { theme: "gv", scenes: GIVE.map((s) => ({ Body: s.Body, ms: s.dur! })) },
+  "cpc-40-screens": { scenes: screens.map((p) => ({ Body: Print(p), ms: 3200 })) },
   painpal: { scenes: [{ Body: () => inCover(<PainPalHero />), ms: 60000 }] },
 };
 
