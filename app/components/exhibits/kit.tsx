@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import Demo, { type DemoId } from "../demos";
 
 /* ------------------------------------------------------------------
@@ -35,62 +35,50 @@ export function Reveal({ className = "", children, style }: { className?: string
   return <div ref={ref} className={`rv ${seen ? "in" : ""} ${className}`} style={style}>{children}</div>;
 }
 
-/** A number that counts up when it scrolls into view. The real value is in the page's HTML
- *  (and read by screen readers) from the start; only the visible digits animate. */
-export function Count({ to, prefix = "", suffix = "", dec = 0, className = "num tab" }: { to: number; prefix?: string; suffix?: string; dec?: number; className?: string }) {
-  const [ref, seen] = useSeen<HTMLSpanElement>();
-  const [v, setV] = useState(to);
-  const armed = useRef(false);
-  // On the client, start from zero (if motion is allowed) so the count-up can play when it comes into view.
-  useEffect(() => { if (!reduced() && !armed.current) { armed.current = true; setV(0); } }, []);
-  useEffect(() => {
-    if (!seen) return;
-    if (reduced()) { setV(to); return; }
+type CountOpts = { prefix?: string; suffix?: string; dec?: number; ms?: number; delay?: number; needsScroll?: boolean };
+const countText = (x: number, prefix = "", suffix = "", dec = 0) => prefix + (dec ? x.toFixed(dec) : Math.round(x).toLocaleString("en-US")) + suffix;
+
+/** Plays a count-up over an element without ever changing its text. The element always holds the
+ *  real value, so ATS scanners, search engines, screen readers, PDFs and copy-paste all read it.
+ *  The moving digits are drawn by CSS from the data-count attribute (see app/globals.css). */
+export function useCountUp(ref: RefObject<HTMLElement | null>, run: boolean, to: number, { prefix = "", suffix = "", dec = 0, ms = 1500, delay = 0, needsScroll = false }: CountOpts = {}) {
+  useLayoutEffect(() => {
+    const el = ref.current;
+    // needsScroll: a full-page screenshot "sees" everything without scrolling, so it gets the final numbers.
+    if (!el || !run || reduced() || (needsScroll && window.scrollY === 0)) return;
+    const show = (p: number) => el.setAttribute("data-count", countText(to * (1 - Math.pow(1 - p, 3)), prefix, suffix, dec));
     let raf = 0, t0 = 0;
     const step = (t: number) => {
       if (!t0) t0 = t;
-      const p = Math.min(1, (t - t0) / 1500);
-      setV(to * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) raf = requestAnimationFrame(step);
+      const p = Math.min(1, Math.max(0, (t - t0 - delay) / ms));
+      if (p === 1) { el.removeAttribute("data-count"); return; }
+      show(p);
+      raf = requestAnimationFrame(step);
     };
+    show(0);
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [seen, to]);
-  const fmt = (x: number) => (dec ? x.toFixed(dec) : Math.round(x).toLocaleString("en-US"));
-  return (
-    <span ref={ref} className={className} style={{ display: "block" }}>
-      <span aria-hidden="true">{prefix}{fmt(v)}{suffix}</span>
-      <span className="sr-only">{prefix}{fmt(to)}{suffix}</span>
-    </span>
-  );
+    return () => { cancelAnimationFrame(raf); el.removeAttribute("data-count"); };
+  }, [ref, run, to, prefix, suffix, dec, ms, delay, needsScroll]);
+}
+
+/** A number that counts up when it scrolls into view. Its text is the real value the whole time. */
+export function Count({ to, prefix = "", suffix = "", dec = 0, ms = 1500, className = "num tab", inline = false }: { to: number; prefix?: string; suffix?: string; dec?: number; ms?: number; className?: string; inline?: boolean }) {
+  const [ref, seen] = useSeen<HTMLSpanElement>(0);
+  useCountUp(ref, seen, to, { prefix, suffix, dec, ms, needsScroll: true });
+  return <span ref={ref} className={className} style={{ display: inline ? "inline-block" : "block" }}>{countText(to, prefix, suffix, dec)}</span>;
 }
 
 /** A ring that fills toward a fundraising goal, with the amount raised beside it. Values in thousands. */
 export function GoalRing({ raised, goal, cap }: { raised: number; goal: number; cap?: string }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const pct = Math.round((raised / goal) * 100);
-  const [v, setV] = useState(pct);
-  useEffect(() => { if (!reduced()) setV(0); }, []);
-  useEffect(() => {
-    if (!seen) return;
-    if (reduced()) { setV(pct); return; }
-    let raf = 0, t0 = 0;
-    const step = (t: number) => {
-      if (!t0) t0 = t;
-      const p = Math.min(1, (t - t0) / 1800);
-      setV(Math.round(pct * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [seen, pct]);
   const C = 2 * Math.PI * 62;
   return (
     <div ref={ref} className="ex-ringwrap">
       <svg className="ex-ring" viewBox="0 0 150 150" role="img" aria-label={`${pct} percent of the $${goal} thousand dollar goal`}>
         <circle className="trk" cx="75" cy="75" r="62" />
         <circle className="val" cx="75" cy="75" r="62" style={{ strokeDasharray: C, strokeDashoffset: seen ? C * (1 - Math.min(1, pct / 100)) : C }} />
-        <text x="75" y="80" textAnchor="middle" className="tab" aria-hidden="true">{v}%</text>
+        <text x="75" y="80" textAnchor="middle" className="tab">{`${pct}%`}</text>
         <text x="75" y="98" textAnchor="middle" className="rs">of goal</text>
       </svg>
       <div style={{ display: "grid", gap: 6 }}>
@@ -182,7 +170,8 @@ export function Stats({ items }: { items: Stat[] }) {
     <div className="stats" tabIndex={0} role="group" aria-label="Results">
       <ul style={{ "--n": items.length } as CSSProperties}>
         {items.map(({ label, was, ...n }) => (
-          <li key={label}><Count {...n} /><b>{label}</b>{was && <span className="tab">{was}</span>}</li>
+          // The {" "}s keep one number from running into the next when a scanner strips the tags.
+          <li key={label}><Count {...n} />{" "}<b>{label}</b>{" "}{was && <span className="tab">{was}</span>}{" "}</li>
         ))}
       </ul>
     </div>

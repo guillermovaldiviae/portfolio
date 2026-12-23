@@ -1,8 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useState, type CSSProperties } from "react";
-import { reduced } from "../exhibits/kit";
+import { useRef, type CSSProperties } from "react";
+import { useCountUp } from "../exhibits/kit";
 import { Pic, Reel, type ReelScene } from "./CpcReel";
 import "./cpc26reel.css";
 
@@ -16,21 +16,9 @@ const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
 /** Counts up to n once, for the 40th. */
 function CountTo({ n, delay = 300 }: { n: number; delay?: number }) {
-  const [x, setX] = useState(n);
-  useEffect(() => {
-    if (reduced()) return;
-    setX(0);
-    let raf = 0; let t0 = 0;
-    const tick = (t: number) => {
-      if (!t0) t0 = t;
-      const k = Math.min(1, Math.max(0, (t - t0 - delay) / 1100));
-      setX(Math.round(n * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [n, delay]);
-  return <>{x}</>;
+  const ref = useRef<HTMLSpanElement>(null);
+  useCountUp(ref, true, n, { ms: 1100, delay });
+  return <span ref={ref}>{n}</span>;
 }
 
 /** Circle-cropped photos and rings, the 2026 motif. */
