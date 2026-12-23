@@ -5,7 +5,7 @@ import {
   createContext, createElement, useCallback, useContext, useEffect, useRef, useState,
   type CSSProperties, type ReactNode,
 } from "react";
-import { Seg, reduced } from "../exhibits/kit";
+import { Seg, reduced, useCountUp } from "../exhibits/kit";
 import "./kclgo-site.css";
 import "./kclgo.css";
 
@@ -73,15 +73,9 @@ function Logo({ src, name }: { src: string; name: string }) {
 /** Counts a price up from zero when its card comes into view. */
 function Price({ v, on }: { v: string; on: boolean }) {
   const n = Number(v.replace(/[^0-9]/g, ""));
-  const [x, setX] = useState(n);
-  useEffect(() => {
-    if (!on || reduced()) { setX(n); return; }
-    let raf = 0; const t0 = performance.now(); const dur = 900;
-    const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur); setX(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
-    setX(0); raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [on, n]);
-  return <div className="ticket-price">${x.toLocaleString("en-US")}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  useCountUp(ref, on, n, { prefix: "$", ms: 900 });
+  return <div ref={ref} className="ticket-price">{`$${n.toLocaleString("en-US")}`}</div>;
 }
 
 /** A link inside the recreation: microsite links switch pages, everything else is inert. */

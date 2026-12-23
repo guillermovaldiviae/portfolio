@@ -85,19 +85,10 @@ const W: ReactNode[] = [
 function HeroTry() {
   const [run, setRun] = useState(0);
   const [w, setW] = useState(0);
-  const [v, setV] = useState(0);
   useEffect(() => {
     setW(0);
     const t = setTimeout(() => setW(90), 30);
-    let raf = 0, t0 = 0;
-    const step = (t: number) => {
-      if (!t0) t0 = t;
-      const p = reduced() ? 1 : Math.min(1, (t - t0) / 1600);
-      setV(1 - Math.pow(1 - p, 3));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => { clearTimeout(t); cancelAnimationFrame(raf); };
+    return () => clearTimeout(t);
   }, [run]);
   return (
     <div style={{ display: "grid", gap: 10 }}>
@@ -105,7 +96,7 @@ function HeroTry() {
         <div className="sm" style={{ letterSpacing: ".08em", textTransform: "uppercase", opacity: 0.8 }}>Give 2025</div>
         <div className="h">Be the <span className="or">power</span> behind possibility</div>
         <div className="prog"><i style={{ width: `${w}%` }} /></div>
-        <div className="sm"><b className="tab">${Math.round(270000 * v).toLocaleString("en-US")}</b> raised of $300,000 · <b className="tab">{Math.round(223 * v)}</b> gifts</div>
+        <div className="sm"><b><Count key={`r${run}`} to={270000} prefix="$" ms={1600} className="tab" inline /></b> raised of $300,000 · <b><Count key={`g${run}`} to={223} ms={1600} className="tab" inline /></b> gifts</div>
       </div>
       <div className="illus">Where it ended. Press replay to watch it fill.</div>
       <button className="share" type="button" onClick={() => setRun((r) => r + 1)}>Replay</button>

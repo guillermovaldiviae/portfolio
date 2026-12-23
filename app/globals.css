@@ -284,3 +284,11 @@ button.pv-link { padding: 0; border: 0; background: none; text-align: left; curs
 
 ::selection { background: var(--yellow); color: #0b0b0c; }
 
+/* Count-ups (useCountUp in components/exhibits/kit.tsx). The element's own text is always the real
+   value; while it counts, that text turns see-through and the moving digits are drawn on top. */
+[data-count] { position: relative; -webkit-text-fill-color: transparent; }
+[data-count]::before { content: attr(data-count); content: attr(data-count) / ""; position: absolute; inset: 0; white-space: nowrap; -webkit-text-fill-color: currentcolor; }
+@media print {
+  [data-count] { -webkit-text-fill-color: currentcolor; }
+  [data-count]::before { content: none; }
+}
